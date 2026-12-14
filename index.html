@@ -264,8 +264,27 @@
       width: 100%; padding: 9px 11px; border-radius: 10px;
       border: 1.5px solid var(--border); background: #fff; color: var(--navy);
       font-size: 13px; font-weight: 700; outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
-    .select-input:focus, .date-input:focus, .text-input:focus { border-color: var(--blue); }
+    .select-input:focus, .date-input:focus, .text-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+    .date-input:disabled {
+      background: var(--surface-soft);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+    .date-input.next-step-highlight {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.24);
+      animation: datePulse 1.1s ease-out;
+    }
+    @keyframes datePulse {
+      0% { transform: scale(1.01); box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.34); }
+      100% { transform: scale(1); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18); }
+    }
 
     .hotel-banner {
       margin-top: 12px;
@@ -636,13 +655,185 @@
     }
     .qr-box img { width: 100%; height: 100%; object-fit: contain; }
     .sim-box { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; border-radius: var(--radius-lg); padding: 18px; }
-    .sim-tabs { display: inline-flex; background: rgba(255, 255, 255, 0.12); padding: 4px; border-radius: 10px; gap: 4px; margin: 10px 0 14px; }
-    .sim-tab { border: none; background: transparent; color: #cbd5e1; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .sim-controls-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 14px; }
+    .sim-tabs { display: inline-flex; background: rgba(255, 255, 255, 0.12); padding: 4px; border-radius: 10px; gap: 4px; }
+    .sim-tab { border: none; background: transparent; color: #cbd5e1; padding: 7px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: all 0.15s; }
     .sim-tab.active { background: var(--accent); color: #fff; }
-    .sim-screen { background: #fff; color: var(--navy); border-radius: 14px; padding: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-    .sim-visual {
-      width: 104px; height: 104px; border-radius: 14px; background: var(--bg);
-      border: 2px dashed var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0;
+    .sim-tab.active.alipay-btn { background: #1677ff; color: #fff; }
+    .sim-tab.active.wechat-btn { background: #07c160; color: #fff; }
+    .sim-screen { background: #fff; color: var(--navy); border-radius: 14px; padding: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+
+    /* 실제 중국 알리페이·위챗페이 스마트폰 화면 UI 목업 */
+    .cn-phone-mockup {
+      width: 256px;
+      flex-shrink: 0;
+      border-radius: 26px;
+      border: 4px solid #1e293b;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+      overflow: hidden;
+      background: #111827;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Malgun Gothic", sans-serif;
+      margin: 0 auto;
+    }
+    .cn-phone-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 14px 3px;
+      font-size: 10px;
+      font-weight: 800;
+      opacity: 0.92;
+    }
+    .cn-phone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 12px 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .cn-scan-body {
+      background: radial-gradient(circle at center, #1f2937 0%, #0b0f19 100%);
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .cn-home-hint {
+      width: 100%;
+      border-radius: 9px;
+      padding: 6px 6px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 800;
+    }
+    .cn-home-hint.alipay { background: #1677ff; color: #fff; }
+    .cn-home-hint.wechat { background: #1e293b; border: 1px solid rgba(255, 255, 255, 0.16); color: #fff; }
+    .cn-home-icon-item {
+      padding: 3px 2px;
+      border-radius: 6px;
+      opacity: 0.78;
+      line-height: 1.25;
+    }
+    .cn-home-icon-item.highlight {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 0 0 1.5px #fde047;
+      color: #fde047;
+    }
+    .cn-viewfinder {
+      position: relative;
+      width: 170px;
+      height: 158px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px 0 8px;
+    }
+    .cn-vf-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-style: solid;
+    }
+    .cn-vf-tl { top: 0; left: 0; border-width: 3px 0 0 3px; }
+    .cn-vf-tr { top: 0; right: 0; border-width: 3px 3px 0 0; }
+    .cn-vf-bl { bottom: 0; left: 0; border-width: 0 0 3px 3px; }
+    .cn-vf-br { bottom: 0; right: 0; border-width: 0 3px 3px 0; }
+    .cn-scan-laser {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      height: 2.5px;
+      border-radius: 999px;
+      animation: cnLaserSweep 2.1s ease-in-out infinite;
+    }
+    @keyframes cnLaserSweep {
+      0%, 100% { top: 12px; opacity: 0.95; }
+      50% { top: 140px; opacity: 0.65; }
+    }
+    .cn-store-stand {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 10px;
+      padding: 7px 10px 8px;
+      width: 118px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+    .cn-store-stand-top {
+      font-size: 8.5px;
+      font-weight: 900;
+      color: #fff;
+      padding: 2px 4px;
+      border-radius: 5px;
+      margin-bottom: 5px;
+    }
+    .cn-scan-tools {
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 9.5px;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+    .cn-pay-wrap {
+      padding: 8px 11px 12px;
+    }
+    .cn-pay-wrap.alipay { background: #1677ff; }
+    .cn-pay-wrap.wechat { background: #07c160; }
+    .cn-pay-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 10px 10px 9px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+    .cn-pay-card-head {
+      font-size: 10.5px;
+      font-weight: 900;
+      padding-bottom: 6px;
+      margin-bottom: 7px;
+      border-bottom: 1px dashed #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .cn-barcode-num {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #64748b;
+      letter-spacing: 1px;
+      margin: 2px 0 6px;
+    }
+    .cn-pay-method-strip {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #334155;
+    }
+    .cn-pay-footer-tabs {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.92);
     }
     .phrase-local-box {
       background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
@@ -1042,6 +1233,19 @@
         const d = new Date();
         d.setDate(d.getDate() + days);
         return d.toISOString().slice(0, 10);
+      }
+      function addDaysToDateStr(dateStr, days) {
+        const parts = String(dateStr || '').split('-').map(Number);
+        if (parts.length !== 3 || !parts[0]) return formatDateOffset(days);
+        const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+        d.setUTCDate(d.getUTCDate() + days);
+        return d.toISOString().slice(0, 10);
+      }
+      function calcTripNights(d1, d2) {
+        const a = Date.parse(d1 + 'T00:00:00Z');
+        const b = Date.parse(d2 + 'T00:00:00Z');
+        if (isNaN(a) || isNaN(b) || b < a) return 0;
+        return Math.round((b - a) / 86400000);
       }
       function getCatEmoji(cat) {
         if (cat === '맛집') return '🍜';
@@ -1658,6 +1862,7 @@
         hotspotFilter: '전체',
         selectedSpotIdx: -1,
         simMode: 'scan',
+        simApp: 'alipay',
         qrOS: 'ios',
         survivalFilter: '전체',
         checklist: {},
@@ -1723,7 +1928,7 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
       }
       function safeCopy(text) {
         try {
@@ -1735,7 +1940,7 @@
       }
 
       /* =========================================================
-         3-A. 모바일 최적화 듀얼 음성 엔진 (7번 수정 사항 반영)
+         3-A. 모바일 최적화 듀얼 음성 엔진
          ========================================================= */
       let cachedVoices = [];
       let voicesLoaded = false;
@@ -2255,6 +2460,11 @@
         const originLabel = state.origin === 'sel' ? '인천/김포(ICN/GMP)' : state.origin === 'pus' ? '부산(PUS)' : '청주(CJJ)';
         const isOw = state.fareType === 'ow';
         const modeLabel = isOw ? '직항 편도' : '직항 왕복';
+        const todayStr = formatDateOffset(0);
+        const nights = calcTripNights(state.ddate, state.rdate);
+        const rdateLabel = isOw
+          ? '귀국일 (편도 선택 중)'
+          : `귀국일 (오는 날 · ${nights > 0 ? `${nights}박 ${nights + 1}일` : '당일'})`;
 
         const fareCenterHtml = state.fareCenterOpen ? `
           <div class="fare-center-box">
@@ -2332,7 +2542,7 @@
               </div>
               <div class="flight-search-grid">
                 <div>
-                  <label class="step-label">출발 공항</label>
+                  <label for="flight-origin" class="step-label">출발 공항</label>
                   <select id="flight-origin" class="select-input">
                     <option value="sel" ${state.origin === 'sel' ? 'selected' : ''}>인천/김포 (ICN/GMP)</option>
                     <option value="pus" ${state.origin === 'pus' ? 'selected' : ''}>부산 김해 (PUS)</option>
@@ -2340,15 +2550,15 @@
                   </select>
                 </div>
                 <div>
-                  <label class="step-label">출발일 (가는 날)</label>
-                  <input id="flight-ddate" type="date" class="date-input" value="${esc(state.ddate)}" />
+                  <label for="flight-ddate" class="step-label">출발일 (가는 날)</label>
+                  <input id="flight-ddate" type="date" class="date-input" min="${esc(todayStr)}" value="${esc(state.ddate)}" />
                 </div>
                 <div>
-                  <label class="step-label">귀국일 (오는 날)</label>
-                  <input id="flight-rdate" type="date" class="date-input" value="${esc(state.rdate)}" />
+                  <label for="flight-rdate" class="step-label">${esc(rdateLabel)}</label>
+                  <input id="flight-rdate" type="date" class="date-input" min="${esc(state.ddate)}" value="${esc(state.rdate)}" ${isOw ? 'disabled' : ''} />
                 </div>
                 <div>
-                  <label class="step-label">탑승 인원</label>
+                  <label for="flight-pax" class="step-label">탑승 인원</label>
                   <select id="flight-pax" class="select-input">
                     ${[1, 2, 3, 4].map(n => `<option value="${n}" ${state.passengers === n ? 'selected' : ''}>성인 ${n}명</option>`).join('')}
                   </select>
@@ -2817,8 +3027,126 @@
       /* =========================================================
          9. TAB 5: 알리페이·위챗 완벽 가이드 & 5종 필수 앱 QR
          ========================================================= */
+      function buildCnPayPhoneHtml(isScan, appName) {
+        const isAlipay = appName !== 'wechat';
+        const themeColor = isAlipay ? '#1677ff' : '#07c160';
+        const appTitleCn = isAlipay ? '支付宝 Alipay' : '微信支付 WeChat Pay';
+        const logoChar = isAlipay ? '支' : '¥';
+        const cardNum = isAlipay ? '2849 **** **** 8104' : '1346 **** **** 9027';
+
+        const qrMatrixSvg = `
+          <svg viewBox="0 0 100 100" width="98" height="98" style="display:block;margin:0 auto;">
+            <rect width="100" height="100" fill="#ffffff"/>
+            <rect x="6" y="6" width="24" height="24" fill="none" stroke="#0f172a" stroke-width="4"/>
+            <rect x="12" y="12" width="12" height="12" fill="#0f172a"/>
+            <rect x="70" y="6" width="24" height="24" fill="none" stroke="#0f172a" stroke-width="4"/>
+            <rect x="76" y="12" width="12" height="12" fill="#0f172a"/>
+            <rect x="6" y="70" width="24" height="24" fill="none" stroke="#0f172a" stroke-width="4"/>
+            <rect x="12" y="76" width="12" height="12" fill="#0f172a"/>
+            <path d="M36 8h6v6h-6zm12 0h6v12h-6zm12 6h6v6h-6zM36 20h12v6H36zM8 36h12v6H8zm18 0h6v12h-6zm42 0h12v6H68zm18 6h8v6h-8zM8 48h6v12H8zm12 6h12v6H20zm48 0h6v12h-6zm12 6h14v6H80zM36 68h6v12h-6zm12 6h12v6H48zm18 0h6v18h-6zm12 12h16v6H78zM36 86h18v6H36z" fill="#0f172a"/>
+            <rect x="37" y="37" width="26" height="26" rx="6" fill="${themeColor}" stroke="#ffffff" stroke-width="2"/>
+            <text x="50" y="55" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">${logoChar}</text>
+          </svg>
+        `;
+
+        const barcodeSvg = `
+          <svg viewBox="0 0 180 34" width="180" height="32" style="display:block;margin:0 auto;">
+            <rect width="180" height="34" fill="#ffffff"/>
+            <path d="M6 2h3v30H6zm5 0h1.5v30H11zm4 0h4v30h-4zm6 0h1.5v30H21zm4 0h3v30h-3zm5 0h2v30h-2zm4 0h4.5v30H34zm7 0h1.5v30H41zm4 0h3v30h-3zm5 0h1.5v30H50zm4 0h3.5v30H54zm6 0h2v30h-2zm4 0h4v30h-4zm6 0h1.5v30H70zm4 0h3v30h-3zm5 0h2v30h-2zm4 0h4v30h-4zm6 0h1.5v30H89zm4 0h3v30h-3zm5 0h2v30h-2zm4 0h4.5v30h-4.5zm7 0h1.5v30h-1.5zm4 0h3v30h-3zm5 0h2v30h-2zm4 0h4v30h-4zm6 0h1.5v30h-1.5zm4 0h3.5v30h-3.5zm6 0h2v30h-2zm4 0h4v30h-4zm6 0h1.5v30h-1.5zm4 0h3v30h-3z" fill="#0f172a"/>
+          </svg>
+        `;
+
+        if (isScan) {
+          return `
+            <div class="cn-phone-mockup" aria-label="${esc(appTitleCn)} 스캔하기(扫一扫) 실제 화면 예시">
+              <div class="cn-phone-status" style="background:#0b0f19;">
+                <span>9:41</span>
+                <span>5G 🔋100%</span>
+              </div>
+              <div class="cn-phone-header" style="background:#0b0f19;">
+                <span>‹ 扫一扫 (Scan)</span>
+                <span style="font-size:10px;color:#fde047;">${isAlipay ? '支付宝 Alipay' : '微信 WeChat'}</span>
+              </div>
+              <div class="cn-scan-body">
+                <div class="cn-home-hint ${isAlipay ? 'alipay' : 'wechat'}">
+                  ${isAlipay ? `
+                    <div class="cn-home-icon-item highlight">📷<br/>扫一扫</div>
+                    <div class="cn-home-icon-item">💳<br/>付钱</div>
+                    <div class="cn-home-icon-item">🚇<br/>出行</div>
+                    <div class="cn-home-icon-item">📦<br/>卡包</div>
+                  ` : `
+                    <div class="cn-home-icon-item">💬<br/>群聊</div>
+                    <div class="cn-home-icon-item">👤<br/>加朋友</div>
+                    <div class="cn-home-icon-item highlight">📷<br/>扫一扫</div>
+                    <div class="cn-home-icon-item">💳<br/>收付款</div>
+                  `}
+                </div>
+                <div class="cn-viewfinder">
+                  <span class="cn-vf-corner cn-vf-tl" style="border-color:${themeColor};"></span>
+                  <span class="cn-vf-corner cn-vf-tr" style="border-color:${themeColor};"></span>
+                  <span class="cn-vf-corner cn-vf-bl" style="border-color:${themeColor};"></span>
+                  <span class="cn-vf-corner cn-vf-br" style="border-color:${themeColor};"></span>
+                  <div class="cn-scan-laser" style="background:${themeColor};box-shadow:0 0 8px ${themeColor};"></div>
+                  <div class="cn-store-stand">
+                    <div class="cn-store-stand-top" style="background:${themeColor};">${isAlipay ? '推荐使用支付宝' : '推荐使用微信支付'}</div>
+                    <svg viewBox="0 0 60 60" width="54" height="54" style="display:block;margin:0 auto;">
+                      <rect x="4" y="4" width="16" height="16" fill="none" stroke="#0f172a" stroke-width="3"/>
+                      <rect x="8" y="8" width="8" height="8" fill="#0f172a"/>
+                      <rect x="40" y="4" width="16" height="16" fill="none" stroke="#0f172a" stroke-width="3"/>
+                      <rect x="44" y="8" width="8" height="8" fill="#0f172a"/>
+                      <rect x="4" y="40" width="16" height="16" fill="none" stroke="#0f172a" stroke-width="3"/>
+                      <rect x="8" y="44" width="8" height="8" fill="#0f172a"/>
+                      <path d="M26 6h8v8h-8zM6 26h12v6H6zm20 0h10v10H26zm18 4h12v6H44zM26 42h14v12H26zm18 4h12v8H44z" fill="#0f172a"/>
+                    </svg>
+                    <div style="font-size:8.5px;font-weight:900;color:#475569;margin-top:3px;">扫一扫 付款</div>
+                  </div>
+                </div>
+                <div style="font-size:10px;color:#e2e8f0;font-weight:700;">将二维码放入框内，即可自动扫描</div>
+                <div class="cn-scan-tools">
+                  <span>🔦 轻触照亮 (손전등)</span>
+                  <span>🖼️ 相册 (앨범)</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="cn-phone-mockup" style="background:${themeColor};" aria-label="${esc(appTitleCn)} 결제코드 제시(收付款) 실제 화면 예시">
+            <div class="cn-phone-status" style="background:${themeColor};">
+              <span>9:41</span>
+              <span>5G 🔋100%</span>
+            </div>
+            <div class="cn-phone-header" style="background:${themeColor};">
+              <span>‹ 收付款 (Pay)</span>
+              <span style="font-size:10px;background:rgba(255,255,255,0.2);padding:2px 7px;border-radius:999px;">${isAlipay ? '支付宝' : '微信支付'}</span>
+            </div>
+            <div class="cn-pay-wrap ${isAlipay ? 'alipay' : 'wechat'}">
+              <div class="cn-pay-card">
+                <div class="cn-pay-card-head" style="color:${themeColor};">
+                  <span>${logoChar}</span>
+                  <span>向商家付款 (가맹점 스캔용 결제코드)</span>
+                </div>
+                ${barcodeSvg}
+                <div class="cn-barcode-num">${cardNum}</div>
+                ${qrMatrixSvg}
+                <div class="cn-pay-method-strip">
+                  <span>💳 트래블카드 (Visa)</span>
+                  <span style="color:${themeColor};">优先使用 &gt;</span>
+                </div>
+              </div>
+              <div class="cn-pay-footer-tabs">
+                <span style="color:#fde047;border-bottom:2px solid #fde047;padding-bottom:2px;">付款码 결제코드</span>
+                <span style="opacity:0.78;">${isAlipay ? '乘车码 교통QR' : '二维码收款'}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       function renderPayment() {
         const simIsScan = state.simMode === 'scan';
+        const isAlipay = state.simApp !== 'wechat';
         const qrFallbackSvg = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110"><rect width="110" height="110" fill="#f1f5f9"/><text x="55" y="52" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="bold">QR 바로가기</text><text x="55" y="70" text-anchor="middle" font-size="10" fill="#64748b">하단 버튼 클릭</text></svg>');
 
         document.getElementById('panel-payment').innerHTML = `
@@ -2848,21 +3176,36 @@
             </div>
 
             <div class="sim-box no-print">
-              <span class="badge badge-amber">왕초보 실전 연습</span>
-              <h3 style="font-size:17px;font-weight:900;margin-top:6px;">📱 [Scan vs Pay] 인터랙티브 결제 시뮬레이터</h3>
-              <div class="sim-tabs">
-                <button type="button" class="sim-tab ${simIsScan ? 'active' : ''}" data-action="set-sim" data-mode="scan">📷 Scan (내가 스캔)</button>
-                <button type="button" class="sim-tab ${!simIsScan ? 'active' : ''}" data-action="set-sim" data-mode="pay">💳 Pay (직원에게 제시)</button>
+              <span class="badge badge-amber">실제 중국 현지 앱 화면 UI 미리보기</span>
+              <h3 style="font-size:17px;font-weight:900;margin-top:6px;">📱 [Scan(扫一扫) vs Pay(收付款)] 실제 중국 결제 화면 시뮬레이터</h3>
+              <div class="sim-controls-row">
+                <div class="sim-tabs">
+                  <button type="button" class="sim-tab ${simIsScan ? 'active' : ''}" data-action="set-sim" data-mode="scan">📷 SCAN · 扫一扫 (내가 찍기)</button>
+                  <button type="button" class="sim-tab ${!simIsScan ? 'active' : ''}" data-action="set-sim" data-mode="pay">💳 PAY · 收付款 (보여주기)</button>
+                </div>
+                <div class="sim-tabs">
+                  <button type="button" class="sim-tab alipay-btn ${isAlipay ? 'active' : ''}" data-action="set-sim-app" data-app="alipay">🔵 알리페이 (支付宝)</button>
+                  <button type="button" class="sim-tab wechat-btn ${!isAlipay ? 'active' : ''}" data-action="set-sim-app" data-app="wechat">🟢 위챗페이 (微信)</button>
+                </div>
               </div>
               <div class="sim-screen">
-                <div class="sim-visual">${simIsScan ? '📷<span style="font-size:11px;font-weight:800;margin-top:4px;">QR 스캔</span>' : '📊<span style="font-size:11px;font-weight:800;margin-top:4px;">내 바코드</span>'}</div>
-                <div style="flex:1;min-width:220px;">
-                  <div style="font-size:15px;font-weight:900;color:var(--navy);">${simIsScan ? '가게 벽/테이블에 붙은 QR을 내가 찍을 때' : '편의점·마트·백화점에서 직원이 스캐너로 찍을 때'}</div>
-                  <p style="font-size:13px;color:var(--muted);margin-top:6px;">
+                ${buildCnPayPhoneHtml(simIsScan, state.simApp)}
+                <div style="flex:1;min-width:230px;">
+                  <div class="badge-row">
+                    <span class="badge ${isAlipay ? 'badge-blue' : 'badge-emerald'}">${isAlipay ? '支付宝 Alipay 실제 화면' : '微信支付 WeChat Pay 실제 화면'}</span>
+                    <span class="badge badge-amber">${simIsScan ? '중국어: 扫一扫 (사오이싸오)' : '중국어: 付款码 (푸콴마)'}</span>
+                  </div>
+                  <div style="font-size:16px;font-weight:900;color:var(--navy);margin-top:4px;">
+                    ${simIsScan ? '가게 벽·테이블에 붙은 QR을 내가 직접 찍을 때' : '편의점·마트·백화점에서 직원이 스캐너로 찍을 때'}
+                  </div>
+                  <p style="font-size:13px;color:var(--muted);margin-top:8px;line-height:1.65;">
                     ${simIsScan
-                      ? '1) 알리페이 상단 [Scan] 터치 → 2) 가게 QR 촬영 → 3) 금액 직접 입력(또는 메뉴 선택) → 4) 비밀번호 6자리 입력하면 결제 완료!'
-                      : '1) 알리페이 상단 [Pay/Collect] 터치 → 2) 내 QR/바코드 화면을 직원에게 보여주기 → 3) 직원이 "삐-" 찍으면 자동 결제 완료!'}
+                      ? `1) ${isAlipay ? '알리페이 홈 왼쪽 상단 <strong>[扫一扫 Scan]</strong>' : '위챗 우측 상단 <strong>[+] → [扫一扫 Scan]</strong>'} 터치<br/>2) 왼쪽 스마트폰 화면처럼 카메라 네모 칸 안에 가게 QR 스탠드를 비추면 자동 인식!<br/>3) 결제 금액 입력(또는 테이블 메뉴 선택) 후 비밀번호 6자리 입력 시 즉시 결제 완료`
+                      : `1) ${isAlipay ? '알리페이 홈 상단 <strong>[付钱/收钱 Pay/Collect]</strong>' : '위챗 우측 상단 <strong>[+] → [收付款 Money]</strong>'} 터치<br/>2) 왼쪽 스마트폰처럼 <strong>${isAlipay ? '파란색(支付宝)' : '초록색(微信支付)'} 바코드+QR 화면</strong>이 뜨면 직원에게 그대로 제시!<br/>3) 직원이 바코드 리더기로 "삐-" 찍으면 비밀번호 없이 1초 만에 자동 결제 완료`}
                   </p>
+                  <div class="info-box" style="margin-top:10px;">
+                    <strong>💡 왕초보 현장 구분법:</strong> 계산대에 <strong>총 모양 바코드 스캐너</strong>가 있으면 <strong>[PAY · 바코드 제시]</strong>, 테이블이나 벽에 <strong>QR 스티커/스탠드</strong>만 놓여 있으면 <strong>[SCAN · 내가 스캔]</strong>입니다!
+                  </div>
                 </div>
               </div>
             </div>
@@ -3285,8 +3628,41 @@
           const t = e.target;
           if (!t) return;
           if (t.id === 'flight-origin') { state.origin = t.value; renderFlights(); }
-          else if (t.id === 'flight-ddate') { state.ddate = t.value || formatDateOffset(14); renderFlights(); }
-          else if (t.id === 'flight-rdate') { state.rdate = t.value || formatDateOffset(17); renderFlights(); }
+          else if (t.id === 'flight-ddate') {
+            const prevNights = calcTripNights(state.ddate, state.rdate);
+            state.ddate = t.value || formatDateOffset(14);
+            const keepDays = prevNights > 0 ? prevNights : 3;
+            state.rdate = addDaysToDateStr(state.ddate, keepDays);
+            renderFlights();
+            if (state.fareType !== 'ow') {
+              const rEl = document.getElementById('flight-rdate');
+              if (rEl) {
+                rEl.classList.add('next-step-highlight');
+                rEl.focus();
+                try {
+                  if (typeof rEl.showPicker === 'function') {
+                    rEl.showPicker();
+                  } else {
+                    rEl.click();
+                  }
+                } catch (err) {
+                  try { rEl.click(); } catch (err2) {}
+                }
+              }
+              showToast('출발일 선택 완료! 바로 귀국일(오는 날)을 선택해 주세요 📅');
+            }
+          }
+          else if (t.id === 'flight-rdate') {
+            let nextRdate = t.value || addDaysToDateStr(state.ddate, 3);
+            if (nextRdate < state.ddate) {
+              nextRdate = state.ddate;
+              showToast('귀국일은 출발일 이후 날짜로 자동 조정되었습니다.');
+            }
+            state.rdate = nextRdate;
+            renderFlights();
+            const nights = calcTripNights(state.ddate, state.rdate);
+            showToast(`일정 선택 완료! (${state.ddate} ~ ${state.rdate} · ${nights > 0 ? `${nights}박 ${nights + 1}일` : '당일'}) ✈️`);
+          }
           else if (t.id === 'flight-pax') { state.passengers = Number(t.value) || 1; renderFlights(); }
           else if (t.id === 'fare-file-upload' && t.files && t.files[0]) {
             const reader = new FileReader();
@@ -3485,6 +3861,8 @@
             state.qrOS = el.dataset.os; renderPayment();
           } else if (action === 'set-sim') {
             state.simMode = el.dataset.mode; renderPayment();
+          } else if (action === 'set-sim-app') {
+            state.simApp = el.dataset.app; renderPayment();
           } else if (action === 'filter-survival') {
             state.survivalFilter = el.dataset.cat; renderSurvival();
           } else if (action === 'select-blog-title') {
