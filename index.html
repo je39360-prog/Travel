@@ -1,0 +1,3321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>왕초보가 떠나는 중국·일본 여행 | 외국어 0% 자유여행 플랫폼</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #f43f5e;
+      --accent-dark: #e11d48;
+      --accent-soft: #fff1f2;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.22);
+    }
+    body[data-theme="japan"] {
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eff6ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button, select, input { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .hidden { display: none !important; }
+
+    /* 1. 상단 자동 슬라이드 최저가 전광판 (Marquee Ticker) */
+    .ticker-bar {
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .ticker-inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+    .ticker-label {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 900;
+      color: #fde047;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .ticker-toggle-btn {
+      flex-shrink: 0;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ticker-toggle-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .ticker-sync-badge {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      color: #86efac;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .fare-center-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .fare-mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .fare-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .fare-edit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 580px;
+    }
+    .fare-edit-table th, .fare-edit-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .fare-edit-table th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+    }
+    .fare-edit-table input {
+      width: 100%;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .ticker-viewport {
+      flex: 1;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+    }
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: max-content;
+      animation: marqueeScroll 38s linear infinite;
+    }
+    .ticker-viewport:hover .ticker-track,
+    .ticker-track.paused {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-chip {
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .ticker-chip:hover { background: rgba(255, 255, 255, 0.2); }
+    .ticker-chip.active { background: var(--accent); border-color: var(--accent); }
+    .ticker-top-badge {
+      background: #ef4444;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+    .t-time { font-size: 11px; color: #cbd5e1; }
+    .t-price { color: #fde047; font-weight: 900; }
+
+    /* 2. 헤더 & 히어로 */
+    .top-header {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--blue));
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .brand-title { font-size: 15.5px; font-weight: 900; color: var(--navy); line-height: 1.2; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #881337 55%, #b45309 100%);
+      color: #fff;
+      padding: 28px 0 56px;
+      text-align: center;
+      transition: background 0.3s ease;
+    }
+    body[data-theme="japan"] .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0369a1 100%);
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; margin-bottom: 10px;
+    }
+    .hero h1 { font-size: clamp(22px, 4.2vw, 34px); font-weight: 900; margin-bottom: 6px; }
+    .hero h1 span { color: #fde047; }
+    .hero p { font-size: 14px; color: #e2e8f0; }
+
+    /* 3. 3단계 선택 바 & 호텔 요약 배너 */
+    .selector-wrap { margin-top: -38px; position: relative; z-index: 25; }
+    .selector-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+    }
+    .selector-grid { display: grid; grid-template-columns: 1fr 1.15fr 1.4fr; gap: 10px; }
+    .step-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px;
+    }
+    .step-label { display: block; font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+    .country-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .country-btn {
+      border: 1.5px solid var(--border);
+      background: #fff; color: var(--text);
+      padding: 9px 8px; border-radius: 10px;
+      font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .country-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .select-input, .date-input, .text-input {
+      width: 100%; padding: 9px 11px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: #fff; color: var(--navy);
+      font-size: 13px; font-weight: 700; outline: none;
+    }
+    .select-input:focus, .date-input:focus, .text-input:focus { border-color: var(--blue); }
+
+    .hotel-banner {
+      margin-top: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .hotel-addr-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+    .addr-pill {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 5px 10px; font-size: 12px; font-weight: 700; color: var(--navy);
+      display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+    }
+    .addr-pill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px; }
+
+    /* 4. 7단계 대형 번호 카드 메인 메뉴 */
+    .tabs-bar {
+      padding: 20px 0 12px;
+      margin-top: 6px;
+    }
+    .menu-guide-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .menu-guide-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .menu-guide-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border: 1px solid rgba(244, 63, 94, 0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    body[data-theme="japan"] .menu-guide-pill {
+      border-color: rgba(37, 99, 235, 0.25);
+    }
+    .tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+    }
+    .tab-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-height: 118px;
+      padding: 13px 12px 12px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .tab-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+    .tab-top-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fde047;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+    .tab-active-tag {
+      display: none;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #fde047;
+      border: 1px solid rgba(253, 224, 71, 0.45);
+    }
+    .tab-emoji {
+      font-size: 24px;
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .tab-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--navy);
+      word-break: keep-all;
+    }
+    .tab-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0f172a 0%, #9f1239 100%);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(244, 63, 94, 0.28);
+      transform: translateY(-2px);
+    }
+    body[data-theme="japan"] .tab-btn.active {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+    }
+    .tab-btn.active .tab-num {
+      background: #fde047;
+      color: #0f172a;
+    }
+    .tab-btn.active .tab-active-tag {
+      display: inline-flex;
+    }
+    .tab-btn.active .tab-title {
+      color: #ffffff;
+    }
+    .tab-btn.active .tab-sub {
+      color: #e2e8f0;
+    }
+
+    /* 5. 공통 컴포넌트 & 그리드 */
+    main { padding: 16px 0 60px; min-height: 55vh; }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .flight-search-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr 0.9fr; gap: 10px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-sm);
+    }
+    .card-highlight { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.2), var(--shadow-md); }
+    body[data-theme="japan"] .card-highlight { box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2), var(--shadow-md); }
+
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .section-title { font-size: 18px; font-weight: 900; color: var(--navy); }
+    .section-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .badge-accent { background: var(--accent); color: #fff; }
+    .badge-accent-soft { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid rgba(0, 0, 0, 0.08); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue-dark); border: 1px solid #bfdbfe; }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid #a7f3d0; }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+    .badge-navy { background: var(--navy); color: #fff; }
+    .badge-gray { background: var(--surface-soft); color: var(--muted); }
+
+    .btn-primary, .btn-blue, .btn-navy, .btn-soft, .btn-naver {
+      border-radius: 11px; font-size: 13px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border: none; transition: opacity 0.15s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-naver { background: #03c75a; color: #fff; }
+    .btn-soft { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+    .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 8px; }
+    .btn-primary:hover, .btn-blue:hover, .btn-navy:hover, .btn-naver:hover { opacity: 0.92; }
+    .btn-soft:hover { background: var(--surface-soft); }
+
+    .info-box {
+      background: #f8fafc; border-left: 3.5px solid var(--accent);
+      padding: 10px 12px; border-radius: 0 10px 10px 0; font-size: 13px;
+    }
+    .warn-box {
+      background: #fff7ed; border: 1.5px solid #fdba74; border-radius: 12px;
+      padding: 12px 14px; font-size: 13px; color: #9a3412;
+    }
+    .route-meta {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: var(--bg); padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .meta-k { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .meta-v { font-size: 13px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    /* 6. 체크리스트, 디디 동선, 필터 */
+    .progress-track { width: 100%; height: 10px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; margin: 10px 0 14px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--blue)); transition: width 0.3s ease; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+      border-radius: 12px; border: 1px solid var(--border); background: #fff;
+      cursor: pointer; margin-bottom: 8px;
+    }
+    .check-item.checked { background: var(--accent-soft); border-color: var(--accent); }
+    .check-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+    .check-title { font-size: 13.5px; font-weight: 800; color: var(--navy); }
+    .check-item.checked .check-title { text-decoration: line-through; color: var(--muted); }
+    .check-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .route-flow-box { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; border-radius: var(--radius-lg); padding: 18px; }
+    .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 12px; }
+    .flow-step { background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px; padding: 12px; }
+    .flow-num { font-size: 11px; font-weight: 900; color: #fde047; margin-bottom: 4px; }
+    .flow-txt { font-size: 13px; color: #f1f5f9; font-weight: 600; }
+
+    /* 디디(DiDi) 중국어 숫자 1~0 표 & 4자리 변환기 */
+    .cn-num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .cn-num-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1.5px solid #fcd34d;
+      background: #ffffff;
+      color: var(--navy);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .cn-num-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+    .cn-num-tile.is-one {
+      border-color: var(--accent);
+      background: #fff1f2;
+    }
+    .cn-num-badge {
+      position: absolute;
+      top: -8px;
+      right: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .cn-num-digit { font-size: 12px; font-weight: 900; color: var(--muted); }
+    .cn-num-hanzi { font-size: 22px; font-weight: 900; color: var(--navy); line-height: 1.1; }
+    .cn-num-pinyin { font-size: 11px; font-weight: 700; color: var(--blue-dark); }
+    .cn-num-ko { font-size: 13px; font-weight: 900; color: #b45309; margin-top: 1px; }
+    .cn-num-tile.is-one .cn-num-ko { color: var(--accent-dark); }
+    .didi-note-callout {
+      margin-top: 12px;
+      background: #fff;
+      border: 1.5px dashed #f59e0b;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #78350f;
+      line-height: 1.55;
+    }
+    .didi-conv-box {
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1.5px solid #fcd34d;
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .didi-conv-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .didi-conv-input {
+      width: 140px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--accent);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      text-align: center;
+      color: var(--navy);
+      background: #fff;
+      outline: none;
+    }
+    .didi-conv-result {
+      margin-top: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .didi-conv-hanzi { font-size: 18px; font-weight: 900; color: var(--navy); }
+    .didi-conv-ko { font-size: 14px; font-weight: 900; color: var(--accent-dark); margin-top: 3px; }
+    .cn-num-mini-strip {
+      margin-top: 10px;
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .filter-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--muted);
+      padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* 7. 자체 SVG 도보 지도 */
+    .map-stage {
+      position: relative; width: 100%; height: 390px; border-radius: 14px;
+      overflow: hidden; border: 1px solid var(--border); background: #f8fafc;
+    }
+    .svg-popup {
+      position: absolute; left: 12px; right: 12px; bottom: 12px; max-width: 340px; margin-left: auto;
+      background: rgba(255, 255, 255, 0.96); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow-md); z-index: 10;
+    }
+
+    /* 8. QR & 결제 시뮬레이터 & 회화 */
+    .qr-card { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px; }
+    .qr-box {
+      width: 126px; height: 126px; border-radius: 12px; border: 1px solid var(--border);
+      background: #fff; display: flex; align-items: center; justify-content: center; padding: 6px; overflow: hidden;
+    }
+    .qr-box img { width: 100%; height: 100%; object-fit: contain; }
+    .sim-box { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; border-radius: var(--radius-lg); padding: 18px; }
+    .sim-tabs { display: inline-flex; background: rgba(255, 255, 255, 0.12); padding: 4px; border-radius: 10px; gap: 4px; margin: 10px 0 14px; }
+    .sim-tab { border: none; background: transparent; color: #cbd5e1; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .sim-tab.active { background: var(--accent); color: #fff; }
+    .sim-screen { background: #fff; color: var(--navy); border-radius: 14px; padding: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .sim-visual {
+      width: 104px; height: 104px; border-radius: 14px; background: var(--bg);
+      border: 2px dashed var(--accent); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0;
+    }
+    .phrase-local-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; margin: 8px 0; font-size: 18px; font-weight: 900; color: var(--navy);
+    }
+    .phrase-pron {
+      display: inline-block; background: var(--amber-soft); color: var(--amber);
+      border: 1px solid #fde68a; padding: 4px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 800; margin-bottom: 10px;
+    }
+
+    /* 9. 블로그 발행 & 썸네일 */
+    .blog-preview-box {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 18px; max-height: 440px; overflow-y: auto; font-size: 13.5px; line-height: 1.7;
+    }
+    .seo-title-btn {
+      width: 100%; text-align: left; padding: 9px 12px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: #fff; color: var(--navy); font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .seo-title-btn.active { border-color: #03c75a; background: #ecfdf5; color: #065f46; }
+    .thumb-grid { display: grid; grid-template-columns: 310px 1fr; gap: 18px; align-items: start; }
+    .thumb-preview-col { display: flex; flex-direction: column; gap: 10px; }
+    .thumb-canvas-wrap {
+      width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden;
+      border: 2px solid var(--border); box-shadow: var(--shadow-md); background: #0f172a;
+    }
+    #blog-thumb-canvas { width: 100%; height: 100%; display: block; }
+
+    /* 썸네일 하단 사이트 주소 바로가기 바 & 사이드 움직이는 클릭 아이콘 */
+    .site-cta-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 13px; border-radius: 14px; color: #fff; text-decoration: none;
+      box-shadow: var(--shadow-md); border: 1.5px solid rgba(255, 255, 255, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      position: relative; overflow: hidden;
+    }
+    .site-cta-bar:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(15, 23, 42, 0.24); }
+    .site-cta-bar.theme-navy { background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%); }
+    .site-cta-bar.theme-coral { background: linear-gradient(135deg, #7c2d12 0%, #e11d48 100%); }
+    .site-cta-bar.theme-emerald { background: linear-gradient(135deg, #064e3b 0%, #059669 100%); }
+    .site-cta-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+    .site-cta-globe {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex; align-items: center; justify-content: center; font-size: 17px;
+    }
+    .site-cta-texts { min-width: 0; flex: 1; }
+    .site-cta-label { font-size: 11px; font-weight: 800; color: #fde047; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .site-cta-url { font-size: 12.5px; font-weight: 900; color: #ffffff; letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+
+    .site-cta-right {
+      flex-shrink: 0; display: flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 5px 10px 5px 8px; border-radius: 999px;
+    }
+    .click-icon-stage {
+      position: relative; width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .click-ripple {
+      position: absolute; width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid #fde047; opacity: 0;
+      animation: clickRipple 1.6s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+    }
+    .click-ripple.delay { animation-delay: 0.55s; }
+    .click-hand-svg {
+      width: 22px; height: 22px; position: relative; z-index: 2;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+      animation: clickTap 1.6s ease-in-out infinite;
+    }
+    .click-pill-txt {
+      font-size: 11px; font-weight: 900; color: #fde047; letter-spacing: 0.4px;
+      animation: clickBadgePulse 1.6s ease-in-out infinite;
+    }
+    @keyframes clickTap {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      35% { transform: translate(-2px, -3px) scale(1.06); }
+      55% { transform: translate(1px, 2px) scale(0.90); }
+      75% { transform: translate(0, 0) scale(1); }
+    }
+    @keyframes clickRipple {
+      0% { transform: scale(0.45); opacity: 0.95; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+    @keyframes clickBadgePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+    .blog-card-mockup {
+      background: #f8fafc; border: 1.5px dashed #94a3b8; border-radius: 14px;
+      padding: 12px; margin-top: 4px;
+    }
+
+    .theme-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+    .theme-pill { border: 1.5px solid var(--border); background: #fff; color: var(--navy); padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .theme-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* 10. 모달 & 토스트 */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(5px);
+      display: none; align-items: center; justify-content: center; padding: 14px; overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
+      border-radius: 20px; padding: 22px 18px; position: relative; box-shadow: var(--shadow-lg);
+    }
+    .modal-close {
+      position: absolute; top: 12px; right: 12px; width: 32px; height: 32px;
+      border-radius: 50%; border: none; background: var(--surface-soft); color: var(--navy);
+      font-size: 16px; font-weight: 800; cursor: pointer;
+    }
+    .modal-local-box {
+      background: var(--bg); border: 2px solid var(--border); border-radius: 16px;
+      padding: 18px 14px; margin: 12px 0; text-align: center;
+    }
+    .modal-local-main { font-size: clamp(22px, 5vw, 32px); font-weight: 900; color: var(--navy); line-height: 1.3; white-space: pre-line; }
+    .pay-method-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    .pay-method-btn { border: 1.5px solid var(--border); background: #fff; color: var(--text); padding: 8px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .pay-method-btn.active { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 12px;
+      font-size: 13px; font-weight: 700; box-shadow: var(--shadow-md);
+      opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer { background: var(--navy); color: #94a3b8; text-align: center; padding: 26px 16px; font-size: 12.5px; }
+    footer strong { color: #fff; display: block; margin-bottom: 4px; font-size: 14px; }
+
+    @media (max-width: 1040px) {
+      .tabs-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .selector-grid, .flight-search-grid, .grid-3, .grid-5, .grid-2, .route-meta, .pay-method-tabs, .thumb-grid {
+        grid-template-columns: 1fr;
+      }
+      .hide-sm { display: none; }
+      .map-stage { height: 330px; }
+    }
+    @media (max-width: 600px) {
+      .tabs-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .tab-btn { min-height: 102px; padding: 11px 10px; }
+      .tab-title { font-size: 14px; }
+      .cn-num-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body data-theme="china">
+
+  <!-- 1. 상단 자동 슬라이드 최저가 전광판 -->
+  <div class="ticker-bar no-print" aria-label="트립닷컴 실시간 최저가 전광판">
+    <div class="ticker-inner">
+      <div class="ticker-label">✈️ <span class="hide-sm">트립닷컴</span> 최저가</div>
+      <button type="button" id="ticker-faretype-btn" class="ticker-toggle-btn" data-action="toggle-fare-type">왕복</button>
+      <button type="button" id="ticker-toggle-btn" class="ticker-toggle-btn" data-action="toggle-ticker">⏸ 정지</button>
+      <div class="ticker-viewport">
+        <div id="ticker-track" class="ticker-track"></div>
+      </div>
+      <span id="ticker-sync-badge" class="ticker-sync-badge hide-sm">🟢 2026-12-14</span>
+      <button type="button" class="ticker-toggle-btn" data-action="refresh-live-fares" title="최신 요금 새로고침">🔄</button>
+    </div>
+  </div>
+
+  <!-- 2. 상단 헤더 -->
+  <header class="top-header no-print">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon">✈️</div>
+        <div>
+          <div class="brand-title">왕초보가 떠나는 중국·일본 여행</div>
+          <div class="brand-sub">외국어 0% 몰라도 공항부터 도보 맛집까지 막힘없이!</div>
+        </div>
+      </div>
+      <button type="button" class="btn-navy" data-action="print">🖨️ 요약 인쇄</button>
+    </div>
+  </header>
+
+  <!-- 3. 히어로 배너 -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">✈️ 13개 초근거리 도시 · 블로그 검증 47개 인기 호텔 · 65+ 도보 찐맛집</div>
+      <h1>왕초보가 떠나는 <span>중국·일본 여행</span></h1>
+      <p>외국어 0% 몰라도 공항 도착부터 호텔 체크인·도보 맛집·쇼핑까지 100% 자유여행!</p>
+    </div>
+  </section>
+
+  <!-- 4. 3단계 맞춤 선택 카드 & 호텔 요약 배너 -->
+  <section class="container selector-wrap no-print">
+    <div class="selector-card">
+      <div class="selector-grid">
+        <div class="step-box">
+          <span class="step-label">STEP 1. 나라 선택</span>
+          <div class="country-btns">
+            <button type="button" class="country-btn" data-action="select-country" data-country="china">🇨🇳 중국 (6도시)</button>
+            <button type="button" class="country-btn" data-action="select-country" data-country="japan">🇯🇵 일본 (7도시)</button>
+          </div>
+        </div>
+        <div class="step-box">
+          <label for="city-select" class="step-label">STEP 2. 도시 선택 (비행시간)</label>
+          <select id="city-select" class="select-input"></select>
+        </div>
+        <div class="step-box">
+          <label for="hotel-select" class="step-label">STEP 3. 블로그 검증 인기 호텔</label>
+          <select id="hotel-select" class="select-input"></select>
+        </div>
+      </div>
+      <div id="hotel-banner" class="hotel-banner"></div>
+    </div>
+  </section>
+
+  <!-- 5. 7단계 대형 번호 카드 메인 메뉴 -->
+  <nav class="tabs-bar no-print" aria-label="7단계 왕초보 여행 가이드 메뉴">
+    <div class="container">
+      <div class="menu-guide-head">
+        <div class="menu-guide-title">🧭 7단계 왕초보 여행 가이드 메뉴 — 번호 순서대로 클릭해 보세요</div>
+        <span class="menu-guide-pill">STEP 1 → 7 원스톱 정복</span>
+      </div>
+      <div class="tabs-grid">
+        <button type="button" class="tab-btn active" data-action="switch-tab" data-tab="flights">
+          <div class="tab-top-row">
+            <span class="tab-num">1</span>
+            <span class="tab-active-tag">현재 보기</span>
+          </div>
+          <div class="tab-emoji">✈️</div>
+          <div>
+            <div class="tab-title">최저가 티켓팅</div>
+            <div class="tab-sub">트립닷컴 노선·결제</div>
+          </div>
+        </button>
+
+        <button type="button" class="tab-btn" data-action="switch-tab" data-tab="entry">
+          <div class="tab-top-row">
+            <span class="tab-num">2</span>
+            <span class="tab-active-tag">현재 보기</span>
+          </div>
+          <div class="tab-emoji">🛂</div>
+          <div>
+            <div class="tab-title">입국신고서·준비물</div>
+            <div class="tab-sub">공식링크·체크리스트</div>
+          </div>
+        </button>
+
+        <button type="button" class="tab-btn" data-action="switch-tab" data-tab="transport">
+          <div class="tab-top-row">
+            <span class="tab-num">3</span>
+            <span class="tab-active-tag">현재 보기</span>
+          </div>
+          <div class="tab-emoji">🚕</div>
+          <div>
+            <div class="tab-title">공항 디디·교통</div>
+            <div class="tab-sub">픽업동선·요금·숫자팁</div>
+          </div>
+        </button>
+
+        <button type="button" class="tab-btn" data-action="switch-tab" data-tab="hotspots">
+          <div class="tab-top-row">
+            <span class="tab-num">4</span>
+            <span class="tab-active-tag">현재 보기</span>
+          </div>
+          <div class="tab-emoji">🗺️</div>
+          <div>
+            <div class="tab-title">도보 맛집·지도</div>
+            <div class="tab-sub">검증맛집·반경지도</div>
+          </div>
+        </button>
+
+        <button type="button" class="tab-btn" data-action="switch-tab" data-tab="payment">
+          <div class="tab-top-row">
+            <span class="tab-num">5</span>
+            <span class="tab-active-tag">현재 보기</span>
+          </div>
+          <div class="tab-emoji">💳</div>
+          <div>
+            <div class="tab-title">알리페이·위챗·QR</div>
+            <div class="tab-sub">수수료팁·필수앱QR</div>
+          </div>
+        </button>
+
+        <button type="button" class="tab-btn" data-action="switch-tab" data-tab="survival">
+          <div class="tab-top-row">
+            <span class="tab-num">6</span>
+            <span class="tab-active-tag">현재 보기</span>
+          </div>
+          <div class="tab-emoji">🗣️</div>
+          <div>
+            <div class="tab-title">생존 회화 보드</div>
+            <div class="tab-sub">음성재생·확대카드</div>
+          </div>
+        </button>
+
+        <button type="button" class="tab-btn" data-action="switch-tab" data-tab="blog">
+          <div class="tab-top-row">
+            <span class="tab-num">7</span>
+            <span class="tab-active-tag">현재 보기</span>
+          </div>
+          <div class="tab-emoji">📝</div>
+          <div>
+            <div class="tab-title">블로그 발행·썸네일</div>
+            <div class="tab-sub">서식복사·PNG제작</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 6. 메인 콘텐츠 영역 -->
+  <main class="container">
+    <div id="app-error-banner" class="warn-box hidden" style="margin-bottom:14px;"></div>
+    <section id="panel-flights" class="tab-panel active"></section>
+    <section id="panel-entry" class="tab-panel"></section>
+    <section id="panel-transport" class="tab-panel"></section>
+    <section id="panel-hotspots" class="tab-panel"></section>
+    <section id="panel-payment" class="tab-panel"></section>
+    <section id="panel-survival" class="tab-panel"></section>
+    <section id="panel-blog" class="tab-panel"></section>
+  </main>
+
+  <footer class="no-print">
+    <strong>왕초보가 떠나는 중국·일본 여행</strong>
+    외국어 0% 몰라도 공항부터 도보 맛집까지 막힘없이! (100% 자체 실행 안정화 버전)
+  </footer>
+
+  <!-- 트립닷컴 티켓팅 모달 -->
+  <div id="ticket-modal" class="modal-backdrop no-print" data-action="close-ticket-bg">
+    <div id="ticket-modal-body" class="modal-card"></div>
+  </div>
+
+  <!-- 전체화면 현지어 보여주기 모달 -->
+  <div id="show-modal" class="modal-backdrop no-print" data-action="close-show-bg">
+    <div class="modal-card" style="text-align:center;">
+      <button type="button" class="modal-close" data-action="close-show" aria-label="닫기">✕</button>
+      <span id="modal-badge" class="badge badge-accent">보여주기 카드</span>
+      <p id="modal-ko" style="margin-top:10px;font-size:14px;color:var(--muted);font-weight:700;"></p>
+      <div class="modal-local-box">
+        <div id="modal-local-main" class="modal-local-main"></div>
+        <div id="modal-local-sub" style="font-size:13px;color:var(--muted);margin-top:8px;font-weight:600;"></div>
+      </div>
+      <p id="modal-pron" style="font-size:15px;font-weight:800;color:var(--amber);"></p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+        <button type="button" class="btn-blue" style="flex:1;min-width:140px;" data-action="speak-modal">🔊 현지어 발음 듣기</button>
+        <button type="button" class="btn-soft" style="flex:1;min-width:140px;" data-action="copy-modal">📋 텍스트 복사</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="toast no-print"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         0. 사이트 접속 시 자동 로드할 외부 요금 피드 설정
+         ========================================================= */
+      const DEFAULT_LIVE_FARE_FEED_URL = ""; // 여기에 구글 시트 웹게시 CSV URL 또는 GitHub Raw JSON URL을 넣으면 방문자 접속 시 매번 자동 로드됩니다.
+      const BASE_FARE_DATE = "2026-12-14";
+
+      /* =========================================================
+         1. 유틸리티 & 안전 가드 함수
+         ========================================================= */
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function fmtKrw(n) { return Number(n || 0).toLocaleString('ko-KR') + '원'; }
+      function formatDateOffset(days) {
+        const d = new Date();
+        d.setDate(d.getDate() + days);
+        return d.toISOString().slice(0, 10);
+      }
+      function getCatEmoji(cat) {
+        if (cat === '맛집') return '🍜';
+        if (cat === '야시장') return '🏮';
+        if (cat === '쇼핑') return '🛍️';
+        return '📸';
+      }
+      function getCatColor(cat) {
+        if (cat === '맛집') return '#ef4444';
+        if (cat === '야시장') return '#f59e0b';
+        if (cat === '쇼핑') return '#8b5cf6';
+        return '#0ea5e9';
+      }
+
+      /* 콤팩트 데이터 빌더 (코드 간결화 및 100% 무결성 보장) */
+      const H = (id, name, engName, localName, localAddress, engAddress, star, tags, lat, lng, summary) =>
+        ({ id, name, engName, localName, localAddress, engAddress, star, tags, lat, lng, summary });
+      const S = (name, cat, walkTime, dx, dy, localName, budget, point, tip) =>
+        ({ name, cat, walkTime, dx, dy, localName, budget, point, tip });
+      const F = (type, airline, duration, baggage, rtFare, owFare, tip) =>
+        ({ type, airline, duration, baggage, fare: rtFare, rtFare, owFare, tip });
+      const T = (name, badge, priceLocal, priceKrw, duration, tips) =>
+        ({ name, badge, priceLocal, priceKrw, duration, tips });
+      const P = (cat, ko, local, pron) => ({ cat, ko, local, pron });
+
+      /* =========================================================
+         2. 13개 도시 · 48개 호텔(한팅 6곳 포함) · 65개 맛집 데이터
+         ========================================================= */
+      const TRAVEL_DATA = {
+        china: {
+          name: '중국', flag: '🇨🇳', langCode: 'zh-CN',
+          checklist: [
+            { id: 'cn_pass', cat: '서류/결제', title: '여권 (유효기간 6개월 이상)', desc: '항공권 영문 성함과 철자가 100% 일치하는지 확인하세요.' },
+            { id: 'cn_arr', cat: '서류/결제', title: '중국 온라인 입국신고서 QR 캡처', desc: '입국 72시간 이내 작성 후 반드시 스크린샷 저장!' },
+            { id: 'cn_pay', cat: '서류/결제', title: '알리페이 & 위챗 실명인증 + 카드 2장 연동', desc: '트래블카드 1장 + 예비 비자/마스터카드 1장을 한국에서 미리 등록하세요.' },
+            { id: 'cn_esim', cat: '통신/기기', title: '홍콩망 eSIM 또는 통신사 로밍', desc: '카톡·구글·인스타 차단을 피하려면 홍콩망 eSIM이나 로밍이 필수입니다.' },
+            { id: 'cn_bat', cat: '통신/기기', title: '보조배터리 (용량 표기 선명한 제품)', desc: '중국 공항 보안검색은 보조배터리에 엄격합니다. 반드시 기내 휴대!' },
+            { id: 'cn_apps', cat: '현지 생존템', title: '고덕지도(Amap) & 파파고 설치', desc: '중국에서는 구글맵 위치가 틀어지므로 고덕지도가 정확도 100%입니다.' }
+          ],
+          phrases: [
+            P('인사', '안녕하세요', '你好', '니하오'),
+            P('인사', '감사합니다', '谢谢', '셰셰'),
+            P('인사', '죄송합니다 / 저기요', '不好意思', '부하오이스'),
+            P('인사', '화장실이 어디예요?', '洗手间在哪里？', '시쇼우지엔 짜이 날?'),
+            P('식당', '2명입니다', '两个人', '량거런'),
+            P('식당', '메뉴판 주세요', '请给我菜单', '칭 게이 워 차이단'),
+            P('식당', '이거 하나 주세요', '这个一个', '쩌거 이거'),
+            P('식당', '고수(샹차이) 빼주세요', '不要香菜', '부야오 샹차이'),
+            P('식당', '덜 맵게 해주세요', '微辣', '웨이 라'),
+            P('식당', '계산해 주세요', '买单', '마이단'),
+            P('식당', '정말 맛있어요!', '太好吃了！', '타이 하오츠러!'),
+            P('쇼핑', '얼마예요?', '多少钱？', '뚜어샤오 치엔?'),
+            P('쇼핑', '알리페이 되나요?', '可以用支付宝吗？', '커이 용 즈푸바오 마?'),
+            P('쇼핑', '면세 되나요?', '可以退税吗？', '커이 투이쉐이 마?'),
+            P('쇼핑', '봉투 주세요', '请给我袋子', '칭 게이 워 따이즈'),
+            P('교통', '여기로 가주세요', '请去这里', '칭 취 쩌리'),
+            P('교통', '체크인 부탁합니다', '我要办理入住', '워 야오 반리 루주'),
+            P('긴급', '도와주세요!', '请帮帮我！', '칭 방방 워!')
+          ],
+          cities: {
+            weihai: {
+              name: '웨이하이', iata: 'WEH', flightTime: '⚡1시간 20분', lowestFare: 157900, rtLow: 157900, owLow: 77200, rtAvg: 398300, bestMonth: '3월', airline: '제주항공',
+              tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-weihai/airfares-sel-weh/',
+              airport: '웨이하이 다수이보 공항 (WEH)',
+              pickupGuide: {
+                title: '🚕 웨이하이 다수이보 공항(WEH) 디디 픽업 동선',
+                warn: '웨이하이는 지하철이 없으므로 알리페이 내 디디(DiDi) 호출이 가장 빠르고 안전합니다.',
+                steps: [
+                  '1층 국제선 도착장 출구로 나옵니다.',
+                  '일반 택시 줄을 지나 정면 야외 주차장(P1) 방향으로 이동합니다.',
+                  '"网约车(호출차량)" 구역에서 디디 호출 → 탑승 시 내 휴대폰 뒷자리 4자리 확인!'
+                ]
+              },
+              flights: [
+                F('트립닷컴 최저가 직항', '제주항공 (7C)', '1시간 20분', '기내 10kg (위탁 별도)', 157900, 77200, '3월 출발 시 가장 저렴! 30일 평균 왕복 398,300원 대비 초특가.'),
+                F('가성비 수하물 포함', '중국동방항공 (MU)', '1시간 20분', '위탁 23kg 포함', 164000, 79900, '무료 위탁 23kg 포함으로 쇼핑객에게 최고 가성비!')
+              ],
+              transport: [
+                T('알리페이 디디(DiDi) 택시', '초보 100% 추천', '약 75~110위안', '약 15,000~21,500원', '약 35~45분', '한러팡 35분, 시내·해변 45분. 알리페이 자동 결제로 잔돈 걱정 끝!'),
+                T('공항 리무진 버스', '가성비', '20위안', '약 3,900원', '약 1시간', '위고광장 방면 탑승 후 호텔까지 디디 5분 이동.')
+              ],
+              hotspots: [
+                S('마마쇼우 (妈妈手 · 한러팡)', '맛집', '도보 4분', 25, -18, '妈妈手韩乐坊店', '1인 70위안', '웨이하이 블로그 1위 꿔바로우·바지락볶음·양꼬치 로컬 맛집', '저녁 6시 전 방문 추천, 알리페이 QR 메뉴판 번역 가능'),
+                S('한러팡 야시장 (韩乐坊夜市)', '야시장', '도보 5분', -32, -22, '韩乐坊夜市', '1인 50위안', '양꼬치·마라롱샤·길거리 간식 천국! 한국어 간판 많아 초보 천국', '밤 7~10시가 가장 활기차고 볼거리가 많습니다.'),
+                S('해산물 스팀 찜 (蒸汽海鲜)', '맛집', '도보 6분', 42, 24, '蒸汽海鲜', '1인 100위안', '살아있는 가리비·새우·전복을 테이블에서 즉석 스팀으로 쪄 먹는 별미', '마지막에 아래 깔린 해물죽이 진짜 하이라이트!'),
+                S('위고광장 쇼핑몰 (威高广场)', '쇼핑', '도보 9분', -48, 30, '威高广场', '쇼핑별 상이', '헤이티·미니소·대형마트가 입점한 웨이하이 최대 복합몰', '지하 푸드코트가 매우 깔끔하고 쾌적합니다.'),
+                S('행복문 공원 (幸福门)', '관광', '도보 11분', 58, -40, '幸福门公园', '무료', '웨이하이 랜드마크! 바다를 배경으로 한 아치형 전망대', '해 질 녘 바닷바람 산책 코스로 최고입니다.')
+              ],
+              hotels: [
+                H('hanting_weihai', '한팅 호텔 웨이하이 기차역·한러팡점', 'Hanting Hotel Weihai Railway Station Hanlefang', '汉庭酒店(威海站韩乐坊店)', '山东省威海市环翠区乐天世纪城附近', 'Near Lotte Century City, Huancui District, Weihai', '3성급 · 4~6만 원대', ['#가성비최강', '#한러팡도보'], 37.4528, 122.1532, '한러팡 야시장·웨이하이역 도보권! 깔끔한 신축 컨디션의 대표 가성비 체인'),
+                H('bliss_weihai', '블리스 인터내셔널 호텔', 'Bliss International Hotel Weihai', '威海铂丽斯国际大酒店', '山东省威海市环翠区乐天世纪城19号', 'No.19 Lotte Century City, Huancui District, Weihai', '5성급 · 8~12만 원대', ['#위치깡패', '#블로그인기'], 37.4562, 122.1520, '한러팡 야시장 도보 3분! 한국어 간판이 많아 왕초보가 가장 편한 5성급'),
+                H('hie_weihai', '홀리데이 인 익스프레스 웨이하이', 'Holiday Inn Express Weihai', '威海智选假日酒店', '山东省威海市环翠区青岛中路', 'Middle Qingdao Road, Huancui District, Weihai', '4성급 · 6~9만 원대', ['#가성비', '#조식포함'], 37.4720, 122.1420, 'IHG 계열 깔끔한 신축 컨디션 & 무료 조식 제공 가성비 1위'),
+                H('blue_horizon_weihai', '웨이하이 블루 호라이즌 호텔', 'Blue Horizon Hotel Weihai', '威海蓝海御华大饭店', '山东省威海市环翠区海滨中路9号', 'No.9 Haibin Middle Road, Huancui District, Weihai', '5성급 · 9~13만 원대', ['#오션뷰', '#블로그인기'], 37.5131, 122.1204, '바다 바로 앞 탁 트인 오션뷰 & 행복문·위고광장 도보 이동')
+              ]
+            },
+            dalian: {
+              name: '다롄', iata: 'DLC', flightTime: '⚡1시간 20분', lowestFare: 185500, rtLow: 185500, owLow: 100000, rtAvg: 330700, bestMonth: '3월', airline: '중국남방항공',
+              tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-dalian/airfares-sel-dlc/',
+              airport: '다롄 저우수이쯔 국제공항 (DLC)',
+              pickupGuide: {
+                title: '🚕 다롄 저우수이쯔 공항(DLC) 디디 픽업 동선',
+                warn: '공항이 시내와 매우 가까워 디디 요금이 7,000~10,000원대로 엄청 저렴합니다!',
+                steps: [
+                  '1층 도착장 출구로 나와 정면 지상 주차장(P1/P2) 방향으로 이동합니다.',
+                  '지하철 2호선 출입구 인근 "网约车(호출차량)" 표지판 구역에서 디디 호출!',
+                  '차량 번호 확인 후 탑승 시 내 휴대폰 뒷자리 4자리를 알려주세요.'
+                ]
+              },
+              flights: [
+                F('트립닷컴 최저가 직항', '중국남방항공 (CZ)', '1시간 20분', '위탁 23kg 포함', 185500, 100000, '3월 출발 최저가! 위탁 23kg 포함 30일 평균 330,700원 대비 초특가.'),
+                F('국적기 편한 시간대', '아시아나항공 (OZ)', '1시간 20분', '위탁 23kg 포함', 238000, 113700, '한국인 승무원과 쾌적한 오전 출발 스케줄.')
+              ],
+              transport: [
+                T('알리페이 디디(DiDi) 택시', '초보 100% 추천', '약 35~50위안', '약 7,000~9,800원', '약 25분', '시내 중산광장·싱하이광장 모두 25분 컷!'),
+                T('지하철 2호선 직통', '최저가', '4위안', '약 800원', '약 30분', '알리페이 Transport(다롄 메트로) QR로 개찰구 바로 통과.')
+              ],
+              hotspots: [
+                S('시딩 성게알 만두 (喜鼎)', '맛집', '도보 6분', 28, -24, '喜鼎海胆水饺', '1인 110위안', '입안에서 톡 터지는 신선한 성게알 만두 다롄 1티어 맛집', '식사 시간 30분 전 방문 추천, 성게알 만두+오이무침 조합 강추'),
+                S('하오짜이라이 둥베이 차이관', '맛집', '도보 7분', -36, 20, '好再来东北菜馆', '1인 65위안', '바삭한 원조 동북식 꿔바로우와 지삼선 로컬 찐맛집', '양이 넉넉해 2명이서 요리 2개+밥이면 충분합니다.'),
+                S('중산광장 (中山广场)', '관광', '도보 5분', 18, 28, '中山广场', '무료', '100년 전 유럽 고딕·르네상스 건축물이 둘러싼 중국 속 작은 유럽', '밤 조명 켜질 때 산책하면 환상적입니다.'),
+                S('러시아 거리 (俄罗斯风情街)', '야시장', '도보 11분', -52, -32, '俄罗斯风情街', '무료 구경', '알록달록한 러시아 전통 건물과 마트료시카·아이스크림 거리', '가볍게 산책하며 사진 찍기 좋습니다.'),
+                S('바이니엔청 쇼핑몰', '쇼핑', '도보 6분', 45, -10, '大连百年城', '쇼핑별 상이', '다롄 젊은이들이 모이는 대형 쇼핑몰과 깔끔한 식당가', '날씨 안 좋을 때 실내 코스로 딱입니다.')
+              ],
+              hotels: [
+                H('hanting_dalian', '한팅 호텔 다롄 중산광장점', 'Hanting Hotel Dalian Zhongshan Square', '汉庭酒店(大连中山广场店)', '辽宁省大连市中山区中山广场附近', 'Near Zhongshan Square, Zhongshan District, Dalian', '3성급 · 4~6만 원대', ['#가성비최강', '#중산광장'], 38.9218, 121.6492, '중산광장 지하철역 인근! 시내 핵심 관광지 도보 이동 최적 가성비 숙소'),
+                H('shangri_dalian', '샹그릴라 다롄', 'Shangri-La Dalian', '大连香格里拉大酒店', '辽宁省大连市中山区人民路66号', 'No.66 Renmin Road, Zhongshan District, Dalian', '5성급 · 12~16만 원대', ['#위치깡패', '#블로그인기'], 38.9228, 121.6562, '중산광장·동강 수성 접근성 최고! 클래식한 5성급 서비스와 조식 맛집'),
+                H('conrad_dalian', '콘래드 다롄', 'Conrad Dalian', '大连康莱德酒店', '辽宁省大连市中山区人民东路33号', 'No.33 Renmin East Road, Zhongshan District, Dalian', '5성급 · 14~19만 원대', ['#오션뷰', '#럭셔리'], 38.9245, 121.6685, '동강(베니스 수성) 바로 앞! 세련된 객실과 항구 오션뷰 호캉스'),
+                H('hyatt_dalian', '그랜드 하얏트 다롄', 'Grand Hyatt Dalian', '大连君悦酒店', '辽宁省大连市沙河口区星海广场C3区33号', 'No.33 C3 Area, Xinghai Square, Dalian', '5성급 · 16~23만 원대', ['#오션뷰', '#블로그인기'], 38.8814, 121.5844, '싱하이광장 바다 직결! 싱하이 대교 야경이 한눈에 펼쳐지는 랜드마크')
+              ]
+            },
+            yantai: {
+              name: '옌타이', iata: 'YNT', flightTime: '⚡1시간 35분', lowestFare: 172900, rtLow: 172900, owLow: 95300, rtAvg: 388000, bestMonth: '10월', airline: '중국동방항공',
+              tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-yantai/airfares-sel-ynt/',
+              airport: '옌타이 펑라이 국제공항 (YNT)',
+              pickupGuide: {
+                title: '🚕 옌타이 펑라이 공항(YNT) 디디 픽업 동선',
+                warn: '공항에서 시내까지 약 50분 거리이므로 환승 없는 디디 직행이 가장 쾌적합니다.',
+                steps: [
+                  '1층 도착장 출구로 나와 외부 환승센터/주차장 방향으로 이동합니다.',
+                  '"网约车(인터넷 택시 승차장)" 표지판을 따라 전용 픽업 구역으로 이동하세요.',
+                  '알리페이 디디 호출 후 차량 번호 확인 → 휴대폰 뒷자리 4자리 확인 후 출발!'
+                ]
+              },
+              flights: [
+                F('트립닷컴 최저가 직항', '중국동방항공 (MU)', '1시간 35분', '위탁 23kg 포함', 172900, 95300, '10월 출발 최저가! 위탁 23kg 포함으로 연태고량주 선물 사 오기 좋아요.'),
+                F('가성비 LCC 직항', '이스타항공 (ZE)', '1시간 35분', '기내 10kg (위탁 선택)', 189000, 95500, '한국 항공사를 선호한다면 이스타항공 직항 특가를 노려보세요.'),
+                F('국적기 직항', '대한항공 (KE)', '1시간 35분', '위탁 23kg 포함', 428000, 268200, '쾌적한 국적기 스케줄과 기내식 제공.')
+              ],
+              transport: [
+                T('알리페이 디디(DiDi) 택시', '초보 100% 추천', '약 110~135위안', '약 21,500~26,300원', '약 50분', '환승 없이 호텔 로비까지 직행하는 가장 편한 방법.')
+              ],
+              hotspots: [
+                S('봉래춘 (蓬莱春 · 100년 전통)', '맛집', '도보 6분', 24, -28, '蓬莱春饭店', '1인 90위안', '100년 역사의 산둥요리 명가! 해삼덮밥·바지락볶음·꿔바로우 일품', '간장 베이스 산둥요리라 한국인 초보 입맛에 100% 맞습니다.'),
+                S('녹차식당 (绿茶餐厅 · 다위에청)', '맛집', '도보 5분', -30, 18, '绿茶餐厅(大悦城店)', '1인 75위안', '분위기 좋은 인테리어와 빵 아이스크림·동파육 가성비 맛집', '쇼핑몰 내부라 깔끔하고 사진 메뉴판 주문이 쉽습니다.'),
+                S('차오양 거리 (朝阳街)', '야시장', '도보 9분', -42, -35, '朝阳街', '무료 구경', '유럽풍 붉은 벽돌 건물과 화려한 조명, 와인바·카페 핫플 거리', '해 질 녘에 가면 인생샷 보장!'),
+                S('장위 와인 문화 박물관', '관광', '도보 5분', 34, 22, '张裕酒文化博物馆', '80위안', '130년 역사 아시아 최대 지하 와인 저장고와 와인 시음 체험', '입장권에 와인 시음이 포함되어 가성비 최고!'),
+                S('다위에청 쇼핑몰 (烟台大悦城)', '쇼핑', '도보 4분', -18, 42, '烟台大悦城', '쇼핑별 상이', '바다 전망과 맛집·카페·기념품 숍이 모인 옌타이 1위 쇼핑몰', '연태고량주·중국 간식 쇼핑하기 좋습니다.')
+              ],
+              hotels: [
+                H('hanting_yantai', '한팅 호텔 옌타이 다위에청점', 'Hanting Hotel Yantai Joy City', '汉庭酒店(烟台大悦城店)', '山东省烟台市芝罘区北马路大悦城附近', 'Near Joy City, Beima Road, Zhifu District, Yantai', '3성급 · 4~5만 원대', ['#가성비최강', '#쇼핑몰인근'], 37.5482, 121.3855, '다위에청 쇼핑몰·옌타이역 인근! 쇼핑과 차오양거리 접근성 최고 가성비 숙소'),
+                H('hilton_yantai', '힐튼 옌타이', 'Hilton Yantai', '烟台世茂希尔顿酒店', '山东省烟台市芝罘区大马路53-1号', 'No.53-1 Dama Road, Zhifu District, Yantai', '5성급 · 11~15만 원대', ['#오션뷰', '#위치깡패'], 37.5425, 121.3965, '장위 와인박물관·차오양거리 도보권! 옌타이 최고층 스카이라인 오션뷰'),
+                H('atour_yantai', '아투어 호텔 옌타이 빈하이 광장', 'Atour Hotel Yantai Binhai Square', '烟台滨海广场亚朵酒店', '山东省烟台市芝罘区大马路128号', 'No.128 Dama Road, Zhifu District, Yantai', '4성급 · 6~8만 원대', ['#가성비', '#위치깡패'], 37.5442, 121.3925, '빈하이 광장·차오양거리 도보 5분! 깔끔한 가성비 감성 호텔')
+              ]
+            },
+            qingdao: {
+              name: '칭다오', iata: 'TAO', flightTime: '⚡1시간 35분', lowestFare: 194700, rtLow: 194700, owLow: 105700, rtAvg: 365000, bestMonth: '9월', airline: '칭다오항공',
+              tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-qingdao/airfares-sel-tao/',
+              airport: '칭다오 자오둥 국제공항 (TAO)',
+              pickupGuide: {
+                title: '🚇 칭다오 자오둥 공항(TAO) 지하철 직통 & 디디(DiDi) 픽업 동선',
+                warn: '✨ 꿀팁: 칭다오 자오둥 공항역(胶东机场站)에서 5.4광장역(五四广场站)까지 지하철로 환승 없이 한 번에(직통) 이동할 수 있습니다! (디디 이용 시 절대 1층 밖으로 나가지 말고 3층 GTC 주차빌딩으로 이동하세요.)',
+                steps: [
+                  '[🚇 지하철 직통 · 추천] 공항 도착층(1F) → 에스컬레이터로 지하 1층(B1) GTC 교통환승센터 "地铁(지하철)" 표지판 이동 → 개찰구 통과 후 탑승.',
+                  '[🚇 5.4광장역 한 번에 하차] 환승 없이 "五四广场站 (5.4광장역)"까지 직통 하차! (약 55~60분, 7~8위안 · 샹그릴라·시내 도보 이동 최적화)',
+                  '[🚕 디디(DiDi) 이용 시] 1F → 2F → 3F 이동 → GTC 주차빌딩 "网约车(호출차량)" A1~B5 구역에서 탑승 (약 80~110위안, 짐 많을 때 추천).'
+                ]
+              },
+              flights: [
+                F('트립닷컴 최저가 직항', '칭다오항공 (QW)', '1시간 35분', '위탁 20~23kg 확인', 194700, 105700, '9월 출발 최저가! 30일 평균 왕복 365,000원 대비 초특가 노선.'),
+                F('가성비 LCC 직항', '제주항공 (7C)', '1시간 35분', '기내 10kg (위탁 별도)', 214000, 105700, '주말 2박 3일 밤도깨비 칭다오 먹방 여행으로 최고 인기!'),
+                F('수하물 포함 FSC', '산동항공 (SC)', '1시간 35분', '위탁 23kg 포함', 248000, 125300, '칭다오 맥주 굿즈와 간식을 넉넉히 사 올 분께 추천.'),
+                F('편한 시간대 FSC', '중국동방항공 (MU)', '1시간 35분', '위탁 23kg 포함', 278000, 139200, '오전 출발 직항으로 첫날부터 여유롭게 5·4광장 관광!')
+              ],
+              transport: [
+                T('지하철 직통 (공항역 → 5.4광장역)', '🚇 지하철 직통 (환승 없음 · 한 번에 이동!)', '약 7~8위안', '약 1,500원', '약 55~60분', '1F→B1 GTC "地铁(지하철)" 탑승 후 환승 없이 五四广场站(5.4광장역)까지 한 번에 직통 하차! 알리페이 Transport QR 또는 현장 발매기(알리페이 가능) 이용.'),
+                T('알리페이 디디(DiDi) 택시', '짐 많을 때 추천', '약 80~110위안', '약 15,500~21,500원', '약 55분', '짐이 많거나 가족 여행이라면 3F GTC 주차빌딩 "网约车" A1~B5 구역에서 디디 타고 호텔 정문까지 직행!')
+              ],
+              hotspots: [
+                S('루위 (炉鱼 · 믹스몰)', '맛집', '도보 3분', 20, -22, '炉鱼(青岛万象城店)', '1인 85위안', '칭다오 블로그 부동의 1위! 마늘맛 농어구이(蒜香味)에 야채·두부피 추가 필수', '고수 못 드시면 "부야오 샹차이" 꼭 말씀하세요!'),
+                S('춘화루 (春和楼 · 135년 전통)', '맛집', '도보 8분', -44, -26, '春和楼', '1인 80위안', '135년 전통의 바삭한 탕수육·향라새우·삼선만두 노포 맛집', '1층은 회전율이 빠르고 알리페이 QR 주문이 편리합니다.'),
+                S('선거 어수이자오 (船歌鱼水饺)', '맛집', '도보 4분', 32, 18, '船歌鱼水饺(万象城店)', '1인 75위안', '오징어 먹물 만두·삼치 만두로 유명한 칭다오 대표 해산물 만두', '4색 만두 모둠(全家福) 시키면 모든 맛을 다 볼 수 있어요!'),
+                S('와이포지아 (外婆家)', '맛집', '도보 4분', 26, -6, '外婆家(万象城店)', '1인 65위안', '가성비 마파두부와 갈릭새우 당면찜으로 유명한 한국인 인기 식당', '사진 메뉴판으로 주문이 쉬워 초보자에게 딱!'),
+                S('5·4 광장 & 레이저쇼', '야시장', '도보 6분', -28, 36, '五四广场', '무료', '칭다오 상징 붉은 횃불과 고층 빌딩 전체가 빛나는 화려한 조명쇼', '저녁 7시 30분~8시 30분 조명쇼 시간에 맞춰 산책하세요.'),
+                S('완샹청 / 믹스몰 (青岛万象城)', '쇼핑', '도보 3분', 12, -32, '青岛万象城', '쇼핑별 상이', '칭다오 최대 쇼핑몰! 헤이티, 팝마트, 맛집 총집합', '비 오거나 더울 때 하루 종일 놀기 좋습니다.')
+              ],
+              hotels: [
+                H('guanyunli_qd', '월드 관윈리 호텔 (칭다오역 앞)', 'World Guanyunli Hotel Qingdao', '青岛观云里酒店', '山东省青岛市市南区广西路', 'Guangxi Road, Shinan District, Qingdao', '4성급 · 9~13만 원대', ['#블로그인기', '#독일식정원'], 36.0635, 120.3145, '100년 독일식 정원 감성 & 칭다오역·잔교 코앞! 최근 한국 블로그 1위 핫플'),
+                H('shangri_qd', '샹그릴라 칭다오 (5·4광장)', 'Shangri-La Qingdao', '青岛香格里拉大酒店', '山东省青岛市市南区香港中路9号', 'No.9 Xianggang Middle Road, Shinan District, Qingdao', '5성급 · 13~18만 원대', ['#위치깡패', '#블로그인기'], 36.0662, 120.3826, '5·4광장 & 초대형 믹스몰(완샹청) 도보 2분! 칭다오 대표 5성급'),
+                H('hilton_qd_gb', '힐튼 칭다오 골든 비치', 'Hilton Qingdao Golden Beach', '青岛金沙滩希尔顿酒店', '山东省青岛市黄岛区嘉陵江东路1号', 'No.1 Jialingjiang East Road, Huangdao District, Qingdao', '5성급 · 11~15만 원대', ['#오션뷰', '#유럽풍성'], 35.9625, 120.2450, '동화 속 유럽풍 성 외관과 황금빛 해변 오션뷰! 호캉스 끝판왕')
+              ]
+            },
+            shanghai: {
+              name: '상하이', iata: 'SHA', flightTime: '⚡2시간 15분', lowestFare: 322800, rtLow: 322800, owLow: 159400, rtAvg: 474400, bestMonth: '3월', airline: '이스타항공',
+              tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-shanghai/airfares-sel-sha/',
+              airport: '상하이 푸둥(PVG) / 홍차오(SHA) 공항',
+              pickupGuide: {
+                title: '🚕 상하이 푸둥 공항(PVG) 디디 픽업 정밀 동선 (T1 / T2)',
+                warn: '일반 택시 줄과 디디(网约车) 픽업존이 완전히 분리되어 있습니다. 터미널별 주차장을 확인하세요!',
+                steps: [
+                  '[T1 제1터미널] 1층 8번 출구로 나와 횡단보도를 건너 "P1 주차장 网约车 구역" 이동.',
+                  '[T2 제2터미널] 건물 내부에서 "Parking P2 / 网约车" 표지판을 따라 "P2 주차장" 진입.',
+                  '주차장 내 기둥 번호를 확인해 디디 호출 시 선택하면 기사님이 정확히 찾아옵니다!'
+                ]
+              },
+              flights: [
+                F('트립닷컴 최저가 직항', '이스타항공 (ZE)', '2시간 15분', '기내 10kg (위탁 별도)', 322800, 159400, '3월 출발 최저가! 30일 평균 왕복 474,400원 대비 알뜰 직항.'),
+                F('초특가 LCC 직항', '춘추항공 (9C)', '2시간 15분', '기내 7kg (위탁 별도)', 329000, 159400, '가벼운 짐으로 떠날 때 인기 많은 상하이 직항.'),
+                F('수하물 포함 FSC', '중국동방항공 (MU)', '2시간 10분', '위탁 23kg 포함', 368000, 185000, '하루 10편 이상 운항해 시간대 선택이 매우 자유롭습니다.')
+              ],
+              transport: [
+                T('알리페이 디디(DiDi) 택시', '초보 100% 추천', '약 145~185위안', '약 28,000~36,000원', '약 50~55분', '캐리어가 있다면 지하철 보안검색 없이 편한 디디가 최고!'),
+                T('지하철 2호선 직통 / 마그레브', '가성비/체험', '7위안 (마그레브 50위안)', '약 1,400~10,500원', '약 45~70분', '2호선 직통으로 인민광장·난징동루역까지 환승 없이 한 번에!')
+              ],
+              hotspots: [
+                S('헝지우이치엔 양꼬치 (很久以前)', '맛집', '도보 4분', -24, -20, '很久以前羊肉串', '1인 130위안', '자동 회전 숯불 생양꼬치와 이마 쿨패치 서비스 상하이 1위 맛집', '오후 4시 반쯤 위챗/현장 웨이팅 걸면 대기 시간을 줄입니다.'),
+                S('라이라이샤오룽 (莱莱小笼)', '맛집', '도보 6분', -38, 22, '莱莱小笼', '1인 55위안', '미쉐린 빕구르망 선정! 육즙 가득한 게살 소롱포 성지', '오픈런 추천, 생강채(姜丝) 추가해서 식초 찍어 드세요!'),
+                S('홍쿠이지아 마라룽샤 (红盔甲)', '맛집', '도보 7분', 32, 26, '红盔甲小龙虾', '1인 140위안', '마늘맛(蒜蓉) 민물가재 요리 원조! 한국인 입맛 저격 찐맛집', '남은 마늘 소스에 면 사리(拌面) 비벼 먹으면 끝판왕!'),
+                S('와이탄 야경 (外滩)', '야시장', '도보 10분', 54, -24, '外滩', '무료', '동방명주와 푸둥 마천루가 한눈에 펼쳐지는 상하이 필수 야경 명소', '저녁 7시~10시 조명 점등 시간에 꼭 걸어보세요.'),
+                S('난징동루 보행가 (南京东路)', '쇼핑', '도보 2분', 14, -12, '南京东路步行街', '무료 구경', '상하이의 명동! M&M 월드, 팝마트, 미니소 랜드 초대형 쇼핑 거리', '화려한 네온사인이 켜지는 밤에 걸으면 최고입니다.'),
+                S('예원 & 예원 옛거리 (豫园)', '관광', '도보 14분', 48, 44, '豫园', '옛거리 무료', '명나라 전통 정원과 황금빛 야경, 빨대 꽂아 먹는 대왕 만두', '저녁에 불이 켜질 때 방문하면 영화 속 한 장면 같습니다.')
+              ],
+              hotels: [
+                H('hanting_shanghai', '한팅 호텔 상하이 난징동루점', 'Hanting Hotel Shanghai Nanjing East Road', '汉庭酒店(上海南京东路步行街店)', '上海市黄浦区南京东路步行街附近', 'Near Nanjing East Road, Huangpu District, Shanghai', '3성급 · 7~9만 원대', ['#가성비최강', '#난징동루'], 31.2360, 121.4790, '난징동루역·와이탄 도보권! 비싼 상하이 중심가에서 만나는 초가성비 명당'),
+                H('radisson_highland', '래디슨 컬렉션 하이랜드 상하이', 'Radisson Collection Hyland Shanghai', '上海海仑宾馆', '上海市黄浦区南京东路505号', 'No.505 Nanjing East Road, Huangpu District, Shanghai', '5성급 · 14~20만 원대', ['#위치깡패', '#블로그인기'], 31.2358, 121.4802, '난징동루 보행가 정중앙 직결! 리모델링 완료로 깔끔함+위치 모두 1위'),
+                H('grand_central_sh', '그랜드 센트럴 호텔 상하이', 'Grand Central Hotel Shanghai', '上海大酒店', '上海市黄浦区九江路505号', 'No.505 Jiujiang Road, Huangpu District, Shanghai', '5성급 · 15~21만 원대', ['#블로그인기', '#위치깡패'], 31.2367, 121.4810, '난징동루 2분 & 와이탄 도보 10분! 한국인 만족도 부동의 1위 5성급'),
+                H('regent_bund_sh', '리젠트 상하이 온 더 번드', 'Regent Shanghai on the Bund', '上海海鸥丽晶酒店', '上海市虹口区黄浦路60号', 'No.60 Huangpu Road, Hongkou District, Shanghai', '5성급 · 35~50만 원대', ['#동방명주뷰', '#럭셔리'], 31.2455, 121.4915, '객실 창문 너머로 동방명주와 와이탄 야경이 파노라마로 펼쳐지는 초럭셔리')
+              ]
+            },
+            beijing: {
+              name: '베이징', iata: 'BJS', flightTime: '⚡2시간 10분', lowestFare: 262700, rtLow: 262700, owLow: 144500, rtAvg: 415100, bestMonth: '3월', airline: '아시아나항공',
+              tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-beijing/airfares-sel-bjs/',
+              airport: '베이징 수도(PEK) / 다싱(PKX) 공항',
+              pickupGuide: {
+                title: '🚕 베이징 수도(PEK) / 다싱(PKX) 공항 디디 픽업 동선',
+                warn: '베이징 공항은 규모가 매우 크므로 터미널별 지정 주차빌딩 층수를 꼭 확인하세요!',
+                steps: [
+                  '[수도공항 PEK T2] 2번 주차빌딩(P2) 1층 "网约车" 전용 구역 이동.',
+                  '[수도공항 PEK T3] 3번 주차빌딩(P3) 지하 2층(B2) H구역 "网约车" 전용존 이동.',
+                  '[다싱공항 PKX] 지하 1층 주차빌딩(P1/P2) "网约车" 구역에서 디디 호출!'
+                ]
+              },
+              flights: [
+                F('트립닷컴 최저가 직항', '아시아나항공 (OZ)', '2시간 10분', '위탁 23kg 포함', 262700, 144500, '3월 출발 최저가! 국적기인데도 30일 평균 415,100원 대비 초특가.'),
+                F('수하물 포함 FSC', '에어차이나 (CA)', '2시간 10분', '위탁 23kg 포함', 298000, 151400, '수도공항(PEK) 직항이 왕푸징 시내 접근성이 가장 좋습니다.'),
+                F('다싱/수도 직항', '중국남방항공 (CZ)', '2시간 15분', '위탁 23kg 포함', 312000, 156600, '다싱공항 직항 포함 다양한 시간대 선택 가능.'),
+                F('국적기 편한 시간대', '대한항공 (KE)', '2시간 10분', '위탁 23kg 포함', 319000, 159300, '김포 출발 노선도 많아 서울 도심 출발 시 편리합니다.')
+              ],
+              transport: [
+                T('알리페이 디디(DiDi) 택시', '초보 추천', '약 100~130위안', '약 19,500~25,300원', '약 50분', '짐이 많으면 디디 직행, 러시아워에는 공항철도 추천!'),
+                T('수도공항철도 + 지하철', '정시성 최고', '25위안+4위안', '약 5,600원', '약 50분', '알리페이 베이징 교통카드로 바로 QR 태그 가능.')
+              ],
+              hotspots: [
+                S('시지민푸 오리구이 (四季民福)', '맛집', '도보 5분', -26, -24, '四季民福烤鸭店', '1인 150위안', '바삭한 오리 껍질을 설탕에 찍어 먹는 베이징 1티어 북경오리', '2명이라면 오리 반 마리(半只) + 베추어 샐러드면 충분합니다.'),
+                S('팡주안창 69호 자장면', '맛집', '도보 8분', 32, -30, '方砖厂69号炸酱面', '1인 35위안', '미쉐린 빕구르망 연속 선정! 정통 베이징식 춘장 자장면 성지', '회전율이 매우 빨라 줄이 길어도 15분이면 입장합니다.'),
+                S('난먼 샤브식 훠궈 (南门涮肉)', '맛집', '도보 9분', 38, 28, '南门涮肉', '1인 120위안', '전통 구리냄비에 신선한 양고기를 데쳐 마장 소스에 찍어 먹는 별미', '매운맛 없이 담백해서 초보·부모님 동반 여행에 최고!'),
+                S('왕푸징 보행가 (王府井)', '쇼핑', '도보 2분', -12, 16, '王府井步行街', '쇼핑별 상이', '베이징 최대 번화가! APM 몰, 백화점, 전통 과자점 총집합', 'APM 몰 5~6층에 깔끔한 베이징 맛집들이 모여있습니다.'),
+                S('자금성 / 고궁박물원 (故宫)', '관광', '도보 15분', -58, -14, '故宫博物院', '40~60위안', '세계 최대 규모 황실 궁궐! 베이징 여행의 하이라이트', '방문 7일 전 위챗에서 여권번호로 사전 예약 필수!')
+              ],
+              hotels: [
+                H('hanting_beijing', '한팅 호텔 베이징 왕푸징점', 'Hanting Hotel Beijing Wangfujing', '汉庭酒店(北京王府井店)', '北京市东城区王府井大街附近', 'Near Wangfujing Street, Dongcheng District, Beijing', '3성급 · 7~10만 원대', ['#가성비최강', '#왕푸징'], 39.9135, 116.4128, '왕푸징 보행거리·자금성 인근! 베이징 핵심 관광지 도보 이동 가성비 1위 체인'),
+                H('hilton_bj_wfj', '힐튼 베이징 왕푸징', 'Hilton Beijing Wangfujing', '北京王府井希尔顿酒店', '北京市东城区王府井东街8号', 'No.8 Wangfujing East Street, Dongcheng District, Beijing', '5성급 · 18~25만 원대', ['#블로그인기', '#위치깡패'], 39.9165, 116.4135, '왕푸징 메인 거리 1분 & APM몰 코앞! 넓은 객실의 5성급 정석'),
+                H('novotel_bj', '노보텔 베이징 피스', 'Novotel Beijing Peace', '北京诺富特和平宾馆', '北京市东城区王府井金鱼胡同3号', 'No.3 Jinyu Hutong, Wangfujing, Dongcheng District, Beijing', '4성급 · 11~15만 원대', ['#위치깡패', '#가족추천'], 39.9145, 116.4148, '진위후퉁역 도보 3분! 한국인 가족 여행객에게 가장 인기 많은 호텔')
+              ]
+            }
+          }
+        },
+
+        japan: {
+          name: '일본', flag: '🇯🇵', langCode: 'ja-JP',
+          checklist: [
+            { id: 'jp_vjw', cat: '서류/결제', title: 'Visit Japan Web 통합 QR 캡처', desc: '입국+세관 통합 QR 1개를 미리 스크린샷으로 저장해 두세요.' },
+            { id: 'jp_money', cat: '서류/결제', title: '트래블카드 + 엔화 비상 현금', desc: '로컬 라멘 자판기, 신사, 포장마차에서는 현금만 받는 곳이 많습니다.' },
+            { id: 'jp_esim', cat: '통신/기기', title: '일본 eSIM / 포켓와이파이', desc: '구글맵과 파파고 사용을 위해 하루 1~2GB 이상 넉넉하게 준비하세요.' },
+            { id: 'jp_plug', cat: '통신/기기', title: '110V 돼지코 어댑터 (2~3개)', desc: '일본 콘센트는 11자 모양입니다. 멀티탭과 함께 챙기면 편리합니다.' },
+            { id: 'jp_ic', cat: '현지 생존템', title: '모바일 스이카(아이폰) / 이코카', desc: '애플월렛에 스이카를 추가하면 지하철·편의점을 1초 만에 통과!' }
+          ],
+          phrases: [
+            P('인사', '안녕하세요', 'こんにちは', '곤니치와'),
+            P('인사', '감사합니다', 'ありがとうございます', '아리가토 고자이마스'),
+            P('인사', '죄송합니다 / 저기요', 'すみません', '스미마셍'),
+            P('인사', '화장실이 어디예요?', 'トイレはどこですか？', '토이레와 도코데스카?'),
+            P('식당', '2명입니다', '二人です', '후타리데스'),
+            P('식당', '한국어 메뉴판 있나요?', '韓国語メニューはありますか？', '칸코쿠고 메뉴 아리마스카?'),
+            P('식당', '이거 하나 주세요', 'これを一つください', '코레오 히토츠 쿠다사이'),
+            P('식당', '물 주세요', 'お水をください', '오미즈 쿠다사이'),
+            P('식당', '계산해 주세요', 'お会計をお願いします', '오카이케이 오네가이시마스'),
+            P('식당', '정말 맛있어요!', 'おいしいです！', '오이시이데스!'),
+            P('쇼핑', '얼마예요?', 'いくらですか？', '이쿠라데스카?'),
+            P('쇼핑', '카드 되나요?', 'カードは使えますか？', '카도 츠카에마스카?'),
+            P('쇼핑', '면세 되나요?', '免税はできますか？', '멘제이 데키마스카?'),
+            P('쇼핑', '봉투 주세요', '袋をください', '후쿠로 쿠다사이'),
+            P('교통', '여기로 가주세요', 'ここまでお願いします', '코코마데 오네가이시마스'),
+            P('교통', '체크인 부탁합니다', 'チェックインをお願いします', '첵쿠인 오네가이시마스'),
+            P('교통', '짐 좀 맡길 수 있나요?', '荷物を預けられますか？', '니모츠 아즈케라레마스카?'),
+            P('긴급', '도와주세요!', '助けてください！', '타스케테 쿠다사이!')
+          ],
+          cities: {
+            kitakyushu: {
+              name: '기타큐슈', iata: 'KKJ', flightTime: '⚡1시간 25분', lowestFare: 228000, rtLow: 228000, owLow: 98600, rtAvg: 420000, bestMonth: '8월', airline: '진에어',
+              tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-kitakyushu-city/airfares-sel-kkj/',
+              airport: '기타큐슈 공항 (KKJ)',
+              pickupGuide: {
+                title: '🚌 기타큐슈 공항(KKJ) → 고쿠라역 직통 리무진 동선',
+                warn: '공항 규모가 아담해 입국 심사 후 3분 만에 리무진 승강장에 도착합니다!',
+                steps: [
+                  '1층 도착장 출구로 나오면 바로 앞 버스 승강장이 보입니다.',
+                  '"1번 승강장 (小倉駅行 / 고쿠라역행)" 논스톱 리무진 버스에 탑승하세요.',
+                  '교통카드(스이카/이코카) 태그 또는 현금 710엔 결제 → 33분 만에 고쿠라역 도착!'
+                ]
+              },
+              flights: [
+                F('트립닷컴 최저가 직항', '진에어 (LJ)', '1시간 25분', '위탁 15kg 포함', 228000, 98600, '8월 출발 최저가! 위탁 15kg 기본 포함에 입국 심사도 10분 컷.')
+              ],
+              transport: [
+                T('공항 리무진 버스 (고쿠라역 논스톱)', '초보 100% 추천', '710엔', '약 6,500원', '약 33분', '고쿠라역 바로 앞에 내려주어 도보로 모든 호텔 이동 가능!')
+              ],
+              hotspots: [
+                S('가라토 시장 (唐戸市場 · 모지코 연계)', '맛집', '연계 25분', 52, -38, '唐戸市場', '1인 2,000엔', '주말·공휴일 신선한 참치·복어 초밥을 골라 먹는 바다 앞 초밥 천국', '금·토·일 오전 10시~오후 2시 방문 필수!'),
+                S('탄가 시장 (旦過市場)', '맛집', '도보 9분', -32, 26, '旦過市場', '1인 1,500엔', '밥 한 공기를 사서 시장 반찬을 올려 먹는 기타큐슈의 부엌', '오전 10시~오후 4시 사이에 방문하세요.'),
+                S('우오마치 긴텐가이 아케이드', '야시장', '도보 5분', -20, -18, '魚町銀天街', '1인 2,000엔', '일본 최초의 아케이드 상점가! 원조 야키우동과 이자카야', '기타큐슈 명물 철판 야키우동을 꼭 드셔보세요.'),
+                S('아뮤플라자 고쿠라', '쇼핑', '도보 2분', 16, 12, 'アミュプラザ小倉', '쇼핑별 상이', '고쿠라역 직결 복합 쇼핑몰! 드럭스토어·무인양품·맛집', '지하 식품관 저녁 할인 도시락이 꿀맛!'),
+                S('고쿠라성 (小倉城)', '관광', '도보 12분', -48, -10, '小倉城', '350엔', '고즈넉한 일본 전통 성곽과 바로 옆 리버워크 쇼핑몰', '밤 라이트업이 특히 아름답습니다.')
+              ],
+              hotels: [
+                H('jr_kokura', 'JR 큐슈 스테이션 호텔 고쿠라', 'JR Kyushu Station Hotel Kokura', 'JR九州ステーションホテル小倉', '福岡県北九州市小倉北区浅野1-1-1', '1-1-1 Asano, Kokurakita-ku, Kitakyushu', '4성급 · 10~14만 원대', ['#위치깡패', '#블로그인기'], 33.8868, 130.8825, '고쿠라역 직결! 공항 리무진 내리자마자 1분 만에 체크인'),
+                H('daiwa_kokura', '다이와 로이넷 호텔 고쿠라', 'Daiwa Roynet Hotel Kokura-Ekimae', 'ダイワロイネットホテル小倉駅前', '福岡県北九州市小倉北区魚町1-5-14', '1-5-14 Uomachi, Kokurakita-ku, Kitakyushu', '3.5성급 · 8~11만 원대', ['#가성비', '#위치깡패'], 33.8852, 130.8812, '고쿠라역 도보 4분 & 아케이드 바로 앞! 화장실·욕실 분리형 쾌적 객실'),
+                H('rihga_kokura', '리가 로얄 호텔 고쿠라', 'Rihga Royal Hotel Kokura', 'リーガロイヤルホテル小倉', '福岡県北九州市小倉北区浅野2-14-2', '2-14-2 Asano, Kokurakita-ku, Kitakyushu', '5성급 · 11~16만 원대', ['#고층뷰', '#호캉스'], 33.8885, 130.8850, '고쿠라역 육교 연결! 29층 초고층 시티·바다뷰 5성급')
+              ]
+            },
+            fukuoka: {
+              name: '후쿠오카', iata: 'FUK', flightTime: '⚡1시간 20분', lowestFare: 252600, rtLow: 252600, owLow: 90900, rtAvg: 487400, bestMonth: '10월', airline: '이스타항공',
+              tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-fukuoka/airfares-sel-fuk/',
+              airport: '후쿠오카 공항 (FUK)',
+              pickupGuide: {
+                title: '🚌 후쿠오카 공항(FUK) → 하카타·텐진 초간단 동선',
+                warn: '국제선 터미널에는 지하철역이 없습니다! 무료 셔틀로 국내선 이동하거나 국제선 직행 버스/택시를 타세요.',
+                steps: [
+                  '[지하철] 국제선 1층 밖 1번 승강장에서 무료 셔틀버스 탑승 (약 10~15분 소요).',
+                  '국내선 하차 후 지하 "후쿠오카공항역" 진입 → 하카타 5분(260엔), 텐진 11분!',
+                  '[택시/버스 직행] 국제선 1층에서 하카타역 직행 버스(310엔) 또는 택시(약 1,600엔, 12분).'
+                ]
+              },
+              flights: [
+                F('트립닷컴 최저가 직항', '이스타항공 (ZE)', '1시간 20분', '기내 10kg (위탁 별도)', 252600, 90900, '10월 출발 최저가! 30일 평균 왕복 487,400원 대비 초특가.'),
+                F('수하물 포함 LCC', '진에어 (LJ)', '1시간 20분', '위탁 15kg 포함', 264000, 94100, '돈키호테 쇼핑 계획이 있다면 위탁 15kg 포함 진에어가 유리!'),
+                F('다양한 시간대 LCC', '티웨이항공 (TW)', '1시간 20분', '기내 10kg (위탁 선택)', 272000, 102800, '오전·오후 스케줄이 촘촘해 1박 2일 일정에 딱 좋습니다.'),
+                F('국적기 편한 시간대', '대한항공 (KE)', '1시간 15분', '위탁 23kg 포함', 318000, 144300, '오전 일찍 도착해 점심부터 모츠나베·라멘 투어 가능!')
+              ],
+              transport: [
+                T('택시 (국제선 → 하카타/텐진)', '2인 이상 강력 추천', '1,600~2,200엔', '약 14,700~20,200원', '약 12~18분', '후쿠오카 공항은 시내 초근거리! 2명 이상이면 택시가 제일 편합니다.'),
+                T('무료 셔틀 + 지하철 공항선', '1인 가성비', '260엔', '약 2,400원', '약 25분', '스이카/이코카 태그로 하카타역·텐진역 바로 도착.')
+              ],
+              hotspots: [
+                S('니쿠이치 야키니쿠 (肉いち)', '맛집', '도보 7분', 34, 24, '焼肉 肉いち 博多店', '1인 3,500엔', '후쿠오카 가성비 와규 야키니쿠 1위! 특선 7종 모둠 필수', '출국 전 인터넷 사전 예약 필수, 예약 못하면 오픈런!'),
+                S('하카타 모츠나베 오오야마', '맛집', '도보 5분', 20, -18, '博多もつ鍋 おおやま', '1인 2,500엔', '고소한 대창과 진한 미소 육수의 후쿠오카 필수 음식', '1인 정식도 가능해 혼밥 초보자도 OK!'),
+                S('토리마부시 (とりまぶし)', '맛집', '도보 8분', -34, -22, '博多 華味鳥 とりまぶし', '1인 1,800엔', '숯불 닭구이 덮밥을 4가지 방식으로 즐기는 미쉐린 추천 맛집', '마지막에 진한 닭 육수 부어 오차즈케로 마무리!'),
+                S('캐널시티 하카타 (분수쇼)', '야시장', '도보 7분', -26, 20, 'キャナルシティ博多', '무료 구경', '화려한 3D 프로젝션 분수쇼와 라멘 스타디움, 프랑프랑', '저녁 정시마다 열리는 분수쇼가 볼만합니다.'),
+                S('하카타 아뮤플라자 & 한큐', '쇼핑', '도보 4분', 28, -4, 'アミュプラザ博多', '쇼핑별 상이', '포켓몬 센터, 무인양품, 명란젓·토리몬 과자 선물 총집합', '지하 1층 데이토스가 선물 쇼핑 천국!'),
+                S('구시다 신사 (櫛田神社)', '관광', '도보 7분', -38, 4, '櫛田神社', '무료', '하카타의 수호신사! 거대한 축제 장식 상시 전시', '캐널시티와 붙어있어 함께 산책하기 좋습니다.')
+              ],
+              hotels: [
+                H('mitsui_gion', '미츠이 가든 호텔 후쿠오카 기온', 'Mitsui Garden Hotel Fukuoka Gion', '三井ガーデンホテル福岡祇園', '福岡県福岡市博多区博多駅前2-8-15', '2-8-15 Hakataekimae, Hakata-ku, Fukuoka', '4성급 · 15~22만 원대', ['#대욕장', '#블로그인기'], 33.5910, 130.4148, '최상층 노천 대욕장 완비! 하카타역·캐널시티 중간 위치 블로그 부동의 1위'),
+                H('blossom_premier', '더 블라썸 하카타 프리미어', 'THE BLOSSOM HAKATA Premier', 'THE BLOSSOM HAKATA Premier', '福岡県福岡市博多区博多駅前2-8-12', '2-8-12 Hakataekimae, Hakata-ku, Fukuoka', '4.5성급 · 18~26만 원대', ['#대욕장', '#럭셔리'], 33.5906, 130.4142, '후쿠오카 대욕장 만족도 최고! 신축급 럭셔리 감성과 쾌적한 룸 컨디션'),
+                H('blossom_chuo', 'JR 큐슈 호텔 블로섬 하카타 추오', 'JR Kyushu Hotel Blossom Hakata Chuo', 'JR九州ホテル ブラッサム博多中央', '福岡県福岡市博多区博多駅前2-2-11', '2-2-11 Hakataekimae, Hakata-ku, Fukuoka', '4성급 · 14~20만 원대', ['#위치깡패', '#블로그인기'], 33.5892, 130.4178, '하카타역 하카타구치 도보 2분! 깔끔한 객실과 퀄리티 높은 조식'),
+                H('solaria_tenjin', '솔라리아 니시테츠 호텔 후쿠오카', 'Solaria Nishitetsu Hotel Fukuoka', 'ソラリア西鉄ホテル福岡', '福岡県福岡市中央区天神2-2-43', '2-2-43 Tenjin, Chuo-ku, Fukuoka', '4성급 · 16~23만 원대', ['#위치깡패', '#텐진중심'], 33.5898, 130.3995, '텐진 시내 한복판 & 백화점·지하상가 직결! 쇼핑·나카스 포장마차 최적')
+              ]
+            },
+            nagasaki: {
+              name: '나가사키', iata: 'NGS', flightTime: '⚡1시간 30분', lowestFare: 330300, rtLow: 330300, owLow: 201600, rtAvg: 615600, bestMonth: '6월', airline: '대한항공',
+              tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-nagasaki/airfares-sel-ngs/',
+              airport: '나가사키 공항 (NGS)',
+              pickupGuide: {
+                title: '🚌 나가사키 공항(NGS) → 시내 리무진 동선',
+                warn: '나가사키 공항은 바다 위 인공섬이므로 리무진 버스가 시내 이동의 정석입니다.',
+                steps: [
+                  '1층 도착장 출구로 나와 바로 앞 "5번 버스 승강장"으로 이동합니다.',
+                  '나가사키역(종점) 또는 신치 차이나타운 경유 리무진 탑승 (1,200엔, 스이카/카드 가능).',
+                  '약 35~43분이면 나가사키역·시내 중심에 바로 도착합니다!'
+                ]
+              },
+              flights: [
+                F('트립닷컴 최저가 직항', '대한항공 (KE)', '1시간 30분', '위탁 23kg 포함', 330300, 201600, '6월 출발 최저가! 30일 평균 왕복 615,600원 대비 초특가 직항.'),
+                F('경유 알뜰 노선', '제주항공 (경유)', '경유 운항', '기내 10kg (위탁 별도)', 312700, 147800, '경유 노선으로 편도 14만 원대 이동 가능.')
+              ],
+              transport: [
+                T('공항 리무진 버스 (5번 승강장)', '초보 100% 추천', '1,200엔', '약 11,000원', '약 35~43분', '신치 차이나타운·나가사키역 모두 직통 연결.')
+              ],
+              hotspots: [
+                S('코잔로 (江山楼 · 원조 나가사키 짬뽕)', '맛집', '도보 8분', 28, 32, '江山楼 中華街本店', '1인 1,500엔', '진한 사골·해물 육수의 특상 나가사키 짬뽕 & 바삭한 사라우동 성지', '점심 피크타임 피해 오후 2~4시 방문하면 여유롭습니다.'),
+                S('나가사키 와규 퓨어 (焼肉 ピュア)', '맛집', '도보 6분', -24, 22, '長崎和牛 焼肉ピュア', '1인 3,500엔', '농협 직영으로 합리적인 가격에 즐기는 최고급 나가사키 와규', '런치 세트는 2,000엔대로 가성비 최고!'),
+                S('나가사키 신치 차이나타운', '야시장', '도보 8분', 34, 26, '長崎新地中華街', '1인 1,500엔', '일본 3대 차이나타운! 동파육 만두(카쿠니만쥬) 길거리 간식', '따끈한 카쿠니만쥬는 필수 길거리 간식!'),
+                S('아뮤플라자 & 카모메 시장', '쇼핑', '도보 2분', -14, -18, 'アミュプラザ長崎', '쇼핑별 상이', '원조 나가사키 카스테라(후쿠사야·분메이도) 총집합', '카모메 시장에서 카스테라 선물을 한 번에 구매하세요.'),
+                S('이나사야마 전망대', '관광', '셔틀 10분', -54, -36, '稲佐山展望台', '1,250엔', '세계 신 3대 야경으로 꼽히는 황홀한 항구 야경', '해 질 녘에 올라가 노을과 야경을 함께 감상하세요.')
+              ],
+              hotels: [
+                H('jr_nagasaki', 'JR 큐슈 호텔 나가사키', 'JR Kyushu Hotel Nagasaki', 'JR九州ホテル長崎', '長崎県長崎市尾上町1-1', '1-1 Onouemachi, Nagasaki-shi, Nagasaki', '3.5성급 · 10~14만 원대', ['#위치깡패', '#가성비'], 32.7522, 129.8702, '나가사키역 아뮤플라자 직결! 비 안 맞고 이동하는 최고 접근성'),
+                H('forza_nagasaki', '호텔 포르자 나가사키', 'Hotel Forza Nagasaki', 'ホテルフォルツァ長崎', '長崎県長崎市浜町4-11', '4-11 Hamamachi, Nagasaki-shi, Nagasaki', '3.5성급 · 9~13만 원대', ['#가성비', '#블로그인기'], 32.7440, 129.8772, '하마노마치 아케이드 정중앙! 객실 마사지 쿠션·와인 서비스 인기'),
+                H('hilton_nagasaki', '힐튼 나가사키', 'Hilton Nagasaki', 'ヒルトン長崎', '長崎県長崎市尾上町4-2', '4-2 Onouemachi, Nagasaki-shi, Nagasaki', '5성급 · 18~26만 원대', ['#대욕장', '#신축5성급'], 32.7525, 129.8685, '나가사키역 서쪽 출구 1분 직결! 최신식 5성급 컨디션과 대욕장 완비')
+              ]
+            },
+            kumamoto: {
+              name: '구마모토', iata: 'KMJ', flightTime: '⚡1시간 35분', lowestFare: 267000, rtLow: 267000, owLow: 120500, rtAvg: 490000, bestMonth: '6월', airline: '티웨이항공',
+              tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-kumamoto-city/airfares-sel-kmj/',
+              airport: '아소 구마모토 공항 (KMJ)',
+              pickupGuide: {
+                title: '🚌 아소 구마모토 공항(KMJ) → 시내 리무진 동선',
+                warn: '구마모토 공항 리무진은 카드 터치(컨택리스)와 교통카드 모두 지원합니다!',
+                steps: [
+                  '1층 도착장 출구 밖 "4번 버스 승강장"으로 이동합니다.',
+                  '사쿠라마치 버스터미널(40분) 또는 종점 구마모토역(50분) 방면 리무진 탑승 (1,000엔).',
+                  '시내 중심 호텔은 사쿠라마치 하차, 역 직결 호텔은 구마모토역 하차!'
+                ]
+              },
+              flights: [
+                F('트립닷컴 최저가 직항', '티웨이항공 (TW)', '1시간 35분', '기내 10kg (위탁 별도)', 267000, 120500, '6월 출발 최저가! 30일 평균 왕복 490,000원 대비 알뜰 직항.'),
+                F('가성비 LCC 직항', '제주항공 (7C)', '1시간 35분', '기내 10kg (위탁 별도)', 282000, 124200, '쿠마몬 굿즈 쇼핑 시 위탁 수하물 추가 옵션 추천.'),
+                F('국적기 직항', '대한항공 (KE)', '1시간 35분', '위탁 23kg 포함', 295000, 124000, '위탁 23kg 포함 29만 원대! 가성비 최고 국적기.')
+              ],
+              transport: [
+                T('공항 리무진 버스 (4번 승강장)', '초보 100% 추천', '1,000엔', '약 9,200원', '약 40~50분', '환승 없이 사쿠라마치·구마모토역까지 한 번에!')
+              ],
+              hotspots: [
+                S('카츠레츠테이 본점 (勝烈亭)', '맛집', '도보 3분', 22, -16, '勝烈亭 新市街本店', '1인 2,200엔', '타베로그 구마모토 1위·미쉐린 빕구르망! 입에서 녹는 흑돼지 돈카츠', '쿠로부타 로스카츠 정식 강추! 11시 30분 오픈 전 대기 추천'),
+                S('고쿠테이 라멘 (黒亭)', '맛집', '도보 6분', -34, 24, '熊本ラーメン 黒亭', '1인 1,100엔', '고소한 흑마늘 기름과 노른자 2개가 올라간 정통 구마모토 라멘', '달걀노른자 라멘(玉子入りラーメン)이 시그니처!'),
+                S('시모토리 아케이드', '야시장', '도보 4분', 28, 18, '下通アーケード', '1인 2,000엔', '구마모토 최대 번화가! 돈키호테, 이자카야, 맛집 밀집', '지붕이 있어 비가 와도 쾌적하게 구경합니다.'),
+                S('아뮤플라자 구마모토', '쇼핑', '도보 2분', -20, -24, 'アミュプラザくまもと', '쇼핑별 상이', '실내 대형 폭포 정원이 있는 최신 쇼핑몰! 쿠마몬 굿즈', '6~7층 식당가가 매우 쾌적합니다.'),
+                S('구마모토성 (熊本城)', '관광', '도보 10분', -12, -48, '熊本城', '800엔', '일본 3대 명성 중 하나! 웅장한 검은 천수각과 공중 산책로', '아침 일찍 가면 한적하게 관람 가능합니다.')
+              ],
+              hotels: [
+                H('blossom_kumamoto', '더 블로썸 구마모토', 'THE BLOSSOM KUMAMOTO', 'THE BLOSSOM KUMAMOTO', '熊本県熊本市西区春日3-15-26', '3-15-26 Kasuga, Nishi-ku, Kumamoto', '4.5성급 · 14~20만 원대', ['#대욕장', '#블로그인기'], 32.7895, 130.6895, '구마모토역 & 아뮤플라자 직결! 신축 럭셔리 객실과 최고급 대욕장'),
+                H('ref_kumamoto', 'REF 구마모토 바이 베셀 호텔', 'REF Kumamoto by VESSEL HOTELS', 'レフ熊本 by ベッセルホテルズ', '熊本県熊本市中央区新市街7-2', '7-2 Shinshigai, Chuo-ku, Kumamoto', '4성급 · 11~15만 원대', ['#대욕장', '#위치깡패'], 32.8005, 130.7072, '시모토리 아케이드 1분! 노천 목욕탕·무료 웰컴 드링크 블로그 대인기'),
+                H('mitsui_kumamoto', '미츠이 가든 호텔 구마모토', 'Mitsui Garden Hotel Kumamoto', '三井ガーデンホテル熊本', '熊本県熊本市中央区紺屋今町1-20', '1-20 Koyaimamachi, Chuo-ku, Kumamoto', '3.5성급 · 8~12만 원대', ['#가성비', '#쿠마몬룸'], 32.7965, 130.7032, '사쿠라마치 도보 5분! 귀여운 쿠마몬 테마 객실과 깔끔한 가성비')
+              ]
+            },
+            takamatsu: {
+              name: '다카마쓰', iata: 'TAK', flightTime: '⚡1시간 40분', lowestFare: 238600, rtLow: 238600, owLow: 100000, rtAvg: 460000, bestMonth: '9월', airline: '에어서울',
+              tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-takamatsu/airfares-sel-tak/',
+              airport: '다카마쓰 공항 (TAK)',
+              pickupGuide: {
+                title: '🚌 다카마쓰 공항(TAK) → 시내·항구 리무진 동선',
+                warn: '한국발 항공편 도착 시간에 맞춰 리무진 버스가 바로 대기하고 있습니다!',
+                steps: [
+                  '1층 도착장 출구 밖 "2번 버스 승강장"으로 이동합니다.',
+                  'JR 다카마쓰역 방면 리무진 탑승 (1,000엔, 스이카/카드 가능).',
+                  '시내 아케이드는 가와라마치(35분), 항구·역은 종점 다카마쓰역(45분) 하차!'
+                ]
+              },
+              flights: [
+                F('트립닷컴 최저가 직항', '에어서울 (RS)', '1시간 40분', '기내 10kg (위탁 별도)', 238600, 112700, '9월 출발 최저가! 리무진 무료 쿠폰 이벤트를 자주 하니 꼭 확인하세요.'),
+                F('수하물 포함 LCC', '진에어 (LJ)', '1시간 40분', '위탁 15kg 포함', 245000, 100000, '편도 10만 원대 특가 + 위탁 15kg 포함으로 우동 선물 쇼핑 최적!')
+              ],
+              transport: [
+                T('공항 리무진 버스 (2번 승강장)', '초보 100% 추천', '1,000엔', '약 9,200원', '약 35~45분', '다카마쓰 시내 주요 호텔 인근에 모두 정차합니다.')
+              ],
+              hotspots: [
+                S('마츠시타 제면소 (松下製麺所)', '맛집', '도보 9분', -36, 26, '松下製麺所', '1인 300엔', '250엔대 셀프 제면소 우동! 직접 면을 데쳐 먹는 로컬 성지', '오전 7시 오픈! 아침 식사로 우동 한 그릇 강추'),
+                S('우동 바카이치다이 (うどんバカ一代)', '맛집', '도보 11분', 44, 20, 'うどんバカ一代', '1인 600엔', '버터·후추·날계란을 비벼 먹는 "가마버터 우동" 전국 1위 성지', '오전 6~8시 오픈런하면 웨이팅 0분!'),
+                S('라이온도리 야간 먹자골목', '야시장', '도보 4분', 20, -18, 'ライオン通り', '1인 2,000엔', '저녁에 불이 켜지는 로컬 이자카야와 통닭다리 구이(잇카쿠)', '소도시 감성을 제대로 느낄 수 있습니다.'),
+                S('마루가메마치 아케이드', '쇼핑', '도보 2분', -14, -14, '丸亀町グリーン', '쇼핑별 상이', '일본에서 가장 긴 지붕형 아케이드 상점가! 로프트·드럭스토어', '비 오는 날에도 쾌적하게 쇼핑합니다.'),
+                S('다카마쓰항 (나오시마 선착장)', '관광', '도보 4분', 10, -42, '高松港', '왕복 990엔', '쿠사마 야요이 노란 호박이 있는 예술의 섬 "나오시마" 관문', '아침 페리를 여유롭게 탈 수 있습니다.')
+              ],
+              hotels: [
+                H('clement_takamatsu', 'JR 호텔 클레멘트 다카마쓰', 'JR Hotel Clement Takamatsu', 'JRホテルクレメント高松', '香川県高松市浜ノ町1-1', '1-1 Hamanocho, Takamatsu, Kagawa', '4.5성급 · 13~19만 원대', ['#오션뷰', '#위치깡패'], 34.3518, 134.0475, '다카마쓰역 & 나오시마 페리 선착장 도보 2분! 예술섬 투어 1티어'),
+                H('daiwa_takamatsu', '다이와 로이넷 호텔 다카마쓰', 'Daiwa Roynet Hotel Takamatsu', 'ダイワロイネットホテル高松', '香川県高松市丸亀町8-23', '8-23 Marugamemachi, Takamatsu, Kagawa', '3.5성급 · 9~13만 원대', ['#위치깡패', '#가성비'], 34.3422, 134.0495, '마루가메마치 아케이드 정중앙! 쇼핑·맛집·우동 투어 도보 최적화'),
+                H('dormy_takamatsu', '도미 인 다카마쓰', 'Dormy Inn Takamatsu', 'ドーミーイン高松', '香川県高松市瓦町1-10-10', '1-10-10 Kawaramachi, Takamatsu, Kagawa', '3.5성급 · 10~14만 원대', ['#대욕장', '#무료야식라멘'], 34.3398, 134.0490, '천연 온천 대욕장 + 밤 9시 반 무료 야식 라멘(요나키소바) & 아이스크림!')
+              ]
+            },
+            osaka: {
+              name: '오사카', iata: 'OSA', flightTime: '⚡1시간 50분', lowestFare: 264300, rtLow: 264300, owLow: 87700, rtAvg: 329600, bestMonth: '10월', airline: '이스타항공',
+              tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-osaka/airfares-sel-osa/',
+              airport: '간사이 국제공항 (KIX)',
+              pickupGuide: {
+                title: '🚆 간사이 공항(KIX) → 난바·신사이바시 라피트 동선',
+                warn: '난바·도톤보리 숙소라면 파란색 JR이 아니라 "빨간색 난카이(Nankai)" 개찰구로 가셔야 합니다!',
+                steps: [
+                  '제1터미널 2층 연결통로로 나와 "간사이공항역"으로 건너갑니다.',
+                  '빨간색 Nankai 개찰구에서 특급 라피트(35분, 1,490엔) 또는 공항급행(45분, 970엔) 탑승!',
+                  '종점 "난바역" 하차 시 도톤보리·신사이바시 모든 호텔로 도보 이동 가능합니다.'
+                ]
+              },
+              flights: [
+                F('트립닷컴 최저가 직항', '이스타항공 (ZE)', '1시간 50분', '기내 10kg (위탁 별도)', 264300, 111900, '10월 출발 최저가! 30일 평균 왕복 329,600원 대비 초특가.'),
+                F('편도 최저가 LCC', '피치항공 (MM)', '1시간 50분', '기내 7kg (위탁 별도)', 269000, 87700, '편도 87,700원 초특가! 가벼운 짐으로 떠날 때 최고.'),
+                F('인기 시간대 LCC', '티웨이항공 (TW)', '1시간 50분', '기내 10kg (위탁 선택)', 278000, 111900, '오전 일찍 출발하는 항공편은 간사이 입국 줄이 짧아 유리합니다.'),
+                F('국적기 편한 시간대', '대한항공 (KE)', '1시간 45분', '위탁 23kg 포함', 315000, 134900, '김포→간사이 노선도 있어 접근성이 매우 좋습니다.')
+              ],
+              transport: [
+                T('난카이 특급 라피트 (Rapi:t)', '초보 100% 추천', '1,490엔', '약 13,700원', '약 35분', '지정석이라 캐리어 두고 편하게 난바역까지 직통!'),
+                T('난카이 공항급행 / 리무진', '가성비', '970엔 / 1,800엔', '약 8,900~16,500원', '약 45~55분', '공항급행은 스이카 태그만으로 바로 탑승 가능합니다.')
+              ],
+              hotspots: [
+                S('후쿠타로 (福太郎 · 난바 본점)', '맛집', '도보 5분', 24, 22, '福太郎 本店', '1인 1,800엔', '오사카 1티어 네기야키·오코노미야키! 바삭하고 촉촉한 철판 구이', '오픈 20분 전 대기 추천, 한국어 메뉴판 구비'),
+                S('리쿠로 오지상 치즈케이크', '맛집', '도보 4분', -20, 20, 'りくろーおじさんの店', '1홀 1,065엔', '종소리 울릴 때마다 갓 구워 나오는 폭신폭신 오사카 필수 디저트', '테이크아웃 줄이 훨씬 빠릅니다!'),
+                S('이치란 라멘 도톤보리 본점', '맛집', '도보 3분', 18, -14, '一蘭 道頓堀店', '1인 1,200엔', '한국어 주문 용지로 초보도 쉽게 즐기는 진한 돈코츠 라멘', '비밀소스 2~3단계 + 마늘 추가가 황금 레시피!'),
+                S('도톤보리 & 글리코상', '야시장', '도보 3분', -10, -24, '道頓堀 グリコサイン', '무료 구경', '오사카의 상징 글리코상 네온사인과 타코야끼·길거리 음식', '리버크루즈를 타면 야경이 환상적입니다.'),
+                S('돈키호테 도톤보리점', '쇼핑', '도보 4분', 32, -22, 'ドン・キホーテ 道頓堀店', '쇼핑별 상이', '대관람차가 붙어있는 24시간 쇼핑 천국! 동전파스·과자', '오전이나 오후 3시쯤 가면 줄이 짧습니다.'),
+                S('호젠지 요코초', '관광', '도보 5분', 12, 34, '法善寺横丁', '무료', '이끼 낀 부동명왕상과 전통 돌바닥이 남아있는 고즈넉한 골목', '화려한 도톤보리 바로 옆에서 옛 일본 감성을 느껴보세요.')
+              ],
+              hotels: [
+                H('cross_osaka', '크로스 호텔 오사카', 'Cross Hotel Osaka', 'クロスホテル大阪', '大阪府大阪市中央区心斎橋筋2-5-15', '2-5-15 Shinsaibashisuji, Chuo-ku, Osaka', '4성급 · 18~26만 원대', ['#위치깡패', '#블로그인기'], 34.6698, 135.5008, '글리코상 도보 1분! 쇼핑 후 짐 내려놓기 최고의 도톤보리 랜드마크'),
+                H('namba_oriental', '난바 오리엔탈 호텔', 'Namba Oriental Hotel', 'なんばオリエンタルホテル', '大阪府大阪市中央区千日前2-8-17', '2-8-17 Sennichimae, Chuo-ku, Osaka', '4성급 · 15~22만 원대', ['#위치깡패', '#가족추천'], 34.6658, 135.5032, '난바역 도보 3분 & 1층에 다이소·맛집 입점! 한국인 최애 가족 호텔'),
+                H('sotetsu_namba', '소테츠 그랜드 프레사 오사카 난바', 'Sotetsu Grand Fresa Osaka-Namba', '相鉄グランドフレッサ 大阪なんば', '大阪府大阪市中央区日本橋1-1-13', '1-1-13 Nipponbashi, Chuo-ku, Osaka', '3.5성급 · 9~14만 원대', ['#가성비', '#위치깡패'], 34.6672, 135.5062, '닛폰바시역 1분 & 도톤보리·쿠로몬시장 코앞! 가성비 갑 인기 호텔')
+              ]
+            },
+            tokyo: {
+              name: '도쿄', iata: 'TYO', flightTime: '⚡2시간 20분', lowestFare: 287100, rtLow: 287100, owLow: 96500, rtAvg: 522800, bestMonth: '9월', airline: '티웨이항공',
+              tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-tokyo/airfares-sel-tyo/',
+              airport: '도쿄 나리타(NRT) / 하네다(HND) 공항',
+              pickupGuide: {
+                title: '🚆 나리타(NRT) / 하네다(HND) → 도쿄 시내 동선',
+                warn: '나리타에서 신주쿠·시부야는 N\'EX, 우에노는 스카이라이너, 긴자는 1,300엔 버스가 최고입니다!',
+                steps: [
+                  '[신주쿠·시부야] 나리타 B1층 빨간색 JR 개찰구 → N\'EX 직통 (약 80분, 왕복 5,000엔).',
+                  '[우에노·도심] 나리타 B1층 → 게이세이 스카이라이너 (41분, 2,580엔).',
+                  '[하네다(HND) 도착 시] 도쿄 모노레일 또는 게이큐선으로 도심까지 단 25분 컷!'
+                ]
+              },
+              flights: [
+                F('트립닷컴 최저가 직항', '티웨이항공 (TW)', '2시간 20분', '기내 10kg (위탁 별도)', 287100, 104200, '9월 출발 최저가! 30일 평균 왕복 522,800원 대비 초특가.'),
+                F('편도 최저가 LCC', '이스타항공 (ZE)', '2시간 20분', '기내 10kg (위탁 별도)', 296900, 96500, '편도 96,500원 초특가! 나리타 도착 후 스카이라이너로 41분 컷.'),
+                F('가성비 LCC 직항', '에어서울 (RS)', '2시간 20분', '기내 10kg (위탁 별도)', 299000, 98200, '좌석 간격이 넉넉해 2시간대 비행도 쾌적합니다.'),
+                F('국적기 편한 시간대', '대한항공 (KE)', '2시간 15분', '위탁 23kg 포함', 369000, 172400, '김포→하네다 노선 선택 시 도쿄 도심까지 25분 만에 도착!')
+              ],
+              transport: [
+                T('JR 나리타 익스프레스 (N\'EX)', '신주쿠·시부야 1위', '왕복 5,000엔', '약 46,000원(왕복)', '약 1시간 20분', '외국인 전용 왕복 티켓을 사면 편도당 2,500엔으로 대폭 할인!'),
+                T('스카이라이너 / TYO-NRT 버스', '우에노·긴자 1위', '1,300~2,580엔', '약 12,000~23,700원', '약 41~65분', '우에노는 스카이라이너 41분 컷, 도쿄역·긴자는 1,300엔 버스 추천!')
+              ],
+              hotspots: [
+                S('우메오카 스시노 미도리', '맛집', '도보 6분', 28, -22, '梅丘寿司の美登利', '1인 2,800엔', '가성비 끝판왕 특선 초밥! 장어·참치 뱃살 퀄리티 최고', '번호표 앱/현장 사전 발권 필수!'),
+                S('규카츠 모토무라 (牛かつ もと村)', '맛집', '도보 4분', -22, -16, '牛かつ もと村 新宿', '1인 2,200엔', '개인 화로에 직접 구워 먹는 겉바속촉 도쿄 필수 소고기 카츠', '오후 3~4시쯤 가면 웨이팅이 적습니다.'),
+                S('오모이데 요코초', '야시장', '도보 6분', -34, 18, '思い出横丁', '1인 2,500엔', '옛 일본 감성 가득한 골목에서 즐기는 숯불 야키토리와 생맥주', '현금만 받는 가게가 많으니 엔화를 챙기세요.'),
+                S('돈키호테 신주쿠 가부키초점', '쇼핑', '도보 2분', 14, 14, 'ドン・キホーテ 新宿', '쇼핑별 상이', '24시간 대형 잡화점! 간식·의약품·기념품 원스톱 쇼핑', '여권과 영수증을 꼭 챙겨 면세 혜택을 받으세요.'),
+                S('도쿄도청 무료 전망대', '관광', '도보 14분', -56, 30, '東京都庁展望室', '무료', '45층 높이에서 무료로 감상하는 도쿄 파노라마 뷰와 야경', '맑은 오전에는 멀리 후지산까지 보입니다!')
+              ],
+              hotels: [
+                H('gracery_shinjuku', '호텔 그레이서리 신주쿠 (고질라)', 'Hotel Gracery Shinjuku', 'ホテルグレイスリー新宿', '東京都新宿区歌舞伎町1-19-1', '1-19-1 Kabukicho, Shinjuku-ku, Tokyo', '4성급 · 22~32만 원대', ['#블로그인기', '#위치깡패'], 35.6952, 139.7021, '거대한 고질라 머리가 반겨주는 신주쿠 랜드마크! 밤늦게까지 놀기 최고'),
+                H('sotetsu_ginza', '소테츠 프레사 인 긴자 나나초메', 'Sotetsu Fresa Inn Ginza-Nanachome', '相鉄フレッサイン 銀座七丁目', '東京都中央区銀座7-11-12', '7-11-12 Ginza, Chuo-ku, Tokyo', '3.5성급 · 14~20만 원대', ['#가성비', '#위치깡패'], 35.6692, 139.7635, '긴자 식스 도보 2분! 비싼 도쿄에서 가장 합리적인 긴자 가성비 호텔'),
+                H('mitsui_ginza', '미츠이 가든 호텔 긴자 프리미어', 'Mitsui Garden Hotel Ginza Premier', '三井ガーデンホテル銀座プレミア', '東京都中央区銀座8-13-1', '8-13-1 Ginza, Chuo-ku, Tokyo', '4.5성급 · 25~36만 원대', ['#도쿄타워뷰', '#호캉스'], 35.6675, 139.7628, '전 객실 고층 도쿄타워·긴자 시티뷰! 고급스럽고 쾌적한 도쿄 호캉스 1위')
+              ]
+            }
+          }
+        }
+      };
+
+      const ESSENTIAL_APPS = [
+        { id: 'alipay', name: '알리페이 (Alipay)', desc: '중국 결제·디디·지하철 필수 1위', ios: 'https://apps.apple.com/kr/app/alipay-simplify-your-life/id333206289', android: 'https://play.google.com/store/apps/details?id=com.eg.android.AlipayGphone' },
+        { id: 'wechat', name: '위챗 (WeChat)', desc: '식당 QR 주문·웨이팅·예약 필수', ios: 'https://apps.apple.com/kr/app/wechat/id414478124', android: 'https://play.google.com/store/apps/details?id=com.tencent.mm' },
+        { id: 'amap', name: '고덕지도 (Amap)', desc: '중국 내비·도보 길찾기 정확도 100%', ios: 'https://apps.apple.com/kr/app/amap-global/id461703208', android: 'https://play.google.com/store/apps/details?id=com.autonavi.minimap' },
+        { id: 'trip', name: '트립닷컴 (Trip.com)', desc: '항공권·호텔 최저가 실시간 예약', ios: 'https://apps.apple.com/kr/app/trip-com-travel-deals/id681752345', android: 'https://play.google.com/store/apps/details?id=ctrip.english' },
+        { id: 'papago', name: '파파고 (Papago)', desc: '메뉴판 사진 번역·음성 통역 필수', ios: 'https://apps.apple.com/kr/app/naver-papago-ai-translator/id1147874819', android: 'https://play.google.com/store/apps/details?id=com.naver.labs.translator' }
+      ];
+
+      const CN_NUMBERS = [
+        { d: '1', hanzi: '一', pinyin: 'yī / yāo', ko: '이 / 야오', phoneKo: '야오', tts: '幺', badge: '번호는 야오!' },
+        { d: '2', hanzi: '二', pinyin: 'èr', ko: '얼', phoneKo: '얼', tts: '二' },
+        { d: '3', hanzi: '三', pinyin: 'sān', ko: '싼', phoneKo: '싼', tts: '三' },
+        { d: '4', hanzi: '四', pinyin: 'sì', ko: '쓰', phoneKo: '쓰', tts: '四' },
+        { d: '5', hanzi: '五', pinyin: 'wǔ', ko: '우', phoneKo: '우', tts: '五' },
+        { d: '6', hanzi: '六', pinyin: 'liù', ko: '리우', phoneKo: '리우', tts: '六' },
+        { d: '7', hanzi: '七', pinyin: 'qī', ko: '치', phoneKo: '치', tts: '七' },
+        { d: '8', hanzi: '八', pinyin: 'bā', ko: '빠', phoneKo: '빠', tts: '八' },
+        { d: '9', hanzi: '九', pinyin: 'jiǔ', ko: '지우', phoneKo: '지우', tts: '九' },
+        { d: '0', hanzi: '零', pinyin: 'líng', ko: '링', phoneKo: '링', tts: '零' }
+      ];
+
+      function convertDidiDigits(raw) {
+        const clean = String(raw || '').replace(/[^0-9]/g, '').slice(0, 4);
+        if (!clean) return null;
+        const map = {};
+        CN_NUMBERS.forEach(n => { map[n.d] = n; });
+        const items = clean.split('').map(ch => map[ch]).filter(Boolean);
+        return {
+          digits: clean,
+          spaced: clean.split('').join(' · '),
+          hanziPairs: items.map(i => `${i.hanzi}(${i.phoneKo})`).join(' · '),
+          koRead: items.map(i => i.phoneKo).join(' · '),
+          ttsText: items.map(i => i.tts).join(' ')
+        };
+      }
+
+      /* =========================================================
+         3. 앱 상태 & 안전한 스토리지/클립보드/음성 헬퍼
+         ========================================================= */
+      const state = {
+        country: 'china',
+        city: 'qingdao',
+        hotelId: 'guanyunli_qd',
+        activeTab: 'flights',
+        tickerPaused: false,
+        fareType: 'rt',
+        liveFeedUrl: '',
+        fareSyncStatus: `트립닷컴 최신 데이터 반영됨 (${BASE_FARE_DATE})`,
+        fareSyncShort: BASE_FARE_DATE,
+        fareCenterOpen: false,
+        fareCenterMode: 'feed',
+        origin: 'sel',
+        ddate: formatDateOffset(14),
+        rdate: formatDateOffset(17),
+        passengers: 1,
+        selectedFlightIdx: 0,
+        payMethod: 'simple',
+        preChecks: { c1: false, c2: false, c3: false, c4: false },
+        checkCat: '전체',
+        hotspotFilter: '전체',
+        selectedSpotIdx: -1,
+        simMode: 'scan',
+        qrOS: 'ios',
+        survivalFilter: '전체',
+        checklist: {},
+        didiPhone4: '1024',
+        modal: { speakText: '', langCode: 'zh-CN' },
+        blogTitleIdx: 0,
+        thumbTheme: 'navy',
+        thumbBadge: '',
+        thumbTitle: '',
+        thumbSub: '',
+        siteUrl: '',
+        siteLabel: '무료 여행 가이드 바로가기',
+        embedUrlOnCanvas: true,
+        showBlogCardPreview: false,
+        syncUrl: '',
+        lastSynced: '기본 내장 최신 데이터',
+        addType: 'hotspot'
+      };
+
+      let toastTimer = null;
+
+      function getDefaultSiteUrl() {
+        try {
+          const href = window.location && window.location.href ? window.location.href : '';
+          if (href.startsWith('http://') || href.startsWith('https://')) {
+            return href.split('?')[0].split('#')[0];
+          }
+        } catch (e) {}
+        return 'https://travel-guide-kr.pages.dev';
+      }
+
+      function safeLoadChecklist() {
+        try {
+          const raw = window.localStorage.getItem('beginner_cj_v6');
+          if (raw) state.checklist = JSON.parse(raw) || {};
+        } catch (e) { state.checklist = {}; }
+        try {
+          const savedUrl = window.localStorage.getItem('beginner_cj_site_url');
+          const savedLabel = window.localStorage.getItem('beginner_cj_site_label');
+          state.siteUrl = savedUrl || getDefaultSiteUrl();
+          if (savedLabel) state.siteLabel = savedLabel;
+        } catch (e) {
+          state.siteUrl = getDefaultSiteUrl();
+        }
+      }
+      function safeSaveSitePrefs() {
+        try {
+          window.localStorage.setItem('beginner_cj_site_url', state.siteUrl || '');
+          window.localStorage.setItem('beginner_cj_site_label', state.siteLabel || '');
+        } catch (e) {}
+      }
+      function safeSaveChecklist() {
+        try { window.localStorage.setItem('beginner_cj_v6', JSON.stringify(state.checklist)); } catch (e) {}
+      }
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+      }
+      function safeCopy(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          showToast('클립보드에 복사되었습니다! 📋');
+        } catch (e) { showToast('복사에 실패했습니다.'); }
+      }
+      function safeSpeak(text, langCode) {
+        try {
+          if (typeof window.speechSynthesis === 'undefined') { showToast('이 브라우저는 음성 재생을 지원하지 않습니다.'); return; }
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = langCode; u.rate = 0.88;
+          window.speechSynthesis.speak(u);
+          showToast('현지어 발음을 재생합니다 🔊');
+        } catch (e) { showToast('음성 재생이 제한된 환경입니다.'); }
+      }
+
+      function getCurrent() {
+        const c = TRAVEL_DATA[state.country];
+        const city = c.cities[state.city];
+        const hotel = city.hotels.find(h => h.id === state.hotelId) || city.hotels[0];
+        return { c, city, hotel };
+      }
+      function getAllCitiesRanked() {
+        const list = [];
+        ['china', 'japan'].forEach(ck => {
+          const cObj = TRAVEL_DATA[ck];
+          Object.entries(cObj.cities).forEach(([cityKey, cityObj]) => {
+            const displayFare = state.fareType === 'ow' ? (cityObj.owLow || cityObj.lowestFare) : (cityObj.rtLow || cityObj.lowestFare);
+            list.push({ country: ck, flag: cObj.flag, cityKey, displayFare, ...cityObj });
+          });
+        });
+        return list.sort((a, b) => a.displayFare - b.displayFare);
+      }
+      function buildTripFlightUrl(cityObj) {
+        const ttype = state.fareType === 'ow' ? 'ow' : 'rt';
+        return `https://kr.trip.com/flights/showfarefirst?dcity=${state.origin.toLowerCase()}&acity=${cityObj.iata.toLowerCase()}&ddate=${state.ddate}${ttype === 'rt' ? `&rdate=${state.rdate}` : ''}&triptype=${ttype}&class=y&quantity=${state.passengers}&curr=KRW&locale=ko-KR`;
+      }
+
+      /* =========================================================
+         3-B. 사이트 접속 시 자동 요금 동기화 (CSV/JSON/로컬 업로드)
+         ========================================================= */
+      const BASE_FARES_SNAPSHOT = {};
+      ['china', 'japan'].forEach(ck => {
+        Object.entries(TRAVEL_DATA[ck].cities).forEach(([cityKey, cObj]) => {
+          BASE_FARES_SNAPSHOT[cityKey] = {
+            rtLow: cObj.rtLow, owLow: cObj.owLow, airline: cObj.airline, updatedAt: BASE_FARE_DATE
+          };
+        });
+      });
+
+      function parseFareCsv(text) {
+        const lines = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim());
+        if (lines.length < 2) return null;
+        const headers = lines[0].split(',').map(h => h.trim().replace(/^"|"$/g, ''));
+        const fares = {};
+        let latestDate = '';
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(',').map(v => v.trim().replace(/^"|"$/g, ''));
+          const row = {};
+          headers.forEach((h, idx) => { row[h] = cols[idx] || ''; });
+          const cid = (row.cityId || row.id || '').toLowerCase();
+          if (!cid) continue;
+          const rtLow = Number(String(row.rtLow || '').replace(/[^0-9]/g, ''));
+          const owLow = Number(String(row.owLow || '').replace(/[^0-9]/g, ''));
+          fares[cid] = {
+            rtLow: rtLow || undefined,
+            owLow: owLow || undefined,
+            airline: row.airline || undefined,
+            updatedAt: row.updatedAt || ''
+          };
+          if (row.updatedAt) latestDate = row.updatedAt;
+        }
+        return { updatedAt: latestDate, fares };
+      }
+
+      function applyUploadedFares(payload, sourceLabel, saveLocal) {
+        if (!payload) return 0;
+        let map = {};
+        let updatedAt = payload.updatedAt || '';
+        if (Array.isArray(payload)) {
+          payload.forEach(item => { if (item && item.cityId) map[String(item.cityId).toLowerCase()] = item; });
+        } else if (payload.fares && typeof payload.fares === 'object') {
+          map = payload.fares;
+        } else if (typeof payload === 'object') {
+          map = payload;
+        }
+        let count = 0;
+        const mergedToSave = {};
+        ['china', 'japan'].forEach(ck => {
+          Object.entries(TRAVEL_DATA[ck].cities).forEach(([cityKey, cObj]) => {
+            const u = map[cityKey];
+            if (u) {
+              if (Number(u.rtLow) > 0) {
+                cObj.rtLow = Number(u.rtLow);
+                cObj.lowestFare = cObj.rtLow;
+                if (cObj.flights[0]) { cObj.flights[0].rtFare = cObj.rtLow; cObj.flights[0].fare = cObj.rtLow; }
+              }
+              if (Number(u.owLow) > 0) {
+                cObj.owLow = Number(u.owLow);
+                if (cObj.flights[0]) cObj.flights[0].owFare = cObj.owLow;
+              }
+              if (u.airline) {
+                cObj.airline = String(u.airline);
+                if (cObj.flights[0]) cObj.flights[0].airline = cObj.airline;
+              }
+              count++;
+            }
+            mergedToSave[cityKey] = { rtLow: cObj.rtLow, owLow: cObj.owLow, airline: cObj.airline, updatedAt: updatedAt || BASE_FARE_DATE };
+          });
+        });
+        if (count > 0) {
+          const nowStr = new Date().toTimeString().slice(0, 8);
+          state.fareSyncStatus = `${sourceLabel} (${updatedAt || nowStr} · ${count}개 도시 반영)`;
+          state.fareSyncShort = updatedAt || nowStr;
+          if (saveLocal) {
+            try { window.localStorage.setItem('vg_uploaded_fares_v2', JSON.stringify({ updatedAt: updatedAt || BASE_FARE_DATE, fares: mergedToSave })); } catch (e) {}
+          }
+        }
+        return count;
+      }
+
+      function autoLoadUploadedFares(isManual) {
+        try {
+          const savedLocal = window.localStorage.getItem('vg_uploaded_fares_v2');
+          if (savedLocal) {
+            const parsed = JSON.parse(savedLocal);
+            applyUploadedFares(parsed, '업로드 요금 자동 반영됨', false);
+          }
+        } catch (e) {}
+
+        let feedUrl = '';
+        try {
+          const params = new URLSearchParams(window.location.search || '');
+          const qFeed = params.get('fareFeed');
+          const savedFeed = window.localStorage.getItem('vg_live_fare_feed_url') || '';
+          state.liveFeedUrl = qFeed || savedFeed || DEFAULT_LIVE_FARE_FEED_URL || '';
+          feedUrl = state.liveFeedUrl;
+        } catch (e) { feedUrl = DEFAULT_LIVE_FARE_FEED_URL || ''; }
+
+        if (!feedUrl) {
+          renderTicker();
+          if (state.activeTab === 'flights') renderFlights();
+          if (isManual) showToast('현재 최신 트립닷컴 기준 요금이 반영되어 있습니다! 🟢');
+          return;
+        }
+
+        const sep = feedUrl.includes('?') ? '&' : '?';
+        fetch(feedUrl + sep + '_t=' + Date.now(), { cache: 'no-store' })
+          .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.text(); })
+          .then(txt => {
+            let parsed = null;
+            const trimmed = txt.trim();
+            if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+              parsed = JSON.parse(trimmed);
+            } else {
+              parsed = parseFareCsv(trimmed);
+            }
+            const cnt = applyUploadedFares(parsed, '자동 업로드 피드 실시간 동기화 완료', true);
+            renderTicker();
+            renderAll();
+            if (isManual) showToast(cnt > 0 ? `실시간 피드 ${cnt}개 도시 요금 동기화 완료! 🟢` : '피드에 유효한 도시 요금이 없습니다.');
+          })
+          .catch(() => {
+            if (isManual) showToast('외부 피드 연결 실패 (URL/CORS 확인). 내장 최신 요금을 유지합니다.');
+          });
+      }
+
+      function downloadFaresCsvTemplate() {
+        const rows = ['\uFEFFcityId,cityName,rtLow,owLow,airline,updatedAt'];
+        ['china', 'japan'].forEach(ck => {
+          Object.entries(TRAVEL_DATA[ck].cities).forEach(([cityKey, cObj]) => {
+            rows.push(`${cityKey},${cObj.name},${cObj.rtLow},${cObj.owLow},${cObj.airline},${BASE_FARE_DATE}`);
+          });
+        });
+        try {
+          const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a'); a.href = url; a.download = 'trip_fares_template.csv';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+          showToast('엑셀/구글시트 CSV 양식이 다운로드되었습니다! 📥');
+        } catch (e) { showToast('CSV 다운로드 실패'); }
+      }
+
+      function exportFaresJsonFile() {
+        const fares = {};
+        ['china', 'japan'].forEach(ck => {
+          Object.entries(TRAVEL_DATA[ck].cities).forEach(([cityKey, cObj]) => {
+            fares[cityKey] = { cityName: cObj.name, rtLow: cObj.rtLow, owLow: cObj.owLow, airline: cObj.airline };
+          });
+        });
+        try {
+          const blob = new Blob([JSON.stringify({ updatedAt: new Date().toISOString().slice(0, 10), fares }, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a'); a.href = url; a.download = 'fares.json';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+          showToast('fares.json 파일이 저장되었습니다! 📥');
+        } catch (e) { showToast('JSON 내보내기 실패'); }
+      }
+
+      function resetToBaseFares() {
+        try { window.localStorage.removeItem('vg_uploaded_fares_v2'); } catch (e) {}
+        applyUploadedFares({ updatedAt: BASE_FARE_DATE, fares: BASE_FARES_SNAPSHOT }, '트립닷컴 최신 데이터 반영됨', false);
+        state.fareSyncStatus = `트립닷컴 최신 데이터 반영됨 (${BASE_FARE_DATE})`;
+        state.fareSyncShort = BASE_FARE_DATE;
+        renderTicker(); renderAll();
+        showToast('기본 트립닷컴 검증 요금으로 복원되었습니다! ↩️');
+      }
+      function buildTripHotelUrl(cityObj, hotelObj) {
+        return `https://kr.trip.com/hotels/list?keyword=${encodeURIComponent(hotelObj.engName + ' ' + cityObj.name)}&checkin=${state.ddate}&checkout=${state.rdate}&adult=${state.passengers}&curr=KRW&locale=ko-KR`;
+      }
+
+      /* =========================================================
+         4. 상단 자동 전광판, 선택기, 탭 동기화
+         ========================================================= */
+      function renderTicker() {
+        const track = document.getElementById('ticker-track');
+        if (!track) return;
+        const ranked = getAllCitiesRanked();
+        const typeLabel = state.fareType === 'ow' ? '편도' : '왕복';
+        const makeSet = (dup) => ranked.map((item, idx) => `
+          <button type="button" class="ticker-chip ${item.cityKey === state.city ? 'active' : ''}"
+            data-action="pick-ranked-city" data-country="${item.country}" data-city="${item.cityKey}"
+            ${dup ? 'aria-hidden="true" tabindex="-1"' : ''}>
+            ${idx < 3 ? `<span class="ticker-top-badge">TOP${idx + 1}</span>` : ''}
+            <span>${item.flag} ${esc(item.name)}</span>
+            <span class="t-time">${esc(item.flightTime)}</span>
+            <span class="t-price">${typeLabel} ${fmtKrw(item.displayFare)}~</span>
+          </button>
+        `).join('');
+        track.innerHTML = makeSet(false) + makeSet(true);
+        track.classList.toggle('paused', state.tickerPaused);
+        const btn = document.getElementById('ticker-toggle-btn');
+        if (btn) btn.textContent = state.tickerPaused ? '▶ 자동재생' : '⏸ 정지';
+        const ftBtn = document.getElementById('ticker-faretype-btn');
+        if (ftBtn) ftBtn.textContent = state.fareType === 'ow' ? '편도' : '왕복';
+        const syncBadge = document.getElementById('ticker-sync-badge');
+        if (syncBadge) syncBadge.textContent = `🟢 ${state.fareSyncShort}`;
+      }
+
+      function syncSelectors() {
+        document.body.dataset.theme = state.country;
+        document.querySelectorAll('.country-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.country === state.country);
+        });
+        renderTicker();
+
+        const cities = TRAVEL_DATA[state.country].cities;
+        document.getElementById('city-select').innerHTML = Object.entries(cities).map(([id, d]) =>
+          `<option value="${esc(id)}" ${id === state.city ? 'selected' : ''}>${esc(d.name)} (${esc(d.flightTime)} · ${esc(d.iata)})</option>`
+        ).join('');
+
+        const hotels = cities[state.city].hotels;
+        document.getElementById('hotel-select').innerHTML = hotels.map(h =>
+          `<option value="${esc(h.id)}" ${h.id === state.hotelId ? 'selected' : ''}>${esc(h.name)} (${esc(h.tags.join(' '))})</option>`
+        ).join('');
+
+        renderHotelBanner();
+      }
+
+      function renderHotelBanner() {
+        const { c, city, hotel } = getCurrent();
+        document.getElementById('hotel-banner').innerHTML = `
+          <div style="flex:1;min-width:250px;">
+            <div class="badge-row">
+              <span class="badge badge-accent">${c.flag} ${esc(city.name)} · ${esc(hotel.star)}</span>
+              ${hotel.tags.map(t => `<span class="badge badge-accent-soft">${esc(t)}</span>`).join('')}
+            </div>
+            <div style="font-size:15.5px;font-weight:900;color:var(--navy);">${esc(hotel.name)}</div>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">${esc(hotel.summary)}</div>
+            <div class="hotel-addr-row">
+              <div class="addr-pill">
+                <span>🇬🇧 ${esc(hotel.engAddress)}</span>
+                <button type="button" class="btn-soft btn-xs" data-action="copy-text" data-text="${esc(hotel.engAddress)}">📋 영문복사</button>
+              </div>
+              <div class="addr-pill">
+                <span>${c.flag} ${esc(hotel.localAddress)}</span>
+                <button type="button" class="btn-soft btn-xs" data-action="copy-text" data-text="${esc(hotel.localAddress)}">📋 현지복사</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="btn-primary" data-action="show-hotel-modal">📱 기사님께 크게 보여주기</button>
+          </div>
+        `;
+      }
+
+      function syncTabs() {
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+        });
+        ['flights', 'entry', 'transport', 'hotspots', 'payment', 'survival', 'blog'].forEach(t => {
+          const panel = document.getElementById(`panel-${t}`);
+          if (panel) panel.classList.toggle('active', t === state.activeTab);
+        });
+        if (state.activeTab === 'blog') drawThumbnailCanvas();
+      }
+
+      function renderAll() {
+        renderFlights();
+        renderEntry();
+        renderTransport();
+        renderHotspots();
+        renderPayment();
+        renderSurvival();
+        renderBlog();
+        syncTabs();
+      }
+
+      /* =========================================================
+         5. TAB 1: 트립닷컴 최저가 & 티켓팅
+         ========================================================= */
+      function renderFlights() {
+        const { c, city, hotel } = getCurrent();
+        const ranked = getAllCitiesRanked();
+        const originLabel = state.origin === 'sel' ? '인천/김포(ICN/GMP)' : state.origin === 'pus' ? '부산(PUS)' : '청주(CJJ)';
+        const isOw = state.fareType === 'ow';
+        const modeLabel = isOw ? '직항 편도' : '직항 왕복';
+
+        const fareCenterHtml = state.fareCenterOpen ? `
+          <div class="fare-center-box">
+            <div class="fare-mode-tabs">
+              <button type="button" class="filter-btn ${state.fareCenterMode === 'feed' ? 'active' : ''}" data-action="set-fare-mode" data-mode="feed">모드 A · 구글시트(CSV)/JSON 자동 피드</button>
+              <button type="button" class="filter-btn ${state.fareCenterMode === 'file' ? 'active' : ''}" data-action="set-fare-mode" data-mode="file">모드 B · CSV/JSON 파일 바로 업로드</button>
+              <button type="button" class="filter-btn ${state.fareCenterMode === 'table' ? 'active' : ''}" data-action="set-fare-mode" data-mode="table">모드 C · 13개 도시 빠른 직접 수정</button>
+            </div>
+            ${state.fareCenterMode === 'feed' ? `
+              <div class="stack" style="gap:10px;">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <input id="live-feed-url-in" type="url" class="text-input" style="flex:1;min-width:220px;" value="${esc(state.liveFeedUrl)}" placeholder="구글 시트 웹게시 CSV URL 또는 GitHub Raw JSON URL 입력" />
+                  <button type="button" class="btn-blue" data-action="save-feed-url">💾 저장 & 접속마다 자동 로드</button>
+                  <button type="button" class="btn-soft" data-action="refresh-live-fares">🔄 즉시 동기화</button>
+                </div>
+                <div class="info-box">
+                  <strong>📌 방문자 접속 시 매번 자동 업데이트 설정 3단계:</strong><br/>
+                  1) 아래 [모드 B]에서 <strong>CSV 양식</strong>을 받아 구글 시트에 올린 뒤 <code>파일 → 공유 → 웹에 게시(CSV)</code> 링크를 복사하세요.<br/>
+                  2) 위 입력창에 URL을 넣고 <strong>[저장 & 접속마다 자동 로드]</strong>를 누르거나, 코드 상단 <code>DEFAULT_LIVE_FARE_FEED_URL</code>에 붙여넣으세요.<br/>
+                  3) 이제 구글 시트나 GitHub의 <code>fares.json</code> 숫자만 바꾸면 사이트에 접속할 때마다 최신 요금이 자동 표시됩니다!
+                </div>
+              </div>
+            ` : state.fareCenterMode === 'file' ? `
+              <div class="stack" style="gap:10px;">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <input id="fare-file-upload" type="file" accept=".json,.csv" class="text-input" style="flex:1;min-width:220px;padding:7px;" />
+                  <button type="button" class="btn-soft" data-action="download-csv-tpl">📥 엑셀/구글시트 CSV 양식</button>
+                  <button type="button" class="btn-soft" data-action="export-fares-json">📥 fares.json 내보내기</button>
+                </div>
+                <p style="font-size:12.5px;color:var(--muted);">CSV 또는 JSON 파일을 업로드하면 즉시 13개 도시 요금이 갱신되고 브라우저에 자동 저장되어 다음 접속 시에도 유지됩니다.</p>
+              </div>
+            ` : `
+              <div class="stack" style="gap:10px;">
+                <div class="fare-table-wrap">
+                  <table class="fare-edit-table">
+                    <thead><tr><th>도시</th><th>왕복 최저가(원)</th><th>편도 최저가(원)</th><th>대표 항공사</th></tr></thead>
+                    <tbody>
+                      ${ranked.map(r => `
+                        <tr>
+                          <td><strong>${r.flag} ${esc(r.name)}</strong> <small style="color:var(--muted);">(${esc(r.iata)})</small></td>
+                          <td><input type="number" class="inline-rt-in" data-city="${r.cityKey}" value="${r.rtLow}" /></td>
+                          <td><input type="number" class="inline-ow-in" data-city="${r.cityKey}" value="${r.owLow}" /></td>
+                          <td><input type="text" class="inline-al-in" data-city="${r.cityKey}" value="${esc(r.airline)}" /></td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn-primary" data-action="save-inline-fares">✅ 전체 저장 & 즉시 반영</button>
+                  <button type="button" class="btn-soft" data-action="reset-base-fares">↩️ 기본 트립닷컴 기준 복원</button>
+                </div>
+              </div>
+            `}
+          </div>
+        ` : '';
+
+        document.getElementById('panel-flights').innerHTML = `
+          <div class="stack">
+            <div class="card no-print">
+              <div class="section-head">
+                <div>
+                  <div class="badge-row">
+                    <span class="badge badge-emerald">🟢 ${esc(state.fareSyncStatus)}</span>
+                    <span class="badge badge-amber">30일 평균 왕복 ${fmtKrw(city.rtAvg)} · 최저가 월: ${esc(city.bestMonth)}</span>
+                  </div>
+                  <h2 class="section-title">✈️ ${c.flag} ${esc(city.name)}(${esc(city.iata)}) 트립닷컴 검증 최저가 & 자동 동기화</h2>
+                  <p class="section-sub">서울/인천 출발 직항 기준 검증 데이터이며, 업로드된 최신 요금이 접속 시마다 자동 반영됩니다.</p>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn-soft btn-xs" data-action="toggle-fare-type">${isOw ? '🔄 왕복 최저가로 보기' : '🔄 편도 최저가로 보기'}</button>
+                  <button type="button" class="btn-blue btn-xs" data-action="refresh-live-fares">🔄 지금 최신 요금 새로고침</button>
+                  <button type="button" class="btn-navy btn-xs" data-action="toggle-fare-center">📡 요금 업로드 센터 ${state.fareCenterOpen ? '▲' : '▼'}</button>
+                </div>
+              </div>
+              <div class="flight-search-grid">
+                <div>
+                  <label class="step-label">출발 공항</label>
+                  <select id="flight-origin" class="select-input">
+                    <option value="sel" ${state.origin === 'sel' ? 'selected' : ''}>인천/김포 (ICN/GMP)</option>
+                    <option value="pus" ${state.origin === 'pus' ? 'selected' : ''}>부산 김해 (PUS)</option>
+                    <option value="cjj" ${state.origin === 'cjj' ? 'selected' : ''}>청주 국제 (CJJ)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="step-label">출발일 (가는 날)</label>
+                  <input id="flight-ddate" type="date" class="date-input" value="${esc(state.ddate)}" />
+                </div>
+                <div>
+                  <label class="step-label">귀국일 (오는 날)</label>
+                  <input id="flight-rdate" type="date" class="date-input" value="${esc(state.rdate)}" />
+                </div>
+                <div>
+                  <label class="step-label">탑승 인원</label>
+                  <select id="flight-pax" class="select-input">
+                    ${[1, 2, 3, 4].map(n => `<option value="${n}" ${state.passengers === n ? 'selected' : ''}>성인 ${n}명</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              ${fareCenterHtml}
+            </div>
+
+            <div>
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">🎫 ${esc(originLabel)} → ${esc(city.name)}(${esc(city.iata)}) 검증 노선 (${modeLabel})</h2>
+                  <p class="section-sub">트립닷컴 공식 최저가 페이지 확인 또는 일정 맞춤 바로 티켓팅을 선택하세요.</p>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
+                  <a href="${esc(city.tripAirfareUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-xs">🔍 트립닷컴 실시간 최저가 페이지</a>
+                  <a href="${buildTripHotelUrl(city, hotel)}" target="_blank" rel="noopener noreferrer" class="btn-soft btn-xs">🏨 ${esc(hotel.name)} 최저가</a>
+                </div>
+              </div>
+              <div class="grid-3">
+                ${city.flights.map((f, idx) => {
+                  const unitFare = isOw ? (f.owFare || f.fare) : (f.rtFare || f.fare);
+                  return `
+                  <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+                    <div>
+                      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                        <div>
+                          <span class="badge ${idx === 0 ? 'badge-accent' : 'badge-blue'}">${esc(f.type)}</span>
+                          <h3 style="font-size:15px;font-weight:900;color:var(--navy);margin-top:6px;">${esc(f.airline)}</h3>
+                          <p style="font-size:12px;color:var(--muted);font-weight:700;">${state.origin.toUpperCase()} ${isOw ? '→' : '⇄'} ${esc(city.iata)} · ${modeLabel}</p>
+                        </div>
+                        <div style="text-align:right;">
+                          <div style="font-size:19px;font-weight:900;color:var(--accent);">${fmtKrw(unitFare)}</div>
+                          <div style="font-size:11.5px;color:var(--muted);font-weight:700;">${state.passengers}인 총 ${fmtKrw(unitFare * state.passengers)}</div>
+                        </div>
+                      </div>
+                      <div class="route-meta" style="margin-top:10px;">
+                        <div><div class="meta-k">비행시간</div><div class="meta-v">${esc(f.duration)}</div></div>
+                        <div><div class="meta-k">${isOw ? '왕복 최저' : '편도 최저'}</div><div class="meta-v">${fmtKrw(isOw ? f.rtFare : f.owFare)}</div></div>
+                        <div><div class="meta-k">수하물</div><div class="meta-v" style="font-size:11.5px;">${esc(f.baggage)}</div></div>
+                      </div>
+                      <div class="info-box" style="margin-top:10px;"><strong>💡 꿀팁:</strong> ${esc(f.tip)}</div>
+                    </div>
+                    <div class="stack no-print" style="gap:6px;">
+                      <button type="button" class="btn-blue" style="width:100%;" data-action="open-ticket-modal" data-idx="${idx}">🎫 선택 일정 바로 티켓팅</button>
+                      <a href="${esc(city.tripAirfareUrl)}" target="_blank" rel="noopener noreferrer" class="btn-soft btn-xs" style="width:100%;">🔍 트립닷컴 실시간 최저가 페이지</a>
+                    </div>
+                  </div>
+                `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">🏆 전체 13개 도시 트립닷컴 ${modeLabel} 최저가 랭킹 (클릭 시 이동)</h2>
+                  <p class="section-sub">한국에서 1~2시간이면 떠나는 초근거리 인기 노선 순위입니다.</p>
+                </div>
+              </div>
+              <div class="grid-3">
+                ${ranked.map((r, i) => `
+                  <button type="button" class="btn-soft" style="justify-content:space-between;padding:11px 13px;${r.cityKey === state.city ? 'border-color:var(--accent);background:var(--accent-soft);' : ''}"
+                    data-action="pick-ranked-city" data-country="${r.country}" data-city="${r.cityKey}">
+                    <span><strong>#${i + 1}</strong> ${r.flag} ${esc(r.name)} <small style="color:var(--muted);">(${esc(r.flightTime)})</small></span>
+                    <strong style="color:var(--accent);">${fmtKrw(r.displayFare)}~</strong>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTicketModal() {
+        const { city, hotel } = getCurrent();
+        const flight = city.flights[state.selectedFlightIdx] || city.flights[0];
+        const isOw = state.fareType === 'ow';
+        const modeLabel = isOw ? '편도' : '왕복';
+        const originLabel = state.origin === 'sel' ? '인천/김포(SEL)' : state.origin === 'pus' ? '부산(PUS)' : '청주(CJJ)';
+        const unitFare = isOw ? (flight.owFare || flight.fare) : (flight.rtFare || flight.fare);
+        const totalFare = unitFare * state.passengers;
+
+        const payDesc = {
+          simple: {
+            title: '🇰🇷 네이버페이·카카오페이·토스 원화(KRW) 간편결제',
+            body: '트립닷컴 결제 통화를 KRW(원화)로 설정하면 해외 원화결제(DCC) 이중 수수료 없이 국내 간편결제로 10초 만에 결제됩니다.'
+          },
+          travel: {
+            title: '💳 트래블월렛 · 트래블로그 · SOL트래블 카드 결제',
+            body: '외화 결제 시 환전 수수료 0% 혜택! 단, 항공사 직결제(USD/CNY/JPY)로 청구될 경우 해당 외화를 미리 충전해 두세요.'
+          },
+          card: {
+            title: '🏦 국내 신용카드 (무이자 할부 & 여행자보험 혜택)',
+            body: '2~3개월 무이자 할부나 항공·여행 적립 카드 혜택이 필요할 때 유리합니다. 결제 전 해외결제 차단 여부를 확인하세요.'
+          }
+        }[state.payMethod] || {};
+
+        const preCheckItems = [
+          { key: 'c1', text: '여권 영문 성명(철자·띄어쓰기)과 항공권 예약자명이 100% 일치합니다.' },
+          { key: 'c2', text: `수하물 규정(${flight.baggage})을 확인했습니다.` },
+          { key: 'c3', text: '여권 유효기간이 출국일 기준 6개월 이상 남아 있습니다.' },
+          { key: 'c4', text: '취소·변경 수수료 규정을 결제 직전 화면에서 최종 확인하겠습니다.' }
+        ];
+        const allChecked = preCheckItems.every(it => state.preChecks[it.key]);
+
+        const body = document.getElementById('ticket-modal-body');
+        if (!body) return;
+        body.innerHTML = `
+          <button type="button" class="modal-close" data-action="close-ticket" aria-label="닫기">✕</button>
+          <span class="badge badge-blue">✈️ 트립닷컴 원클릭 티켓팅 & 결제 가이드</span>
+          <h3 style="font-size:18px;font-weight:900;color:var(--navy);margin-top:8px;">
+            ${esc(originLabel)} ${isOw ? '→' : '⇄'} ${esc(city.name)}(${esc(city.iata)})
+          </h3>
+          <p style="font-size:13px;color:var(--muted);font-weight:700;margin-top:2px;">
+            ${esc(flight.airline)} · ${modeLabel} · ${esc(state.ddate)}${isOw ? '' : ` ~ ${esc(state.rdate)}`} · 성인 ${state.passengers}명
+          </p>
+
+          <div class="route-meta" style="margin-top:12px;">
+            <div><div class="meta-k">1인 예상가</div><div class="meta-v">${fmtKrw(unitFare)}</div></div>
+            <div><div class="meta-k">${state.passengers}인 총 예상가</div><div class="meta-v" style="color:var(--accent);">${fmtKrw(totalFare)}</div></div>
+            <div><div class="meta-k">수하물</div><div class="meta-v" style="font-size:11.5px;">${esc(flight.baggage)}</div></div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <div class="step-label">💳 추천 결제 수단 비교 (선택 시 꿀팁 표시)</div>
+            <div class="pay-method-tabs">
+              <button type="button" class="pay-method-btn ${state.payMethod === 'simple' ? 'active' : ''}" data-action="set-pay-method" data-method="simple">⚡ 원화 간편결제</button>
+              <button type="button" class="pay-method-btn ${state.payMethod === 'travel' ? 'active' : ''}" data-action="set-pay-method" data-method="travel">🌍 트래블카드</button>
+              <button type="button" class="pay-method-btn ${state.payMethod === 'card' ? 'active' : ''}" data-action="set-pay-method" data-method="card">💳 국내 신용카드</button>
+            </div>
+            <div class="info-box">
+              <strong>${esc(payDesc.title)}</strong><br/>${esc(payDesc.body)}
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <div class="step-label">✅ 결제 전 왕초보 4가지 필수 체크</div>
+            ${preCheckItems.map(it => {
+              const ck = !!state.preChecks[it.key];
+              return `
+                <label class="check-item ${ck ? 'checked' : ''}" style="padding:8px 10px;margin-bottom:6px;">
+                  <input type="checkbox" data-action="toggle-precheck" data-key="${it.key}" ${ck ? 'checked' : ''} />
+                  <span style="font-size:12.5px;font-weight:700;color:var(--navy);">${esc(it.text)}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="stack" style="gap:8px;margin-top:14px;">
+            <a href="${buildTripFlightUrl(city)}" target="_blank" rel="noopener noreferrer" class="btn-blue" style="width:100%;padding:12px;">
+              🎫 ${allChecked ? '체크 완료! ' : ''}트립닷컴 일정 맞춤 실시간 티켓팅 바로가기
+            </a>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="${esc(city.tripAirfareUrl)}" target="_blank" rel="noopener noreferrer" class="btn-soft" style="flex:1;min-width:140px;">🔍 최저가 캘린더 보기</a>
+              <a href="${buildTripHotelUrl(city, hotel)}" target="_blank" rel="noopener noreferrer" class="btn-soft" style="flex:1;min-width:140px;">🏨 ${esc(hotel.name.slice(0, 12))} 최저가</a>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =========================================================
+         6. TAB 2: 입국신고서 작성법 & 인터랙티브 준비물 체크리스트
+         ========================================================= */
+      function renderEntry() {
+        const { c, hotel } = getCurrent();
+        const arrivalGuideHtml = state.country === 'china' ? `
+          <div class="card">
+            <div class="badge-row">
+              <span class="badge badge-accent">30일 무비자 (2028년 연장)</span>
+              <span class="badge badge-emerald">도착 72시간 이내 온라인 작성</span>
+              <span class="badge badge-amber">동반자 중복 체크 주의</span>
+            </div>
+            <h2 class="section-title">🇨🇳 중국 온라인 입국신고서(NIA) 6단계 작성법 & 공식 사이트</h2>
+            <p class="section-sub" style="margin-bottom:12px;">기내 종이 카드 대신 출국 전 스마트폰으로 미리 작성해 QR코드만 캡처하면 입국 심사가 2배 빨라집니다!</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;" class="no-print">
+              <a href="https://s.nia.gov.cn/ArrivalCardFillingPhone/" target="_blank" rel="noopener noreferrer" class="btn-primary">📱 모바일 공식 입국신고서 바로가기</a>
+              <a href="https://s.nia.gov.cn/ArrivalCardFillingPC/" target="_blank" rel="noopener noreferrer" class="btn-blue">💻 PC 공식 입국신고서 바로가기</a>
+              <button type="button" class="btn-soft" data-action="copy-text" data-text="${esc(hotel.engAddress)}">📋 호텔 영문 주소 복사</button>
+            </div>
+            <div class="grid-2">
+              <div class="info-box"><strong>STEP 1. 언어 선택(한국어/영어) & 여권 업로드</strong><br>공식 사이트 접속 후 여권 사진면을 촬영·업로드하면 기본 인적사항이 자동 입력됩니다.</div>
+              <div class="info-box"><strong>STEP 2. 항공편명 & 입국 공항 입력</strong><br>예약 확정서에 적힌 편명(예: QW9902, MU5042)과 도착 도시 공항을 선택하세요.</div>
+              <div class="info-box"><strong>STEP 3. 체류 호텔 영문 주소 붙여넣기</strong><br>위 <strong>[📋 호텔 영문 주소 복사]</strong> 버튼으로 복사한 주소를 그대로 붙여넣으면 끝!</div>
+              <div class="info-box"><strong>STEP 4. 방문 목적(Tourism) & 비자 여부</strong><br>무비자 여행자는 비자 면제(Visa-Free) 및 관광(Tourism)을 선택합니다.</div>
+              <div class="info-box"><strong>STEP 5. ⚠️ 동반자 등록 화면 주의</strong><br>일행이 있더라도 각자 스마트폰으로 따로 작성하는 것이 안전하며, 일괄 등록 시 본인 정보가 중복 체크되지 않도록 꼭 확인하세요.</div>
+              <div class="info-box"><strong>STEP 6. QR코드 스크린샷 저장 필수!</strong><br>제출 후 뜨는 <strong>입국신고서 QR코드</strong>를 반드시 캡처해 공항 입국 심사대 스캐너에 찍으세요.</div>
+            </div>
+          </div>
+        ` : `
+          <div class="card">
+            <div class="badge-row">
+              <span class="badge badge-accent">90일 무비자</span>
+              <span class="badge badge-emerald">입국+세관 통합 QR 1개</span>
+              <span class="badge badge-amber">2026.11 면세 리펀드 개편 반영</span>
+            </div>
+            <h2 class="section-title">🇯🇵 일본 Visit Japan Web 5단계 작성법 & 공식 사이트</h2>
+            <p class="section-sub" style="margin-bottom:12px;">출국 전 미리 등록하면 일본 공항에서 입국심사·세관 모두 QR 1개로 초고속 통과!</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;" class="no-print">
+              <a href="https://services.digital.go.jp/ko/visit-japan-web/" target="_blank" rel="noopener noreferrer" class="btn-primary">🇯🇵 Visit Japan Web 공식 사이트 바로가기</a>
+              <button type="button" class="btn-soft" data-action="copy-text" data-text="${esc(hotel.engAddress)}">📋 호텔 영문 주소 복사</button>
+            </div>
+            <div class="grid-2">
+              <div class="info-box"><strong>STEP 1. 계정 생성 & 로그인</strong><br>이메일/비밀번호로 계정 생성 (한국어 완벽 지원)</div>
+              <div class="info-box"><strong>STEP 2. 본인 & 동반 가족 등록</strong><br>여권 사진 촬영으로 자동 인식 완료!</div>
+              <div class="info-box"><strong>STEP 3. 입국·귀국 예정 등록</strong><br>항공편명과 일본 체류 호텔 주소 입력</div>
+              <div class="info-box"><strong>STEP 4. 입국심사 & 세관신고</strong><br>휴대품·면세 한도 질문 체크 후 완료</div>
+              <div class="info-box" style="grid-column:1/-1;"><strong>STEP 5. 통합 QR 캡처 + 2026.11 면세 제도 주의</strong><br>발급된 통합 QR 1개를 캡처 저장하세요. 2026년 11월부터 일본 면세 제도가 <strong>출국 시 공항 확인 후 사후 환급(리펀드)</strong> 방식으로 개편되었으니 쇼핑 영수증과 실물 여권을 꼭 보관하세요.</div>
+            </div>
+          </div>
+        `;
+
+        const cats = ['전체', '서류/결제', '통신/기기', '현지 생존템'];
+        const list = state.checkCat === '전체' ? c.checklist : c.checklist.filter(i => i.cat === state.checkCat);
+        const total = c.checklist.length;
+        const done = c.checklist.filter(i => state.checklist[i.id]).length;
+        const pct = Math.round((done / total) * 100);
+
+        document.getElementById('panel-entry').innerHTML = `
+          <div class="stack">
+            ${arrivalGuideHtml}
+            <div class="card">
+              <div class="section-head" style="margin-bottom:0;">
+                <div>
+                  <h2 class="section-title">🎒 ${esc(c.name)} 필수 준비물 체크리스트</h2>
+                  <p class="section-sub">체크한 내용은 브라우저에 자동 저장됩니다.</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span style="font-size:19px;font-weight:900;color:var(--accent);">${pct}% <small style="font-size:12px;color:var(--muted);">(${done}/${total})</small></span>
+                  <button type="button" class="btn-soft btn-xs no-print" data-action="reset-checklist">↺ 초기화</button>
+                </div>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+              <div class="filter-row no-print">
+                ${cats.map(cat => `<button type="button" class="filter-btn ${state.checkCat === cat ? 'active' : ''}" data-action="filter-check" data-cat="${esc(cat)}">${esc(cat)}</button>`).join('')}
+              </div>
+              <div>
+                ${list.map(item => {
+                  const checked = !!state.checklist[item.id];
+                  return `
+                    <label class="check-item ${checked ? 'checked' : ''}">
+                      <input type="checkbox" data-action="toggle-check" data-id="${esc(item.id)}" ${checked ? 'checked' : ''} />
+                      <div>
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                          <span class="badge badge-gray">${esc(item.cat)}</span>
+                          <span class="check-title">${esc(item.title)}</span>
+                        </div>
+                        <div class="check-desc">${esc(item.desc)}</div>
+                      </div>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =========================================================
+         7. TAB 3: 공항 디디·교통
+         ========================================================= */
+      function renderTransport() {
+        const { city, hotel } = getCurrent();
+        const pg = city.pickupGuide;
+        const conv = convertDidiDigits(state.didiPhone4 || '1024');
+
+        document.getElementById('panel-transport').innerHTML = `
+          <div class="stack">
+            <div class="route-flow-box">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+                <div>
+                  <span class="badge badge-amber">${esc(city.airport)}</span>
+                  <h2 style="font-size:18px;font-weight:900;margin-top:6px;">${esc(pg.title)}</h2>
+                </div>
+                <button type="button" class="btn-primary no-print" data-action="show-hotel-modal">🚕 기사님께 호텔 주소 보여주기</button>
+              </div>
+              <div class="warn-box" style="margin-top:12px;"><strong>⚠️ 왕초보 주의:</strong> ${esc(pg.warn)}</div>
+              <div class="flow-steps">
+                ${pg.steps.map((st, idx) => `
+                  <div class="flow-step">
+                    <div class="flow-num">STEP ${idx + 1}</div>
+                    <div class="flow-txt">${esc(st)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            ${state.country === 'china' ? `
+              <div id="didi-golden-tip-box" class="card" style="background:var(--amber-soft);border-color:#fde68a;">
+                <strong style="color:#92400e;font-size:15px;">🔑 디디(DiDi) 탑승 황금 팁: 기사님이 묻는 숫자 4자리 = 내 휴대폰 번호 뒤 4자리!</strong>
+                <p style="font-size:13px;color:#78350f;margin-top:4px;">차에 타면 기사님이 예약자 확인을 위해 "쇼우지 웨이 하오?"라고 묻습니다. 아래 <strong>중국어 1~0 숫자 읽기 표</strong>를 보고 말하거나(클릭 시 음성 재생🔊), 4자리 변환기로 화면을 크게 보여주면 바로 출발합니다!</p>
+
+                <div class="cn-num-grid" aria-label="중국어 숫자 1~0 읽기 표">
+                  ${CN_NUMBERS.map(n => `
+                    <button type="button" class="cn-num-tile ${n.d === '1' ? 'is-one' : ''}" data-action="speak-cn-num" data-digit="${n.d}" title="클릭하면 중국어 발음 재생">
+                      ${n.badge ? `<span class="cn-num-badge">${esc(n.badge)}</span>` : ''}
+                      <span class="cn-num-digit">${esc(n.d)} 🔊</span>
+                      <span class="cn-num-hanzi">${esc(n.hanzi)}</span>
+                      <span class="cn-num-pinyin">${esc(n.pinyin)}</span>
+                      <span class="cn-num-ko">${esc(n.ko)}</span>
+                    </button>
+                  `).join('')}
+                </div>
+
+                <div class="didi-note-callout">
+                  <strong>💡 왕초보 필수 주의:</strong> 전화번호·차량번호에서 숫자 <strong>1</strong>은 '이(yī)' 대신 <strong>'야오(yāo)'</strong>로 읽어야 <strong>7(치)</strong>과 헷갈리지 않고 기사님이 한 번에 알아듣습니다! <span style="color:var(--accent-dark);font-weight:800;">(예: 1024 → 야오 · 링 · 얼 · 쓰)</span>
+                </div>
+
+                <div class="didi-conv-box no-print">
+                  <div style="font-size:13.5px;font-weight:900;color:var(--navy);">📱 내 휴대폰 뒷자리 4자리 즉시 변환기</div>
+                  <div class="didi-conv-row">
+                    <input id="didi-phone4-in" type="text" inputmode="numeric" maxlength="4" class="didi-conv-input" value="${esc(state.didiPhone4)}" placeholder="1024" aria-label="휴대폰 뒷자리 4자리 입력" />
+                    <button type="button" class="btn-blue btn-xs" data-action="speak-didi-4">🔊 중국어 발음 듣기</button>
+                    <button type="button" class="btn-primary btn-xs" data-action="show-didi-4-modal">📱 기사님께 크게 보여주기</button>
+                  </div>
+                  <div id="didi-conv-result" class="didi-conv-result">
+                    ${conv ? `
+                      <div class="didi-conv-hanzi">${esc(conv.hanziPairs)}</div>
+                      <div class="didi-conv-ko">읽기: "${esc(conv.koRead)}" (입력번호: ${esc(conv.digits)})</div>
+                    ` : `<div style="font-size:12.5px;color:var(--muted);font-weight:700;">숫자 4자리(예: 1024)를 입력하면 중국어 발음으로 즉시 변환됩니다.</div>`}
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="grid-2">
+              ${city.transport.map(t => `
+                <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                      <h3 style="font-size:16px;font-weight:900;color:var(--navy);">${esc(t.name)}</h3>
+                      <span class="badge badge-accent">${esc(t.badge)}</span>
+                    </div>
+                    <div class="route-meta">
+                      <div><div class="meta-k">현지 요금</div><div class="meta-v">${esc(t.priceLocal)}</div></div>
+                      <div><div class="meta-k">원화 환산</div><div class="meta-v" style="color:var(--accent);">${esc(t.priceKrw)}</div></div>
+                      <div><div class="meta-k">예상 소요</div><div class="meta-v">${esc(t.duration)}</div></div>
+                    </div>
+                    <p style="font-size:13px;color:var(--muted);margin-top:10px;"><strong>💡 꿀팁:</strong> ${esc(t.tips)}</p>
+                  </div>
+                  <button type="button" class="btn-navy no-print" data-action="show-hotel-modal">📱 ${esc(hotel.name)} 현지어 카드 보기</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      /* =========================================================
+         8. TAB 4: 도보 맛집 & 자체 내장 SVG 도보 지도
+         ========================================================= */
+      function getFilteredSpots() {
+        const { city } = getCurrent();
+        return state.hotspotFilter === '전체' ? city.hotspots : city.hotspots.filter(s => s.cat === state.hotspotFilter);
+      }
+
+      function renderHotspots() {
+        const { c, city, hotel } = getCurrent();
+        const cats = ['전체', '맛집', '야시장', '쇼핑', '관광'];
+        const spots = getFilteredSpots();
+        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hotel.engName + ' ' + city.name)}`;
+        const amapUrl = `https://uri.amap.com/search?keyword=${encodeURIComponent(hotel.localName)}`;
+
+        const cx = 300, cy = 195;
+        const pinsSvg = spots.map((sp, idx) => {
+          const px = cx + (sp.dx || 0) * 3.1;
+          const py = cy + (sp.dy || 0) * 2.6;
+          const isSel = idx === state.selectedSpotIdx;
+          const col = getCatColor(sp.cat);
+          return `
+            <g data-action="focus-spot" data-idx="${idx}" style="cursor:pointer;">
+              <circle cx="${px}" cy="${py}" r="${isSel ? 22 : 17}" fill="${col}" stroke="#fff" stroke-width="${isSel ? 3.5 : 2.5}" />
+              <text x="${px}" y="${py + 5}" text-anchor="middle" font-size="14">${getCatEmoji(sp.cat)}</text>
+              <rect x="${px - 52}" y="${py + 21}" width="104" height="20" rx="6" fill="${isSel ? '#0f172a' : 'rgba(255,255,255,0.92)'}" stroke="#cbd5e1" stroke-width="1" />
+              <text x="${px}" y="${py + 34}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isSel ? '#fff' : '#0f172a'}">${esc(sp.name.slice(0, 9))}</text>
+            </g>
+          `;
+        }).join('');
+
+        const selSpot = state.selectedSpotIdx >= 0 ? spots[state.selectedSpotIdx] : null;
+        const popupHtml = selSpot ? `
+          <div class="svg-popup">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="badge badge-accent">${getCatEmoji(selSpot.cat)} ${esc(selSpot.cat)} · ${esc(selSpot.walkTime)}</span>
+              <button type="button" class="btn-soft btn-xs" data-action="close-svg-popup">✕</button>
+            </div>
+            <div style="font-size:14.5px;font-weight:900;color:var(--navy);margin-top:6px;">${esc(selSpot.name)}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(selSpot.point)}</div>
+            <div style="display:flex;gap:6px;margin-top:8px;">
+              <button type="button" class="btn-soft btn-xs" data-action="copy-text" data-text="${esc(selSpot.localName)}">📋 현지명 복사</button>
+              <button type="button" class="btn-primary btn-xs" data-action="show-spot-modal" data-idx="${state.selectedSpotIdx}">📱 크게 보여주기</button>
+            </div>
+          </div>
+        ` : '';
+
+        document.getElementById('panel-hotspots').innerHTML = `
+          <div class="stack">
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">🗺️ ${c.flag} ${esc(hotel.name)} 주변 도보 반경 지도 & 찐맛집</h2>
+                  <p class="section-sub">핀을 클릭하면 상세 정보가 뜨고 하단 카드와 양방향으로 연동됩니다. (100% 자체 내장 초고속 지도)</p>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
+                  <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" class="btn-soft btn-xs">🗺️ 구글맵 열기</a>
+                  ${state.country === 'china' ? `<a href="${amapUrl}" target="_blank" rel="noopener noreferrer" class="btn-blue btn-xs">🧭 고덕지도 열기</a>` : ''}
+                </div>
+              </div>
+
+              <div class="filter-row no-print">
+                ${cats.map(cat => `<button type="button" class="filter-btn ${state.hotspotFilter === cat ? 'active' : ''}" data-action="filter-hotspot" data-cat="${esc(cat)}">${cat === '전체' ? '전체보기' : getCatEmoji(cat) + ' ' + cat}</button>`).join('')}
+              </div>
+
+              <div class="map-stage">
+                <svg viewBox="0 0 600 390" width="100%" height="100%" style="display:block;background:#f8fafc;">
+                  <defs>
+                    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#e2e8f0" stroke-width="0.8"/>
+                    </pattern>
+                  </defs>
+                  <rect width="600" height="390" fill="url(#grid)" />
+                  <circle cx="${cx}" cy="${cy}" r="165" fill="rgba(37,99,235,0.04)" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,5" />
+                  <text x="${cx + 125}" y="${cy - 115}" font-size="11" font-weight="800" fill="#3b82f6">도보 1km 반경</text>
+                  <circle cx="${cx}" cy="${cy}" r="88" fill="rgba(244,63,94,0.05)" stroke="#fda4af" stroke-width="1.5" stroke-dasharray="5,4" />
+                  <text x="${cx + 55}" y="${cy - 68}" font-size="11" font-weight="800" fill="#f43f5e">도보 500m</text>
+                  <text x="565" y="34" text-anchor="middle" font-size="12" font-weight="900" fill="#64748b">N ▲</text>
+                  ${pinsSvg}
+                  <g data-action="show-hotel-modal" style="cursor:pointer;">
+                    <circle cx="${cx}" cy="${cy}" r="22" fill="#0f172a" stroke="#fde047" stroke-width="3.5" />
+                    <text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="16">🏨</text>
+                    <rect x="${cx - 60}" y="${cy + 25}" width="120" height="21" rx="7" fill="#0f172a" />
+                    <text x="${cx}" y="${cy + 39}" text-anchor="middle" font-size="11" font-weight="800" fill="#fde047">${esc(hotel.name.slice(0, 11))}</text>
+                  </g>
+                </svg>
+                ${popupHtml}
+              </div>
+            </div>
+
+            <div class="grid-2">
+              ${spots.map((sp, idx) => `
+                <div class="card ${idx === state.selectedSpotIdx ? 'card-highlight' : ''}" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+                      <span class="badge badge-accent">${getCatEmoji(sp.cat)} ${esc(sp.cat)}</span>
+                      <span class="badge badge-gray">🚶 ${esc(sp.walkTime)} · 💰 ${esc(sp.budget)}</span>
+                    </div>
+                    <h3 style="font-size:15.5px;font-weight:900;color:var(--navy);">${esc(sp.name)}</h3>
+                    <div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:2px;">현지명: ${esc(sp.localName)}</div>
+                    <p style="font-size:13px;color:var(--text);margin-top:8px;">${esc(sp.point)}</p>
+                    <div class="info-box" style="margin-top:8px;"><strong>💡 블로그 실전 팁:</strong> ${esc(sp.tip)}</div>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
+                    <button type="button" class="btn-soft btn-xs" data-action="focus-spot" data-idx="${idx}">📍 지도에서 보기</button>
+                    <button type="button" class="btn-soft btn-xs" data-action="copy-text" data-text="${esc(sp.localName)}">📋 현지명 복사</button>
+                    <button type="button" class="btn-navy btn-xs" data-action="show-spot-modal" data-idx="${idx}">📱 크게 보여주기</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      /* =========================================================
+         9. TAB 5: 알리페이·위챗 완벽 가이드 & 5종 필수 앱 QR
+         ========================================================= */
+      function renderPayment() {
+        const simIsScan = state.simMode === 'scan';
+        const qrFallbackSvg = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110"><rect width="110" height="110" fill="#f1f5f9"/><text x="55" y="52" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="bold">QR 바로가기</text><text x="55" y="70" text-anchor="middle" font-size="10" fill="#64748b">하단 버튼 클릭</text></svg>');
+
+        document.getElementById('panel-payment').innerHTML = `
+          <div class="stack">
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <span class="badge badge-blue">중국 여행 필수 1순위</span>
+                  <h2 class="section-title" style="margin-top:6px;">💳 알리페이(Alipay) & 위챗페이(WeChat) 완벽 실전 매뉴얼</h2>
+                  <p class="section-sub">중국은 현금·실물카드보다 QR 결제가 99%입니다. 출국 전 한국에서 5분만 세팅하세요!</p>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="info-box"><strong>1. 출국 전 5분 세팅</strong><br>한국 휴대폰 번호로 가입 → 여권 촬영 실명인증 → <strong>트래블카드(트래블월렛/트래블로그/SOL트래블)</strong> + 예비 카드 1장 총 2장 연동!</div>
+                <div class="info-box"><strong>2. 200위안 이하 수수료 0% 꿀팁</strong><br>단일 결제 <strong>200위안(약 3.9만 원) 이하는 해외카드 수수료 3% 면제!</strong> 200위안 초과 시 나눠 결제할 수 있는지 물어보면 수수료를 아낍니다.</div>
+                <div class="info-box"><strong>3. 알리페이 미니프로그램 3대장</strong><br>① <code>DiDi Travel</code>(택시 호출) ② <code>Transport</code>(지하철 QR) ③ 식당 테이블 QR 스캔 후 우측 상단 <strong>번역 버튼</strong>으로 한글 메뉴판 즉시 변환!</div>
+                <div class="info-box"><strong>4. 결제 실패 비상 대처법 4가지</strong><br>① 카드사 해외결제 차단 해제 ② 예비 카드로 결제 수단 변경 ③ 위챗페이로 교차 결제 ④ 데이터/와이파이 재연결 (비상 현금 200위안 소지 권장)</div>
+              </div>
+
+              <div class="cn-num-mini-strip no-print">
+                <div style="font-size:12.5px;color:#78350f;flex:1;min-width:220px;">
+                  <strong style="color:#92400e;">🚕 디디(DiDi) 탑승 필수 숫자 1~0:</strong>
+                  1(야오) · 2(얼) · 3(싼) · 4(쓰) · 5(우) · 6(리우) · 7(치) · 8(빠) · 9(지우) · 0(링)
+                </div>
+                <button type="button" class="btn-navy btn-xs" data-action="goto-didi-conv">🔢 3번 탭에서 4자리 변환기 열기</button>
+              </div>
+            </div>
+
+            <div class="sim-box no-print">
+              <span class="badge badge-amber">왕초보 실전 연습</span>
+              <h3 style="font-size:17px;font-weight:900;margin-top:6px;">📱 [Scan vs Pay] 인터랙티브 결제 시뮬레이터</h3>
+              <div class="sim-tabs">
+                <button type="button" class="sim-tab ${simIsScan ? 'active' : ''}" data-action="set-sim" data-mode="scan">📷 Scan (내가 스캔)</button>
+                <button type="button" class="sim-tab ${!simIsScan ? 'active' : ''}" data-action="set-sim" data-mode="pay">💳 Pay (직원에게 제시)</button>
+              </div>
+              <div class="sim-screen">
+                <div class="sim-visual">${simIsScan ? '📷<span style="font-size:11px;font-weight:800;margin-top:4px;">QR 스캔</span>' : '📊<span style="font-size:11px;font-weight:800;margin-top:4px;">내 바코드</span>'}</div>
+                <div style="flex:1;min-width:220px;">
+                  <div style="font-size:15px;font-weight:900;color:var(--navy);">${simIsScan ? '가게 벽/테이블에 붙은 QR을 내가 찍을 때' : '편의점·마트·백화점에서 직원이 스캐너로 찍을 때'}</div>
+                  <p style="font-size:13px;color:var(--muted);margin-top:6px;">
+                    ${simIsScan
+                      ? '1) 알리페이 상단 [Scan] 터치 → 2) 가게 QR 촬영 → 3) 금액 직접 입력(또는 메뉴 선택) → 4) 비밀번호 6자리 입력하면 결제 완료!'
+                      : '1) 알리페이 상단 [Pay/Collect] 터치 → 2) 내 QR/바코드 화면을 직원에게 보여주기 → 3) 직원이 "삐-" 찍으면 자동 결제 완료!'}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">📲 필수 여행 앱 5종 바로 다운로드 QR코드</h2>
+                  <p class="section-sub">스마트폰 카메라로 QR을 스캔하거나 모바일에서는 바로가기 버튼을 누르세요.</p>
+                </div>
+                <div style="display:flex;gap:6px;" class="no-print">
+                  <button type="button" class="filter-btn ${state.qrOS === 'ios' ? 'active' : ''}" data-action="set-qr-os" data-os="ios">🍎 아이폰 (iOS)</button>
+                  <button type="button" class="filter-btn ${state.qrOS === 'android' ? 'active' : ''}" data-action="set-qr-os" data-os="android">🤖 안드로이드</button>
+                </div>
+              </div>
+              <div class="grid-5">
+                ${ESSENTIAL_APPS.map(app => {
+                  const url = state.qrOS === 'ios' ? app.ios : app.android;
+                  const qrImg = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(url)}`;
+                  return `
+                    <div class="card qr-card">
+                      <div style="font-size:13.5px;font-weight:900;color:var(--navy);">${esc(app.name)}</div>
+                      <div class="qr-box">
+                        <img src="${qrImg}" alt="${esc(app.name)} QR" onerror="this.onerror=null;this.src='${qrFallbackSvg}';" />
+                      </div>
+                      <div style="font-size:11.5px;color:var(--muted);min-height:32px;">${esc(app.desc)}</div>
+                      <a href="${url}" target="_blank" rel="noopener noreferrer" class="btn-blue btn-xs" style="width:100%;">스토어 바로가기</a>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =========================================================
+         10. TAB 6: 외국어 0% 생존 회화
+         ========================================================= */
+      function renderSurvival() {
+        const { c } = getCurrent();
+        const cats = ['전체', '인사', '식당', '쇼핑', '교통', '긴급'];
+        const list = state.survivalFilter === '전체' ? c.phrases : c.phrases.filter(p => p.cat === state.survivalFilter);
+
+        document.getElementById('panel-survival').innerHTML = `
+          <div class="stack">
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">🗣️ ${c.flag} 외국어 0% 실전 생존 회화 보드 (${esc(c.name)})</h2>
+                  <p class="section-sub">말하기 어렵다면 [🔊 발음 듣기]로 들려주거나 [📱 크게 보여주기] 화면을 그대로 보여주세요!</p>
+                </div>
+              </div>
+              <div class="filter-row no-print">
+                ${cats.map(cat => `<button type="button" class="filter-btn ${state.survivalFilter === cat ? 'active' : ''}" data-action="filter-survival" data-cat="${esc(cat)}">${esc(cat)}</button>`).join('')}
+              </div>
+              <div class="grid-3">
+                ${list.map((p, idx) => `
+                  <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+                    <div>
+                      <span class="badge badge-gray">${esc(p.cat)}</span>
+                      <div style="font-size:14.5px;font-weight:900;color:var(--navy);margin-top:6px;">${esc(p.ko)}</div>
+                      <div class="phrase-local-box">${esc(p.local)}</div>
+                      <div class="phrase-pron">발음: "${esc(p.pron)}"</div>
+                    </div>
+                    <div style="display:flex;gap:6px;" class="no-print">
+                      <button type="button" class="btn-blue btn-xs" style="flex:1;" data-action="speak-phrase" data-idx="${idx}">🔊 듣기</button>
+                      <button type="button" class="btn-navy btn-xs" style="flex:1;" data-action="show-phrase-modal" data-idx="${idx}">📱 크게 보기</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =========================================================
+         11. TAB 7: 네이버 블로그 발행 & 1080x1080 썸네일 & 실시간 동기화
+         ========================================================= */
+      function getBlogSeoTitles(c, city, hotel) {
+        return [
+          `[${city.name} 자유여행] 외국어 0% 왕초보 완벽 가이드! ${hotel.name} · 공항교통 · 찐맛집 총정리`,
+          `${c.flag} ${city.name} ${city.flightTime} 컷! 왕복 ${fmtKrw(city.lowestFare)}~ 최저가 + ${hotel.name} 도보 맛집`,
+          `왕초보 ${city.name} 여행 이것만 보세요! 입국신고서 · ${hotel.name} 주소 · 공항 픽업존 · 생존 회화`
+        ];
+      }
+
+      function buildNaverBlogHtml() {
+        const { c, city, hotel } = getCurrent();
+        const titles = getBlogSeoTitles(c, city, hotel);
+        const selTitle = titles[state.blogTitleIdx] || titles[0];
+        const isChina = state.country === 'china';
+        const siteUrl = state.siteUrl || getDefaultSiteUrl();
+        const siteLabel = state.siteLabel || '무료 여행 가이드 바로가기';
+        const hashtags = [
+          `#${city.name}여행`, `#${city.name}자유여행`, `#${c.name}여행`, `#왕초보해외여행`,
+          `#${hotel.name.replace(/\s+/g, '')}`, `#${city.name}맛집`, `#${city.name}공항교통`,
+          isChina ? '#중국무비자 #알리페이 #디디택시' : '#비짓재팬웹 #트래블카드 #일본소도시',
+          '#트립닷컴최저가 #외국어없이해외여행'
+        ];
+
+        return `
+          <div style="font-family:'Malgun Gothic',sans-serif;color:#1e293b;line-height:1.8;">
+            <h2 style="font-size:20px;font-weight:900;color:#0f172a;border-bottom:3px solid #2563eb;padding-bottom:8px;margin-bottom:14px;">${esc(selTitle)}</h2>
+            <p style="background:#eff6ff;border-left:4px solid #2563eb;padding:12px 14px;border-radius:8px;margin-bottom:16px;">
+              외국어를 전혀 몰라도 공항 도착부터 호텔·맛집·쇼핑까지 100% 성공하는 왕초보 가이드!<br/>
+              오늘은 한국에서 <strong>${esc(city.flightTime)}</strong>이면 떠나는 <strong>${c.flag} ${esc(city.name)}(${esc(city.iata)})</strong>과 인기 숙소 <strong>${esc(hotel.name)}</strong> 기준 실전 동선을 정리해 드립니다.
+            </p>
+            <div style="background:#0f172a;color:#ffffff;padding:14px 16px;border-radius:12px;margin-bottom:16px;">
+              <div style="font-size:12px;color:#fde047;font-weight:800;">🌐 ${esc(siteLabel)} · 👆 CLICK!</div>
+              <div style="font-size:15px;font-weight:900;margin-top:4px;"><a href="${esc(siteUrl)}" target="_blank" style="color:#ffffff;text-decoration:underline;">${esc(siteUrl)}</a></div>
+            </div>
+            <h3 style="font-size:16px;font-weight:900;margin:16px 0 6px;">1. ✈️ 트립닷컴 최저가 항공권</h3>
+            <table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:13px;">
+              <thead><tr style="background:#0f172a;color:#fff;"><th style="padding:7px;border:1px solid #cbd5e1;">구분</th><th style="padding:7px;border:1px solid #cbd5e1;">항공사</th><th style="padding:7px;border:1px solid #cbd5e1;">수하물</th><th style="padding:7px;border:1px solid #cbd5e1;">최저가</th></tr></thead>
+              <tbody>${city.flights.map(f => `<tr><td style="padding:7px;border:1px solid #cbd5e1;font-weight:700;">${esc(f.type)}</td><td style="padding:7px;border:1px solid #cbd5e1;">${esc(f.airline)}</td><td style="padding:7px;border:1px solid #cbd5e1;">${esc(f.baggage)}</td><td style="padding:7px;border:1px solid #cbd5e1;font-weight:900;color:#e11d48;">${fmtKrw(f.fare)}~</td></tr>`).join('')}</tbody>
+            </table>
+            <h3 style="font-size:16px;font-weight:900;margin:16px 0 6px;">2. 🚕 ${esc(city.airport)} → 호텔 정밀 동선</h3>
+            <p style="color:#b45309;font-weight:700;margin-bottom:6px;">⚠️ ${esc(city.pickupGuide.warn)}</p>
+            ${state.city === 'qingdao' ? `<p style="background:#ecfdf5;border-left:4px solid #059669;padding:10px 12px;border-radius:8px;font-weight:800;color:#065f46;margin-bottom:8px;">🚇 핵심 포인트: 칭다오 자오둥 공항에서 5.4광장역(五四广场站)까지 지하철로 환승 없이 한 번에 직통 이동 가능! (편도 약 7~8위안 · 55~60분 소요)</p>` : ''}
+            <ol style="padding-left:20px;margin-bottom:14px;">${city.pickupGuide.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+            <h3 style="font-size:16px;font-weight:900;margin:16px 0 6px;">3. 🏨 추천 숙소: ${esc(hotel.name)}</h3>
+            <p style="background:#f8fafc;border:1px solid #cbd5e1;padding:10px;border-radius:8px;margin-bottom:14px;">
+              <strong>현지어 주소:</strong> ${esc(hotel.localName)} / ${esc(hotel.localAddress)}<br/>
+              <strong>영문 주소:</strong> ${esc(hotel.engAddress)}
+            </p>
+            <h3 style="font-size:16px;font-weight:900;margin:16px 0 6px;">4. 🍜 호텔 근처 도보 찐맛집 BEST</h3>
+            <table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:13px;">
+              <thead><tr style="background:#f1f5f9;"><th style="padding:7px;border:1px solid #cbd5e1;">장소명</th><th style="padding:7px;border:1px solid #cbd5e1;">도보</th><th style="padding:7px;border:1px solid #cbd5e1;">예산</th><th style="padding:7px;border:1px solid #cbd5e1;">꿀팁</th></tr></thead>
+              <tbody>${city.hotspots.map(sp => `<tr><td style="padding:7px;border:1px solid #cbd5e1;font-weight:800;">${getCatEmoji(sp.cat)} ${esc(sp.name)}</td><td style="padding:7px;border:1px solid #cbd5e1;text-align:center;">${esc(sp.walkTime)}</td><td style="padding:7px;border:1px solid #cbd5e1;text-align:center;">${esc(sp.budget)}</td><td style="padding:7px;border:1px solid #cbd5e1;">${esc(sp.tip)}</td></tr>`).join('')}</tbody>
+            </table>
+            <p style="color:#2563eb;font-weight:700;font-size:13px;">${hashtags.join(' ')}</p>
+          </div>
+        `;
+      }
+
+      function renderBlog() {
+        const { c, city, hotel } = getCurrent();
+        const titles = getBlogSeoTitles(c, city, hotel);
+        if (!state.thumbBadge) state.thumbBadge = `${c.flag} ${city.name} ${city.flightTime} 자유여행`;
+        if (!state.thumbTitle) state.thumbTitle = `왕초보 ${city.name}\n완벽 가이드`;
+        if (!state.thumbSub) state.thumbSub = `${hotel.name} · 공항교통 · 맛집 총정리`;
+        const siteUrl = state.siteUrl || getDefaultSiteUrl();
+        const siteLabel = state.siteLabel || '무료 여행 가이드 바로가기';
+
+        document.getElementById('panel-blog').innerHTML = `
+          <div class="stack">
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <span class="badge" style="background:#03c75a;color:#fff;">NAVER SmartEditor ONE 호환</span>
+                  <h2 class="section-title" style="margin-top:6px;">📝 네이버 블로그 원클릭 발행 (${esc(city.name)} · ${esc(hotel.name)})</h2>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn-naver" data-action="copy-blog-html">📋 스마트에디터 서식 복사</button>
+                  <a href="https://blog.naver.com/GoBlogWrite.naver" target="_blank" rel="noopener noreferrer" class="btn-navy">✍️ 네이버 블로그 글쓰기 열기</a>
+                </div>
+              </div>
+              <div class="stack" style="gap:6px;margin-bottom:12px;">
+                ${titles.map((t, i) => `
+                  <button type="button" class="seo-title-btn ${state.blogTitleIdx === i ? 'active' : ''}" data-action="select-blog-title" data-idx="${i}">
+                    ${state.blogTitleIdx === i ? '✅ ' : '○ '}${esc(t)}
+                  </button>
+                `).join('')}
+              </div>
+              <div id="blog-preview-render" class="blog-preview-box">${buildNaverBlogHtml()}</div>
+            </div>
+
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <span class="badge badge-blue">1080×1080 PNG + 움직이는 클릭 주소 바</span>
+                  <h2 class="section-title" style="margin-top:6px;">🎨 여행정보회사 스타일 썸네일 & 사이트 바로가기 바</h2>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn-soft btn-xs" data-action="toggle-blog-card-preview">${state.showBlogCardPreview ? '🙈 카드 미리보기 닫기' : '👀 블로그 카드 미리보기'}</button>
+                  <button type="button" class="btn-primary" data-action="download-thumb">⬇️ 1080×1080 PNG 다운로드</button>
+                </div>
+              </div>
+              <div class="thumb-grid">
+                <div class="thumb-preview-col">
+                  <div class="thumb-canvas-wrap"><canvas id="blog-thumb-canvas" width="1080" height="1080"></canvas></div>
+
+                  <!-- 썸네일 바로 아래: 사이트 주소 바로가기 바 + 사이드 움직이는 클릭 아이콘 -->
+                  <a id="live-site-cta-bar" href="${esc(siteUrl)}" target="_blank" rel="noopener noreferrer" class="site-cta-bar theme-${esc(state.thumbTheme)}" title="클릭하여 사이트 바로 열기">
+                    <div class="site-cta-left">
+                      <div class="site-cta-globe">🌐</div>
+                      <div class="site-cta-texts">
+                        <div id="live-site-cta-label" class="site-cta-label">${esc(siteLabel)}</div>
+                        <div id="live-site-cta-url" class="site-cta-url">${esc(siteUrl)}</div>
+                      </div>
+                    </div>
+                    <div class="site-cta-right" aria-label="클릭 유도 아이콘">
+                      <div class="click-icon-stage">
+                        <span class="click-ripple"></span>
+                        <span class="click-ripple delay"></span>
+                        <svg class="click-hand-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M9 11V4.5C9 3.67 9.67 3 10.5 3C11.33 3 12 3.67 12 4.5V9.5M12 9.5C12 8.67 12.67 8 13.5 8C14.33 8 15 8.67 15 9.5V10.5M15 10.5C15 9.67 15.67 9 16.5 9C17.33 9 18 9.67 18 10.5V11.5M18 11.5C18 10.67 18.67 10 19.5 10C20.33 10 21 10.67 21 11.5V15.5C21 18.81 18.31 21.5 15 21.5H12.5C10.1 21.5 8.2 20.1 7.1 18.1L4.6 13.8C4.15 13.05 4.4 12.08 5.15 11.63C5.9 11.18 6.87 11.43 7.32 12.18L9 14.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255,255,255,0.22)"/>
+                        </svg>
+                      </div>
+                      <span class="click-pill-txt">CLICK!</span>
+                    </div>
+                  </a>
+
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="btn-soft btn-xs" style="flex:1;" data-action="copy-text" data-text="${esc(siteUrl)}">📋 사이트 주소 복사</button>
+                    <button type="button" class="btn-navy btn-xs" style="flex:1;" data-action="copy-cta-banner-html">✨ 클릭 배너 HTML 복사</button>
+                  </div>
+
+                  ${state.showBlogCardPreview ? `
+                    <div class="blog-card-mockup">
+                      <div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px;">📱 실제 블로그 노출 미리보기</div>
+                      <div style="font-size:13px;font-weight:900;color:var(--navy);">${esc(titles[state.blogTitleIdx] || titles[0])}</div>
+                      <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">👆 위 썸네일 하단 주소 바를 클릭하면 <strong>${esc(city.name)}</strong> 실시간 가이드로 바로 이동합니다!</div>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div class="stack" style="gap:10px;">
+                  <div>
+                    <div class="step-label">컬러 테마 (썸네일 & 하단 주소 바 동시 적용)</div>
+                    <div class="theme-pills">
+                      <button type="button" class="theme-pill ${state.thumbTheme === 'navy' ? 'active' : ''}" data-action="set-thumb-theme" data-theme="navy">🌌 프리미엄 네이비</button>
+                      <button type="button" class="theme-pill ${state.thumbTheme === 'coral' ? 'active' : ''}" data-action="set-thumb-theme" data-theme="coral">🌅 선셋 코랄</button>
+                      <button type="button" class="theme-pill ${state.thumbTheme === 'emerald' ? 'active' : ''}" data-action="set-thumb-theme" data-theme="emerald">🌿 에메랄드 민트</button>
+                    </div>
+                  </div>
+                  <div class="grid-2" style="gap:8px;">
+                    <div><label class="step-label">🌐 홍보할 사이트 주소 (URL)</label><input id="thumb-url-in" type="url" class="text-input" value="${esc(siteUrl)}" placeholder="https://travel-guide-kr.pages.dev" /></div>
+                    <div><label class="step-label">🏷️ 주소 바 표시 라벨</label><input id="thumb-label-in" type="text" class="text-input" value="${esc(siteLabel)}" placeholder="무료 여행 가이드 바로가기" /></div>
+                  </div>
+                  <div><label class="step-label">상단 배지</label><input id="thumb-badge-in" type="text" class="text-input" value="${esc(state.thumbBadge)}" /></div>
+                  <div><label class="step-label">메인 타이틀 (줄바꿈은 / 입력)</label><input id="thumb-title-in" type="text" class="text-input" value="${esc(state.thumbTitle.replace(/\n/g, ' / '))}" /></div>
+                  <div><label class="step-label">하단 서브 설명</label><input id="thumb-sub-in" type="text" class="text-input" value="${esc(state.thumbSub)}" /></div>
+                  <label class="check-item ${state.embedUrlOnCanvas ? 'checked' : ''}" style="padding:9px 11px;margin-bottom:0;">
+                    <input id="thumb-embed-url-chk" type="checkbox" ${state.embedUrlOnCanvas ? 'checked' : ''} />
+                    <span style="font-size:12.5px;font-weight:800;color:var(--navy);">썸네일 PNG 이미지 하단에도 사이트 주소 &amp; CLICK 👆 배지 포함</span>
+                  </label>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn-soft" data-action="reset-thumb-text">🔄 기본값 리셋</button>
+                    <button type="button" class="btn-blue" data-action="download-thumb">⬇️ PNG 저장</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <span class="badge badge-emerald">🔄 상태: ${esc(state.lastSynced)}</span>
+                  <h2 class="section-title" style="margin-top:6px;">⚡ 실시간 데이터 연동 & 새 맛집·호텔 즉시 추가</h2>
+                </div>
+                <button type="button" class="btn-soft btn-xs" data-action="export-json">💾 전체 데이터 JSON 내보내기</button>
+              </div>
+              <div class="grid-2">
+                <div class="step-box">
+                  <div style="font-size:13.5px;font-weight:900;margin-bottom:6px;">① 외부 JSON 피드 URL 동기화</div>
+                  <div style="display:flex;gap:6px;">
+                    <input id="sync-url-in" type="url" class="text-input" placeholder="https://example.com/travel_feed.json" value="${esc(state.syncUrl)}" />
+                    <button type="button" class="btn-blue" style="flex-shrink:0;" data-action="run-sync">🔄 동기화</button>
+                  </div>
+                </div>
+                <div class="step-box">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <span style="font-size:13.5px;font-weight:900;">② ${esc(city.name)}에 새 정보 즉시 추가</span>
+                    <div style="display:flex;gap:4px;">
+                      <button type="button" class="btn-xs ${state.addType === 'hotspot' ? 'btn-navy' : 'btn-soft'}" data-action="set-add-type" data-type="hotspot">🍜 맛집</button>
+                      <button type="button" class="btn-xs ${state.addType === 'hotel' ? 'btn-navy' : 'btn-soft'}" data-action="set-add-type" data-type="hotel">🏨 호텔</button>
+                    </div>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                    <input id="add-name" type="text" class="text-input" placeholder="${state.addType === 'hotspot' ? '맛집 이름' : '호텔 이름'}" />
+                    <input id="add-local" type="text" class="text-input" placeholder="현지어 이름/주소" />
+                  </div>
+                  <div style="display:flex;gap:6px;">
+                    <input id="add-tip" type="text" class="text-input" placeholder="추천 메뉴 또는 한 줄 요약" />
+                    <button type="button" class="btn-primary" style="flex-shrink:0;" data-action="add-custom-item">➕ 추가</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        drawThumbnailCanvas();
+      }
+
+      function drawThumbnailCanvas() {
+        try {
+          const canvas = document.getElementById('blog-thumb-canvas');
+          if (!canvas || !canvas.getContext) return;
+          const ctx = canvas.getContext('2d');
+          const { c, city, hotel } = getCurrent();
+          const W = 1080, H = 1080;
+          const themes = {
+            navy: { bg1: '#0f172a', bg2: '#1e3a8a', accent: '#38bdf8', pill: '#2563eb' },
+            coral: { bg1: '#431407', bg2: '#c2410c', accent: '#fde047', pill: '#f43f5e' },
+            emerald: { bg1: '#022c22', bg2: '#047857', accent: '#6ee7b7', pill: '#10b981' }
+          };
+          const th = themes[state.thumbTheme] || themes.navy;
+          const grad = ctx.createLinearGradient(0, 0, W, H);
+          grad.addColorStop(0, th.bg1); grad.addColorStop(1, th.bg2);
+          ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+          ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 4; ctx.strokeRect(48, 48, W - 96, H - 96);
+          ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = 'bold 30px sans-serif';
+          ctx.fillText('✈️ 왕초보가 떠나는 중국·일본 여행', 96, 128);
+          ctx.fillStyle = th.pill; ctx.fillRect(96, 170, 560, 68);
+          ctx.fillStyle = '#fff'; ctx.font = '900 32px sans-serif';
+          ctx.fillText((state.thumbBadge || `${c.flag} ${city.name}`).slice(0, 24), 124, 215);
+          const lines = (state.thumbTitle || `왕초보 ${city.name}\n완벽 가이드`).replace(/\s*\/\s*/g, '\n').split('\n').slice(0, 3);
+          ctx.fillStyle = '#fff'; ctx.font = '900 94px sans-serif';
+          lines.forEach((line, idx) => ctx.fillText(line.trim().slice(0, 14), 96, 390 + idx * 116));
+          ctx.fillStyle = th.accent; ctx.fillRect(96, 390 + lines.length * 116 - 62, 220, 14);
+          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 36px sans-serif';
+          ctx.fillText((state.thumbSub || hotel.name).slice(0, 30), 96, 790);
+          const chipY = state.embedUrlOnCanvas ? 832 : 865;
+          [`최저가 ${fmtKrw(city.lowestFare)}~`, '외국어 0% 생존', '2026 최신판'].forEach((ch, idx) => {
+            const x = 96 + idx * 300;
+            ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.fillRect(x, chipY, 280, 64);
+            ctx.fillStyle = '#fff'; ctx.font = 'bold 26px sans-serif'; ctx.fillText(ch, x + 20, chipY + 42);
+          });
+
+          if (state.embedUrlOnCanvas) {
+            const urlText = (state.siteUrl || getDefaultSiteUrl()).replace(/^https?:\/\//, '');
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+            ctx.fillRect(48, 924, W - 96, 108);
+            ctx.strokeStyle = th.accent;
+            ctx.lineWidth = 3;
+            ctx.strokeRect(48, 924, W - 96, 108);
+            ctx.fillStyle = '#fde047';
+            ctx.font = 'bold 24px sans-serif';
+            ctx.fillText('🌐 ' + (state.siteLabel || '무료 여행 가이드 바로가기').slice(0, 24), 80, 964);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 32px sans-serif';
+            ctx.fillText(urlText.slice(0, 30), 80, 1006);
+            ctx.fillStyle = th.pill;
+            ctx.fillRect(W - 292, 948, 214, 60);
+            ctx.fillStyle = '#fde047';
+            ctx.font = '900 30px sans-serif';
+            ctx.fillText('CLICK 👆', W - 258, 989);
+          }
+        } catch (e) {}
+      }
+
+      /* =========================================================
+         12. 모달 & 통합 이벤트 위임 (인라인 onclick 0%)
+         ========================================================= */
+      function openShowModal({ badge, ko, localMain, localSub, pron, speakText, langCode }) {
+        document.getElementById('modal-badge').textContent = badge;
+        document.getElementById('modal-ko').textContent = ko;
+        document.getElementById('modal-local-main').textContent = localMain;
+        document.getElementById('modal-local-sub').textContent = localSub || '';
+        document.getElementById('modal-pron').textContent = pron || '';
+        state.modal = { speakText, langCode };
+        document.getElementById('show-modal').classList.add('open');
+      }
+
+      function bindEvents() {
+        document.getElementById('city-select').addEventListener('change', function (e) {
+          state.city = e.target.value;
+          state.hotelId = TRAVEL_DATA[state.country].cities[state.city].hotels[0].id;
+          state.hotspotFilter = '전체'; state.selectedSpotIdx = -1;
+          state.thumbBadge = ''; state.thumbTitle = ''; state.thumbSub = '';
+          syncSelectors(); renderAll();
+        });
+        document.getElementById('hotel-select').addEventListener('change', function (e) {
+          state.hotelId = e.target.value; state.selectedSpotIdx = -1; state.thumbSub = '';
+          renderHotelBanner(); renderAll();
+        });
+        document.addEventListener('input', function (e) {
+          const t = e.target;
+          if (!t) return;
+          if (t.id === 'didi-phone4-in') {
+            const clean = t.value.replace(/[^0-9]/g, '').slice(0, 4);
+            if (t.value !== clean) t.value = clean;
+            state.didiPhone4 = clean;
+            const box = document.getElementById('didi-conv-result');
+            const conv = convertDidiDigits(clean);
+            if (box) {
+              box.innerHTML = conv
+                ? `<div class="didi-conv-hanzi">${esc(conv.hanziPairs)}</div><div class="didi-conv-ko">읽기: "${esc(conv.koRead)}" (입력번호: ${esc(conv.digits)})</div>`
+                : `<div style="font-size:12.5px;color:var(--muted);font-weight:700;">숫자 4자리(예: 1024)를 입력하면 중국어 발음으로 즉시 변환됩니다.</div>`;
+            }
+          } else if (t.id === 'thumb-badge-in') { state.thumbBadge = t.value; drawThumbnailCanvas(); }
+          else if (t.id === 'thumb-title-in') { state.thumbTitle = t.value; drawThumbnailCanvas(); }
+          else if (t.id === 'thumb-sub-in') { state.thumbSub = t.value; drawThumbnailCanvas(); }
+          else if (t.id === 'thumb-url-in') {
+            state.siteUrl = t.value.trim();
+            safeSaveSitePrefs();
+            const urlEl = document.getElementById('live-site-cta-url');
+            const barEl = document.getElementById('live-site-cta-bar');
+            const showUrl = state.siteUrl || getDefaultSiteUrl();
+            if (urlEl) urlEl.textContent = showUrl;
+            if (barEl) barEl.setAttribute('href', showUrl);
+            drawThumbnailCanvas();
+          } else if (t.id === 'thumb-label-in') {
+            state.siteLabel = t.value;
+            safeSaveSitePrefs();
+            const lblEl = document.getElementById('live-site-cta-label');
+            if (lblEl) lblEl.textContent = state.siteLabel || '무료 여행 가이드 바로가기';
+            drawThumbnailCanvas();
+          }
+        });
+        document.addEventListener('change', function (e) {
+          const t = e.target;
+          if (!t) return;
+          if (t.id === 'flight-origin') { state.origin = t.value; renderFlights(); }
+          else if (t.id === 'flight-ddate') { state.ddate = t.value || formatDateOffset(14); renderFlights(); }
+          else if (t.id === 'flight-rdate') { state.rdate = t.value || formatDateOffset(17); renderFlights(); }
+          else if (t.id === 'flight-pax') { state.passengers = Number(t.value) || 1; renderFlights(); }
+          else if (t.id === 'fare-file-upload' && t.files && t.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+              try {
+                const txt = String(ev.target.result || '').trim();
+                const parsed = (txt.startsWith('{') || txt.startsWith('[')) ? JSON.parse(txt) : parseFareCsv(txt);
+                const cnt = applyUploadedFares(parsed, '업로드 파일 즉시 반영됨', true);
+                renderTicker(); renderAll();
+                showToast(cnt > 0 ? `${cnt}개 도시 요금이 업로드 및 자동 저장되었습니다! 🟢` : '유효한 도시 요금 데이터를 찾지 못했습니다.');
+              } catch (err) { showToast('파일 형식 오류! CSV 또는 JSON 양식을 확인해 주세요.'); }
+            };
+            reader.readAsText(t.files[0], 'utf-8');
+          }
+          else if (t.id === 'thumb-embed-url-chk') { state.embedUrlOnCanvas = !!t.checked; renderBlog(); }
+          else if (t.dataset && t.dataset.action === 'toggle-check') {
+            state.checklist[t.dataset.id] = !!t.checked; safeSaveChecklist(); renderEntry();
+          } else if (t.dataset && t.dataset.action === 'toggle-precheck') {
+            state.preChecks[t.dataset.key] = !!t.checked; renderTicketModal();
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          const el = e.target.closest('[data-action]');
+          if (!el) return;
+          const action = el.dataset.action;
+
+          if (action === 'toggle-ticker') {
+            state.tickerPaused = !state.tickerPaused; renderTicker();
+          } else if (action === 'toggle-fare-type') {
+            state.fareType = state.fareType === 'rt' ? 'ow' : 'rt';
+            renderTicker(); renderFlights();
+            showToast(state.fareType === 'ow' ? '편도 최저가 기준으로 전환되었습니다.' : '왕복 최저가 기준으로 전환되었습니다.');
+          } else if (action === 'refresh-live-fares') {
+            autoLoadUploadedFares(true);
+          } else if (action === 'toggle-fare-center') {
+            state.fareCenterOpen = !state.fareCenterOpen; renderFlights();
+          } else if (action === 'set-fare-mode') {
+            state.fareCenterMode = el.dataset.mode; renderFlights();
+          } else if (action === 'save-feed-url') {
+            const url = ((document.getElementById('live-feed-url-in') || {}).value || '').trim();
+            state.liveFeedUrl = url;
+            try { window.localStorage.setItem('vg_live_fare_feed_url', url); } catch (err) {}
+            showToast(url ? '피드 URL 저장 완료! 지금 동기화를 시작합니다 🔄' : '피드 URL이 비워졌습니다.');
+            if (url) autoLoadUploadedFares(true);
+          } else if (action === 'download-csv-tpl') {
+            downloadFaresCsvTemplate();
+          } else if (action === 'export-fares-json') {
+            exportFaresJsonFile();
+          } else if (action === 'save-inline-fares') {
+            const fares = {};
+            document.querySelectorAll('.inline-rt-in').forEach(inp => {
+              const cid = inp.dataset.city;
+              fares[cid] = fares[cid] || {};
+              fares[cid].rtLow = Number(inp.value) || 0;
+            });
+            document.querySelectorAll('.inline-ow-in').forEach(inp => {
+              const cid = inp.dataset.city;
+              fares[cid] = fares[cid] || {};
+              fares[cid].owLow = Number(inp.value) || 0;
+            });
+            document.querySelectorAll('.inline-al-in').forEach(inp => {
+              const cid = inp.dataset.city;
+              fares[cid] = fares[cid] || {};
+              fares[cid].airline = inp.value.trim();
+            });
+            const today = new Date().toISOString().slice(0, 10);
+            const cnt = applyUploadedFares({ updatedAt: today, fares }, '직접 수정 요금 저장됨', true);
+            renderTicker(); renderAll();
+            showToast(`${cnt}개 도시 요금이 저장되어 다음 접속 시에도 자동 표시됩니다! ✅`);
+          } else if (action === 'reset-base-fares') {
+            resetToBaseFares();
+          } else if (action === 'select-country') {
+            state.country = el.dataset.country;
+            state.city = Object.keys(TRAVEL_DATA[state.country].cities)[0];
+            state.hotelId = TRAVEL_DATA[state.country].cities[state.city].hotels[0].id;
+            state.hotspotFilter = '전체'; state.survivalFilter = '전체'; state.checkCat = '전체'; state.selectedSpotIdx = -1;
+            state.thumbBadge = ''; state.thumbTitle = ''; state.thumbSub = '';
+            syncSelectors(); renderAll();
+          } else if (action === 'pick-ranked-city') {
+            state.country = el.dataset.country; state.city = el.dataset.city;
+            state.hotelId = TRAVEL_DATA[state.country].cities[state.city].hotels[0].id;
+            state.hotspotFilter = '전체'; state.selectedSpotIdx = -1;
+            state.thumbBadge = ''; state.thumbTitle = ''; state.thumbSub = '';
+            syncSelectors(); renderAll();
+            showToast(`${TRAVEL_DATA[state.country].cities[state.city].name} 가이드로 전환되었습니다!`);
+          } else if (action === 'switch-tab') {
+            state.activeTab = el.dataset.tab; syncTabs();
+          } else if (action === 'speak-cn-num') {
+            const item = CN_NUMBERS.find(n => n.d === el.dataset.digit);
+            if (item) {
+              safeSpeak(item.tts, 'zh-CN');
+              showToast(`숫자 ${item.d} (${item.hanzi}) : "${item.phoneKo}" 🔊`);
+            }
+          } else if (action === 'speak-didi-4') {
+            const conv = convertDidiDigits(state.didiPhone4);
+            if (!conv) { showToast('휴대폰 뒷자리 숫자(예: 1024)를 입력해 주세요!'); return; }
+            safeSpeak(conv.ttsText, 'zh-CN');
+          } else if (action === 'show-didi-4-modal') {
+            const conv = convertDidiDigits(state.didiPhone4);
+            if (!conv) { showToast('휴대폰 뒷자리 숫자(예: 1024)를 입력해 주세요!'); return; }
+            openShowModal({
+              badge: '🚕 디디(DiDi) 예약자 확인 번호',
+              ko: '내 휴대폰 뒷자리 4자리 (기사님께 보여주세요)',
+              localMain: `${conv.digits}\n${conv.hanziPairs}`,
+              localSub: '手机尾号 (쇼우지 웨이 하오)',
+              pron: `읽기: "${conv.koRead}"`,
+              speakText: conv.ttsText,
+              langCode: 'zh-CN'
+            });
+          } else if (action === 'goto-didi-conv') {
+            if (state.country !== 'china') {
+              state.country = 'china';
+              state.city = 'qingdao';
+              state.hotelId = TRAVEL_DATA.china.cities.qingdao.hotels[0].id;
+              syncSelectors();
+              renderAll();
+            }
+            state.activeTab = 'transport';
+            syncTabs();
+            const target = document.getElementById('didi-golden-tip-box');
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else if (action === 'open-ticket-modal') {
+            state.selectedFlightIdx = Number(el.dataset.idx) || 0;
+            renderTicketModal(); document.getElementById('ticket-modal').classList.add('open');
+          } else if (action === 'close-ticket' || (action === 'close-ticket-bg' && e.target === el)) {
+            document.getElementById('ticket-modal').classList.remove('open');
+          } else if (action === 'set-pay-method') {
+            state.payMethod = el.dataset.method; renderTicketModal();
+          } else if (action === 'filter-check') {
+            state.checkCat = el.dataset.cat; renderEntry();
+          } else if (action === 'reset-checklist') {
+            getCurrent().c.checklist.forEach(i => delete state.checklist[i.id]);
+            safeSaveChecklist(); renderEntry(); showToast('체크리스트가 초기화되었습니다.');
+          } else if (action === 'filter-hotspot') {
+            state.hotspotFilter = el.dataset.cat; state.selectedSpotIdx = -1; renderHotspots();
+          } else if (action === 'focus-spot') {
+            state.selectedSpotIdx = Number(el.dataset.idx); renderHotspots();
+          } else if (action === 'close-svg-popup') {
+            state.selectedSpotIdx = -1; renderHotspots();
+          } else if (action === 'show-hotel-modal') {
+            const { c, hotel } = getCurrent();
+            openShowModal({
+              badge: `🏨 ${c.flag} 기사님께 보여주기`,
+              ko: `${hotel.name} (${hotel.engName})`,
+              localMain: `${hotel.localName}\n${hotel.localAddress}`,
+              localSub: hotel.engAddress,
+              pron: state.country === 'china' ? '칭 취 쩌거 지우디엔 (이 호텔로 가주세요)' : '코노 호테루마데 오네가이시마스',
+              speakText: state.country === 'china' ? `请去${hotel.localName}` : `${hotel.localName}までお願いします`,
+              langCode: c.langCode
+            });
+          } else if (action === 'show-spot-modal') {
+            e.stopPropagation();
+            const { c } = getCurrent();
+            const sp = getFilteredSpots()[Number(el.dataset.idx)];
+            if (sp) openShowModal({ badge: `${getCatEmoji(sp.cat)} ${sp.cat}`, ko: sp.name, localMain: sp.localName, localSub: sp.point, pron: `예산: ${sp.budget}`, speakText: sp.localName, langCode: c.langCode });
+          } else if (action === 'show-phrase-modal') {
+            const { c } = getCurrent();
+            const list = state.survivalFilter === '전체' ? c.phrases : c.phrases.filter(p => p.cat === state.survivalFilter);
+            const p = list[Number(el.dataset.idx)];
+            if (p) openShowModal({ badge: `🗣️ ${p.cat}`, ko: p.ko, localMain: p.local, localSub: '', pron: `발음: "${p.pron}"`, speakText: p.local, langCode: c.langCode });
+          } else if (action === 'speak-phrase') {
+            const { c } = getCurrent();
+            const list = state.survivalFilter === '전체' ? c.phrases : c.phrases.filter(p => p.cat === state.survivalFilter);
+            const p = list[Number(el.dataset.idx)];
+            if (p) safeSpeak(p.local, c.langCode);
+          } else if (action === 'speak-modal') {
+            safeSpeak(state.modal.speakText, state.modal.langCode);
+          } else if (action === 'copy-modal') {
+            safeCopy(document.getElementById('modal-local-main').textContent || '');
+          } else if (action === 'close-show' || (action === 'close-show-bg' && e.target === el)) {
+            document.getElementById('show-modal').classList.remove('open');
+          } else if (action === 'copy-text') {
+            e.stopPropagation(); safeCopy(el.dataset.text || '');
+          } else if (action === 'set-qr-os') {
+            state.qrOS = el.dataset.os; renderPayment();
+          } else if (action === 'set-sim') {
+            state.simMode = el.dataset.mode; renderPayment();
+          } else if (action === 'filter-survival') {
+            state.survivalFilter = el.dataset.cat; renderSurvival();
+          } else if (action === 'select-blog-title') {
+            state.blogTitleIdx = Number(el.dataset.idx) || 0; renderBlog();
+          } else if (action === 'copy-blog-html') {
+            const elPrev = document.getElementById('blog-preview-render');
+            if (elPrev) {
+              try {
+                const range = document.createRange(); range.selectNodeContents(elPrev);
+                const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+                document.execCommand('copy'); sel.removeAllRanges();
+                showToast('스마트에디터 서식 복사 완료! 네이버 글쓰기에서 Ctrl+V 하세요 📋');
+              } catch (err) { safeCopy(elPrev.innerText); }
+            }
+          } else if (action === 'set-thumb-theme') {
+            state.thumbTheme = el.dataset.theme; renderBlog();
+          } else if (action === 'toggle-blog-card-preview') {
+            state.showBlogCardPreview = !state.showBlogCardPreview; renderBlog();
+          } else if (action === 'copy-cta-banner-html') {
+            const url = state.siteUrl || getDefaultSiteUrl();
+            const lbl = state.siteLabel || '무료 여행 가이드 바로가기';
+            const htmlSnippet = `<div style="background:#0f172a;color:#fff;padding:14px 18px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;font-family:'Malgun Gothic',sans-serif;"><div><div style="font-size:12px;color:#fde047;font-weight:800;">🌐 ${esc(lbl)}</div><div style="font-size:15px;font-weight:900;margin-top:3px;"><a href="${esc(url)}" target="_blank" style="color:#fff;text-decoration:underline;">${esc(url)}</a></div></div><a href="${esc(url)}" target="_blank" style="background:#2563eb;color:#fde047;padding:8px 14px;border-radius:999px;font-weight:900;font-size:13px;text-decoration:none;">👆 CLICK!</a></div>`;
+            safeCopy(htmlSnippet);
+          } else if (action === 'reset-thumb-text') {
+            state.thumbBadge = ''; state.thumbTitle = ''; state.thumbSub = ''; renderBlog();
+          } else if (action === 'download-thumb') {
+            try {
+              drawThumbnailCanvas();
+              const a = document.createElement('a');
+              a.download = `thumbnail_${getCurrent().city.iata}.png`;
+              a.href = document.getElementById('blog-thumb-canvas').toDataURL('image/png');
+              document.body.appendChild(a); a.click(); document.body.removeChild(a);
+              showToast('1080×1080 썸네일 PNG가 저장되었습니다! 🎨');
+            } catch (err) { showToast('썸네일 저장 중 오류가 발생했습니다.'); }
+          } else if (action === 'export-json') {
+            try {
+              const blob = new Blob([JSON.stringify(TRAVEL_DATA, null, 2)], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a'); a.href = url; a.download = 'travel_guide_data.json';
+              document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+              showToast('전체 데이터 JSON 파일이 저장되었습니다! 💾');
+            } catch (err) { showToast('JSON 내보내기에 실패했습니다.'); }
+          } else if (action === 'run-sync') {
+            const url = (document.getElementById('sync-url-in') || {}).value?.trim();
+            if (!url) { showToast('JSON 피드 URL을 입력해 주세요.'); return; }
+            state.syncUrl = url;
+            fetch(url, { cache: 'no-store' }).then(r => r.json()).then(data => {
+              ['china', 'japan'].forEach(ck => {
+                if (data[ck] && data[ck].cities) Object.assign(TRAVEL_DATA[ck].cities, data[ck].cities);
+              });
+              state.lastSynced = '실시간 동기화 완료'; syncSelectors(); renderAll();
+              showToast('실시간 데이터 동기화가 완료되었습니다! ⚡');
+            }).catch(() => showToast('JSON 피드 연결 실패 (URL/CORS 확인)'));
+          } else if (action === 'set-add-type') {
+            state.addType = el.dataset.type; renderBlog();
+          } else if (action === 'add-custom-item') {
+            const name = (document.getElementById('add-name') || {}).value?.trim();
+            const local = (document.getElementById('add-local') || {}).value?.trim();
+            const tip = (document.getElementById('add-tip') || {}).value?.trim();
+            if (!name) { showToast('이름을 입력해 주세요!'); return; }
+            const { city, hotel } = getCurrent();
+            if (state.addType === 'hotspot') {
+              city.hotspots.unshift(S(name, '맛집', '도보 5분', 15, 25, local || name, '1인 1~2만 원', tip || '직접 추가한 추천 맛집', tip || '실시간 추가 추천 스팟!'));
+              showToast(`🍜 '${name}' 맛집이 지도와 블로그 원고에 즉시 추가되었습니다!`);
+            } else {
+              const newId = 'custom_' + Date.now();
+              city.hotels.unshift(H(newId, name, name, local || name, local || city.name, name, '직접 추가 추천', ['#실시간추가'], hotel.lat, hotel.lng, tip || '직접 추가한 추천 호텔'));
+              state.hotelId = newId;
+              showToast(`🏨 '${name}' 호텔이 선택 목록과 블로그 원고에 즉시 추가되었습니다!`);
+            }
+            syncSelectors(); renderAll();
+          } else if (action === 'print') {
+            window.print();
+          }
+        });
+      }
+
+      /* =========================================================
+         13. 안전한 앱 초기화
+         ========================================================= */
+      function init() {
+        try {
+          safeLoadChecklist();
+          syncSelectors();
+          renderAll();
+          bindEvents();
+          autoLoadUploadedFares(false);
+        } catch (err) {
+          const banner = document.getElementById('app-error-banner');
+          if (banner) {
+            banner.textContent = '초기화 중 오류가 발생했습니다: ' + (err && err.message ? err.message : String(err));
+            banner.classList.remove('hidden');
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
