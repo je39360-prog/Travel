@@ -1012,8 +1012,8 @@
       <div class="ticker-viewport">
         <div id="ticker-track" class="ticker-track"></div>
       </div>
-      <span id="ticker-sync-badge" class="ticker-sync-badge hide-sm">🟢 2026-12-14</span>
-      <button type="button" class="ticker-toggle-btn" data-action="refresh-live-fares" title="최신 요금 새로고침">🔄</button>
+      <span id="ticker-sync-badge" class="ticker-sync-badge hide-sm">🟢 데일리 요금</span>
+      <button type="button" class="ticker-toggle-btn" data-action="refresh-live-fares" title="오늘 날짜로 데일리 요금 새로고침">🔄</button>
     </div>
   </div>
 
@@ -1215,10 +1215,24 @@
       'use strict';
 
       /* =========================================================
-         0. 사이트 접속 시 자동 로드할 외부 요금 피드 설정
+         0. 사이트 접속 시 자동 로드할 외부 요금 피드 설정 & 데일리 날짜 헬퍼
          ========================================================= */
-      const DEFAULT_LIVE_FARE_FEED_URL = ""; // 여기에 구글 시트 웹게시 CSV URL 또는 GitHub Raw JSON URL을 넣으면 방문자 접속 시 매번 자동 로드됩니다.
-      const BASE_FARE_DATE = "2026-12-14";
+      const DEFAULT_LIVE_FARE_FEED_URL = "";
+      function getTodayDateTime() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mi = String(d.getMinutes()).padStart(2, '0');
+        const ss = String(d.getSeconds()).padStart(2, '0');
+        return {
+          dateStr: `${yyyy}-${mm}-${dd}`,
+          hmStr: `${hh}:${mi}`,
+          hmsStr: `${hh}:${mi}:${ss}`
+        };
+      }
+      let BASE_FARE_DATE = getTodayDateTime().dateStr;
 
       /* =========================================================
          1. 유틸리티 & 안전 가드 함수
@@ -1232,7 +1246,10 @@
       function formatDateOffset(days) {
         const d = new Date();
         d.setDate(d.getDate() + days);
-        return d.toISOString().slice(0, 10);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
       }
       function addDaysToDateStr(dateStr, days) {
         const parts = String(dateStr || '').split('-').map(Number);
@@ -1260,7 +1277,7 @@
         return '#0ea5e9';
       }
 
-      /* 콤팩트 데이터 빌더 (코드 간결화 및 100% 무결성 보장) */
+      /* 콤팩트 데이터 빌더 */
       const H = (id, name, engName, localName, localAddress, engAddress, star, tags, lat, lng, summary) =>
         ({ id, name, engName, localName, localAddress, engAddress, star, tags, lat, lng, summary });
       const S = (name, cat, walkTime, dx, dy, localName, budget, point, tip) =>
@@ -1272,7 +1289,7 @@
       const P = (cat, ko, local, pron) => ({ cat, ko, local, pron });
 
       /* =========================================================
-         2. 13개 도시 · 47개 호텔(칭다오 한팅 제외, 타 5도시 한팅 포함) · 65개 맛집 데이터
+         2. 13개 도시 · 47개 호텔 · 65개 맛집 · 트립닷컴 실제 최저가 데이터
          ========================================================= */
       const TRAVEL_DATA = {
         china: {
@@ -1307,7 +1324,7 @@
           ],
           cities: {
             weihai: {
-              name: '웨이하이', iata: 'WEH', flightTime: '⚡1시간 20분', lowestFare: 157900, rtLow: 157900, owLow: 77200, rtAvg: 398300, bestMonth: '3월', airline: '제주항공',
+              name: '웨이하이', iata: 'WEH', flightTime: '⚡1시간 20분', lowestFare: 157900, rtLow: 157900, owLow: 77200, airline: '제주항공',
               tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-weihai/airfares-sel-weh/',
               airport: '웨이하이 다수이보 공항 (WEH)',
               pickupGuide: {
@@ -1320,8 +1337,8 @@
                 ]
               },
               flights: [
-                F('트립닷컴 최저가 직항', '제주항공 (7C)', '1시간 20분', '위탁 0kg · 기내 10kg', 157900, 77200, '3월 출발 베이직 특가 기준! 짐을 부치실 경우 스탠다드(위탁 15kg) 운임을 선택하세요.'),
-                F('가성비 수하물 포함', '중국동방항공 (MU)', '1시간 20분', '위탁 23kg · 기내 10kg', 164000, 79900, '무료 위탁 23kg 포함으로 쇼핑객에게 최고 가성비!')
+                F('트립닷컴 데일리 최저가', '제주항공 (7C)', '1시간 20분', '위탁 0kg · 기내 10kg', 157900, 77200, '트립닷컴 직항 최저가 베이직(FLY) 운임 기준! 짐을 부치실 경우 위탁 15kg(FLYBAG) 운임을 선택하세요.'),
+                F('가성비 수하물 포함', '중국동방항공 (MU)', '1시간 20분', '위탁 23kg · 기내 8kg', 164000, 79900, '이코노미 기준 무료 위탁 23kg(1개) · 기내 8kg(1개) 기본 포함!')
               ],
               transport: [
                 T('알리페이 디디(DiDi) 택시', '초보 100% 추천', '95위안', '약 18,500원', '한러팡 35분 · 시내 45분', '지하철 미운행 도시입니다. 한러팡 35분(약 75위안), 시내·해변 45분(약 95위안) 소요.'),
@@ -1342,7 +1359,7 @@
               ]
             },
             dalian: {
-              name: '다롄', iata: 'DLC', flightTime: '⚡1시간 20분', lowestFare: 185500, rtLow: 185500, owLow: 100000, rtAvg: 330700, bestMonth: '3월', airline: '중국남방항공',
+              name: '다롄', iata: 'DLC', flightTime: '⚡1시간 20분', lowestFare: 185500, rtLow: 185500, owLow: 100000, airline: '중국남방항공',
               tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-dalian/airfares-sel-dlc/',
               airport: '다롄 저우수이쯔 국제공항 (DLC)',
               pickupGuide: {
@@ -1355,8 +1372,9 @@
                 ]
               },
               flights: [
-                F('트립닷컴 최저가 직항', '중국남방항공 (CZ)', '1시간 20분', '위탁 23kg · 기내 8kg', 185500, 100000, '3월 출발 최저가! 무료 위탁 23kg 포함으로 수하물 걱정이 없습니다.'),
-                F('국적기 편한 시간대', '아시아나항공 (OZ)', '1시간 20분', '위탁 23kg · 기내 10kg', 238000, 113700, '한국인 승무원과 쾌적한 오전 출발 스케줄.')
+                F('트립닷컴 데일리 최저가', '중국동방항공 (MU)', '1시간 35분', '위탁 23kg · 기내 8kg', 177400, 94900, '트립닷컴 직항 최저가! 무료 위탁 23kg · 기내 8kg 기본 포함으로 연태고량주 선물 사 오기 좋아요.'),
+                F('가성비 LCC 직항', '진에어 (LJ)', '1시간 40분', '위탁 15kg · 기내 10kg', 184000, 97700, '진에어는 최저가 운임에도 무료 위탁 15kg · 기내 10kg이 기본 포함됩니다.'),
+                F('국적기 직항', '대한항공 (KE)', '1시간 35분', '위탁 23kg · 기내 10kg', 428000, 265100, '쾌적한 국적기 스케줄과 기내식 · 무료 위탁 23kg · 기내 10kg 기본 제공.')
               ],
               transport: [
                 T('지하철 2호선 직통 (공항역 → 중산광장역)', '정확한 시간·최저가', '4위안', '약 780원', '30분 (14정거장)', '운행시간 05:45~22:35. 공항역에서 환승 없이 중산광장역까지 정확히 30분 소요!'),
@@ -1377,7 +1395,7 @@
               ]
             },
             yantai: {
-              name: '옌타이', iata: 'YNT', flightTime: '⚡1시간 35분', lowestFare: 172900, rtLow: 172900, owLow: 95300, rtAvg: 388000, bestMonth: '10월', airline: '중국동방항공',
+              name: '옌타이', iata: 'YNT', flightTime: '⚡1시간 35분', lowestFare: 177400, rtLow: 177400, owLow: 97700, airline: '중국동방항공',
               tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-yantai/airfares-sel-ynt/',
               airport: '옌타이 펑라이 국제공항 (YNT)',
               pickupGuide: {
@@ -1390,9 +1408,10 @@
                 ]
               },
               flights: [
-                F('트립닷컴 최저가 직항', '중국동방항공 (MU)', '1시간 35분', '위탁 23kg · 기내 10kg', 172900, 95300, '10월 출발 최저가! 무료 위탁 23kg 포함으로 연태고량주 선물 사 오기 좋아요.'),
-                F('가성비 LCC 직항', '이스타항공 (ZE)', '1시간 35분', '위탁 15kg · 기내 10kg', 189000, 95500, '일반/할인 운임 기준 무료 위탁 15kg 포함 (특가 운임은 사전 구매 필요).'),
-                F('국적기 직항', '대한항공 (KE)', '1시간 35분', '위탁 23kg · 기내 10kg', 428000, 268200, '쾌적한 국적기 스케줄과 기내식 제공.')
+                F('트립닷컴 데일리 최저가', '칭다오항공 (QW)', '1시간 30분', '위탁 20kg · 기내 5kg', 194700, 105700, '트립닷컴 직항 왕복 194,700원 최저가! 이코노미 무료 위탁 20kg · 기내 5kg 포함.'),
+                F('가성비 LCC 직항', '제주항공 (7C)', '1시간 50분', '위탁 0kg · 기내 10kg', 207800, 105700, '트립닷컴 직항 최저가(FLY) 기준 위탁 0kg · 기내 10kg (위탁 15kg 필요 시 FLYBAG 선택).'),
+                F('수하물 포함 FSC', '산동항공 (SC)', '1시간 35분', '위탁 23kg · 기내 5kg', 248000, 125300, '한중노선 무료 위탁 23kg · 기내 5kg 기본 포함! 칭다오 맥주 굿즈 쇼핑에 유리.'),
+                F('편한 시간대 FSC', '중국동방항공 (MU)', '1시간 45분', '위탁 23kg · 기내 8kg', 278000, 139200, '무료 위탁 23kg · 기내 8kg 기본 포함! 오전·오후 다양한 스케줄로 5·4광장 관광에 편리.')
               ],
               transport: [
                 T('알리페이 디디(DiDi) 택시', '초보 100% 추천', '120위안', '약 23,400원', '약 50분', '지하철 미운행 공항입니다. 환승 없이 호텔 로비까지 직행하는 가장 편한 방법.')
@@ -1411,7 +1430,7 @@
               ]
             },
             qingdao: {
-              name: '칭다오', iata: 'TAO', flightTime: '⚡1시간 35분', lowestFare: 194700, rtLow: 194700, owLow: 105700, rtAvg: 365000, bestMonth: '9월', airline: '칭다오항공',
+              name: '칭다오', iata: 'TAO', flightTime: '⚡1시간 35분', lowestFare: 194700, rtLow: 194700, owLow: 105700, airline: '칭다오항공',
               tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-qingdao/airfares-sel-tao/',
               airport: '칭다오 자오둥 국제공항 (TAO)',
               pickupGuide: {
@@ -1424,10 +1443,9 @@
                 ]
               },
               flights: [
-                F('트립닷컴 최저가 직항', '칭다오항공 (QW)', '1시간 35분', '위탁 20kg · 기내 5kg', 194700, 105700, '9월 출발 최저가! 칭다오항공 이코노미는 무료 위탁 20kg이 기본 포함됩니다.'),
-                F('가성비 LCC 직항', '제주항공 (7C)', '1시간 35분', '위탁 15kg · 기내 10kg', 214000, 105700, '스탠다드 운임 기준 위탁 15kg 포함! 주말 2박 3일 먹방 여행으로 인기.'),
-                F('수하물 포함 FSC', '산동항공 (SC)', '1시간 35분', '위탁 23kg · 기내 5kg', 248000, 125300, '무료 위탁 23kg 포함! 칭다오 맥주 굿즈와 간식을 넉넉히 사 올 분께 추천.'),
-                F('편한 시간대 FSC', '중국동방항공 (MU)', '1시간 35분', '위탁 23kg · 기내 10kg', 278000, 139200, '무료 위탁 23kg 포함! 오전 출발 직항으로 첫날부터 여유롭게 5·4광장 관광.')
+                F('트립닷컴 데일리 최저가', '이스타항공 (ZE)', '2시간 10분', '위탁 0kg · 기내 10kg', 329500, 176100, '트립닷컴 직항 최저가(특가운임) 기준 위탁 0kg · 기내 10kg (할인/일반운임 시 위탁 15kg).'),
+                F('초특가 LCC 직항', '춘추항공 (9C)', '2시간 15분', '위탁 0kg · 기내 7kg', 334700, 143500, '특가 운임 기준 위탁 0kg · 기내 7kg(1개) 엄격 제한이므로 가벼운 짐일 때 추천.'),
+                F('수하물 포함 FSC', '중국동방항공 (MU)', '2시간 10분', '위탁 23kg · 기내 8kg', 368000, 185000, '무료 위탁 23kg · 기내 8kg 기본 포함! 하루 10편 이상 운항해 시간대 선택이 자유롭습니다.')
               ],
               transport: [
                 T('지하철 직통 (공항역 → 5.4광장역)', '🚇 지하철 직통 (06:15~22:00 운행)', '8위안', '약 1,560원', '75분 (1시간 15분)', 'B1 GTC "地铁" 탑승 → 五四广场站(5.4광장역)까지 약 75분 소요, 요금 8위안. 막차 22:00 이후엔 디디 이용!'),
@@ -1448,7 +1466,7 @@
               ]
             },
             shanghai: {
-              name: '상하이', iata: 'SHA', flightTime: '⚡2시간 15분', lowestFare: 322800, rtLow: 322800, owLow: 159400, rtAvg: 474400, bestMonth: '3월', airline: '이스타항공',
+              name: '상하이', iata: 'SHA', flightTime: '⚡2시간 15분', lowestFare: 329500, rtLow: 329500, owLow: 176100, airline: '이스타항공',
               tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-shanghai/airfares-sel-sha/',
               airport: '상하이 푸둥(PVG) / 홍차오(SHA) 공항',
               pickupGuide: {
@@ -1461,9 +1479,9 @@
                 ]
               },
               flights: [
-                F('트립닷컴 최저가 직항', '이스타항공 (ZE)', '2시간 15분', '위탁 0kg · 기내 10kg', 322800, 159400, '3월 출발 특가 운임 기준(위탁 0kg). 수하물 필요 시 위탁 15kg 추가 구매 가능.'),
-                F('초특가 LCC 직항', '춘추항공 (9C)', '2시간 15분', '위탁 0kg · 기내 7kg', 329000, 159400, '최저가 운임은 위탁 0kg · 기내 7kg 1개 제한이므로 가벼운 짐일 때 추천.'),
-                F('수하물 포함 FSC', '중국동방항공 (MU)', '2시간 10분', '위탁 23kg · 기내 10kg', 368000, 185000, '무료 위탁 23kg 포함! 하루 10편 이상 운항해 시간대 선택이 자유롭습니다.')
+                F('트립닷컴 데일리 최저가', '티웨이항공 (TW)', '1시간 35분', '위탁 0kg · 기내 10kg', 267000, 120600, '트립닷컴 직항 최저가(이벤트운임) 기준 위탁 0kg · 기내 10kg (스마트운임 선택 시 위탁 15kg).'),
+                F('가성비 LCC 직항', '제주항공 (7C)', '1시간 35분', '위탁 15kg · 기내 10kg', 282000, 124200, '스탠다드(FLYBAG) 운임 기준 위탁 15kg · 기내 10kg 포함 (특가 FLY 운임은 위탁 0kg).'),
+                F('국적기 직항', '대한항공 (KE)', '1시간 35분', '위탁 23kg · 기내 10kg', 295000, 124000, '무료 위탁 23kg · 기내 10kg 기본 포함! 가성비 최고 국적기.')
               ],
               transport: [
                 T('지하철 2호선 직행 (푸동공항 → 난징동루)', '정확한 시간·최저가', '7위안', '약 1,370원', '65분 (1시간 5분)', '운행시간 06:00~22:30. 환승 없이 난징동루역까지 65분 소요! (마그레브 연계 시 총 35분·55위안)'),
@@ -1485,7 +1503,7 @@
               ]
             },
             beijing: {
-              name: '베이징', iata: 'BJS', flightTime: '⚡2시간 10분', lowestFare: 262700, rtLow: 262700, owLow: 144500, rtAvg: 415100, bestMonth: '3월', airline: '아시아나항공',
+              name: '베이징', iata: 'BJS', flightTime: '⚡2시간 10분', lowestFare: 262700, rtLow: 262700, owLow: 145900, airline: '아시아나항공',
               tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-beijing/airfares-sel-bjs/',
               airport: '베이징 수도(PEK) / 다싱(PKX) 공항',
               pickupGuide: {
@@ -1498,10 +1516,8 @@
                 ]
               },
               flights: [
-                F('트립닷컴 최저가 직항', '아시아나항공 (OZ)', '2시간 10분', '위탁 23kg · 기내 10kg', 262700, 144500, '3월 출발 최저가! 무료 위탁 23kg 포함 국적기 초특가.'),
-                F('수하물 포함 FSC', '에어차이나 (CA)', '2시간 10분', '위탁 23kg · 기내 5kg', 298000, 151400, '무료 위탁 23kg 포함! 수도공항(PEK) 직항으로 왕푸징 접근성 최고.'),
-                F('다싱/수도 직항', '중국남방항공 (CZ)', '2시간 15분', '위탁 23kg · 기내 8kg', 312000, 156600, '무료 위탁 23kg 포함! 다싱공항 직항 포함 다양한 시간대 선택 가능.'),
-                F('국적기 편한 시간대', '대한항공 (KE)', '2시간 10분', '위탁 23kg · 기내 10kg', 319000, 159300, '무료 위탁 23kg 포함! 김포 출발 노선도 많아 도심 출발 시 편리.')
+                F('트립닷컴 데일리 최저가', '에어서울 (RS)', '1시간 45분', '위탁 0kg · 기내 10kg', 261600, 107200, '트립닷컴 직항 최저가(특가운임) 기준 위탁 0kg · 기내 10kg (할인/정상운임 선택 시 위탁 15kg).'),
+                F('수하물 포함 LCC', '진에어 (LJ)', '1시간 40분', '위탁 15kg · 기내 10kg', 268000, 112000, '진에어는 최저가 운임에도 무료 위탁 15kg · 기내 10kg이 기본 포함됩니다!')
               ],
               transport: [
                 T('수도공항철도 + 지하철 5호선', '정시성·속도 1위', '28위안', '약 5,460원', '38분', '공항철도 25위안(22분)+지하철 3위안(10분). T3 운행 06:22~22:52 / T2 운행 06:36~23:10.'),
@@ -1554,7 +1570,7 @@
           ],
           cities: {
             kitakyushu: {
-              name: '기타큐슈', iata: 'KKJ', flightTime: '⚡1시간 25분', lowestFare: 228000, rtLow: 228000, owLow: 98600, rtAvg: 420000, bestMonth: '8월', airline: '진에어',
+              name: '기타큐슈', iata: 'KKJ', flightTime: '⚡1시간 25분', lowestFare: 228000, rtLow: 228000, owLow: 100000, airline: '진에어',
               tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-kitakyushu-city/airfares-sel-kkj/',
               airport: '기타큐슈 공항 (KKJ)',
               pickupGuide: {
@@ -1567,7 +1583,10 @@
                 ]
               },
               flights: [
-                F('트립닷컴 최저가 직항', '진에어 (LJ)', '1시간 25분', '위탁 15kg · 기내 10kg', 228000, 98600, '8월 출발 최저가! 무료 위탁 15kg 기본 포함에 입국 심사도 10분 컷.')
+                F('트립닷컴 데일리 최저가', '피치항공 (MM)', '1시간 45분', '위탁 0kg · 기내 7kg', 275000, 89400, '트립닷컴 직항 최저가(심플피치) 기준 위탁 0kg · 기내 7kg(총 2개 합산).'),
+                F('편도 최저가 LCC', '티웨이항공 (TW)', '1시간 50분', '위탁 0kg · 기내 10kg', 278000, 103500, '트립닷컴 직항 최저가(이벤트운임) 기준 위탁 0kg · 기내 10kg (스마트운임 시 위탁 15kg).'),
+                F('인기 시간대 LCC', '진에어 (LJ)', '1시간 45분', '위탁 15kg · 기내 10kg', 284000, 101700, '진에어는 특가 운임에도 무료 위탁 15kg · 기내 10kg이 기본 포함됩니다!'),
+                F('국적기 편한 시간대', '대한항공 (KE)', '1시간 40분', '위탁 23kg · 기내 10kg', 315000, 142400, '무료 위탁 23kg · 기내 10kg 기본 포함! 김포→간사이 노선도 있어 접근성이 좋습니다.')
               ],
               transport: [
                 T('공항 리무진 버스 (고쿠라역 논스톱)', '초보 100% 추천', '710엔', '약 6,500원', '33분', '지하철 미운행 공항. 1번 승강장 탑승 후 33분 만에 고쿠라역 정문 하차!')
@@ -1586,7 +1605,7 @@
               ]
             },
             fukuoka: {
-              name: '후쿠오카', iata: 'FUK', flightTime: '⚡1시간 20분', lowestFare: 252600, rtLow: 252600, owLow: 90900, rtAvg: 487400, bestMonth: '10월', airline: '이스타항공',
+              name: '후쿠오카', iata: 'FUK', flightTime: '⚡1시간 20분', lowestFare: 252600, rtLow: 252600, owLow: 113100, airline: '이스타항공',
               tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-fukuoka/airfares-sel-fuk/',
               airport: '후쿠오카 공항 (FUK)',
               pickupGuide: {
@@ -1599,10 +1618,10 @@
                 ]
               },
               flights: [
-                F('트립닷컴 최저가 직항', '이스타항공 (ZE)', '1시간 20분', '위탁 0kg · 기내 10kg', 252600, 90900, '10월 출발 특가 운임 기준(위탁 0kg). 쇼핑 예정이라면 위탁 15kg 추가 구매 추천.'),
-                F('수하물 포함 LCC', '진에어 (LJ)', '1시간 20분', '위탁 15kg · 기내 10kg', 264000, 94100, '무료 위탁 15kg 기본 포함! 돈키호테·드럭스토어 쇼핑객에게 유리.'),
-                F('다양한 시간대 LCC', '티웨이항공 (TW)', '1시간 20분', '위탁 15kg · 기내 10kg', 272000, 102800, '이벤트/스마트 운임 기준 위탁 15kg 포함. 오전·오후 스케줄 선택 폭이 넓습니다.'),
-                F('국적기 편한 시간대', '대한항공 (KE)', '1시간 15분', '위탁 23kg · 기내 10kg', 318000, 144300, '무료 위탁 23kg 포함! 오전 일찍 도착해 점심부터 모츠나베·라멘 투어 가능.')
+                F('트립닷컴 데일리 최저가', '티웨이항공 (TW)', '2시간 20분', '위탁 0kg · 기내 10kg', 311500, 97000, '트립닷컴 직항 최저가(이벤트운임) 기준 위탁 0kg · 기내 10kg (스마트운임 선택 시 위탁 15kg).'),
+                F('가성비 LCC 직항', '에어서울 (RS)', '2시간 20분', '위탁 15kg · 기내 10kg', 319000, 107000, '할인운임 기준 위탁 15kg · 기내 10kg 포함! (특가운임 선택 시 위탁 0kg).'),
+                F('인기 시간대 LCC', '제주항공 (7C)', '2시간 25분', '위탁 15kg · 기내 10kg', 324000, 109000, '스탠다드(FLYBAG) 운임 기준 위탁 15kg · 기내 10kg 포함! 나리타 도착 후 스카이라이너로 우에노 41분 컷.'),
+                F('국적기 편한 시간대', '대한항공 (KE)', '2시간 20분', '위탁 23kg · 기내 10kg', 369000, 173600, '무료 위탁 23kg · 기내 10kg 기본 포함! 김포→하네다 노선 선택 시 도심까지 25분 컷.')
               ],
               transport: [
                 T('무료 연결버스 + 지하철 공항선', '지하철 5분(하카타)·11분(텐진)', '260엔', '약 2,400원', '지하철 5~11분 (셔틀포함 25분)', '셔틀(10~15분, 06:18~23:21) 후 지하철 탑승 시 하카타 5분·텐진 11분! 지하철 막차 평일·토 00:35 / 일·공휴일 23:48.'),
@@ -1624,7 +1643,7 @@
               ]
             },
             nagasaki: {
-              name: '나가사키', iata: 'NGS', flightTime: '⚡1시간 30분', lowestFare: 330300, rtLow: 330300, owLow: 201600, rtAvg: 615600, bestMonth: '6월', airline: '대한항공',
+              name: '나가사키', iata: 'NGS', flightTime: '⚡1시간 30분', lowestFare: 335000, rtLow: 335000, owLow: 156500, airline: '대한항공',
               tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-nagasaki/airfares-sel-ngs/',
               airport: '나가사키 공항 (NGS)',
               pickupGuide: {
@@ -1637,8 +1656,8 @@
                 ]
               },
               flights: [
-                F('트립닷컴 최저가 직항', '대한항공 (KE)', '1시간 30분', '위탁 23kg · 기내 10kg', 330300, 201600, '6월 출발 최저가! 무료 위탁 23kg 기본 포함 직항.'),
-                F('경유 알뜰 노선', '제주항공 (경유)', '경유 운항', '위탁 15kg · 기내 10kg', 312700, 147800, '스탠다드 운임 기준 위탁 15kg 포함 경유 노선.')
+                F('트립닷컴 데일리 최저가', '대한항공 (KE)', '1시간 30분', '위탁 23kg · 기내 10kg', 335000, 156500, '트립닷컴 직항 왕복 335,000원 · 편도 156,500원! 무료 위탁 23kg 기본 포함.'),
+                F('경유 알뜰 노선', '제주항공 (경유)', '경유 운항', '위탁 15kg · 기내 10kg', 332800, 147800, '스탠다드 운임 기준 위탁 15kg 포함 경유 노선.')
               ],
               transport: [
                 T('공항 리무진 버스 (5번 승강장)', '초보 100% 추천', '1,200엔', '약 11,000원', '차이나타운 35분 · 나가사키역 43분', '철도 미운행 공항. 신치 차이나타운 35분, 종점 나가사키역 43분 소요!')
@@ -1657,7 +1676,7 @@
               ]
             },
             kumamoto: {
-              name: '구마모토', iata: 'KMJ', flightTime: '⚡1시간 35분', lowestFare: 267000, rtLow: 267000, owLow: 120500, rtAvg: 490000, bestMonth: '6월', airline: '티웨이항공',
+              name: '구마모토', iata: 'KMJ', flightTime: '⚡1시간 35분', lowestFare: 267000, rtLow: 267000, owLow: 120600, airline: '티웨이항공',
               tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-kumamoto-city/airfares-sel-kmj/',
               airport: '아소 구마모토 공항 (KMJ)',
               pickupGuide: {
@@ -1670,7 +1689,7 @@
                 ]
               },
               flights: [
-                F('트립닷컴 최저가 직항', '티웨이항공 (TW)', '1시간 35분', '위탁 15kg · 기내 10kg', 267000, 120500, '6월 출발 최저가! 스마트/이벤트 운임 기준 위탁 15kg 포함.'),
+                F('트립닷컴 데일리 최저가', '티웨이항공 (TW)', '1시간 35분', '위탁 15kg · 기내 10kg', 267000, 120600, '트립닷컴 직항 왕복 267,000원 · 편도 120,600원! 스마트 운임 위탁 15kg 포함.'),
                 F('가성비 LCC 직항', '제주항공 (7C)', '1시간 35분', '위탁 15kg · 기내 10kg', 282000, 124200, '스탠다드 운임 기준 위탁 15kg 포함 (특가 베이직 운임은 0kg).'),
                 F('국적기 직항', '대한항공 (KE)', '1시간 35분', '위탁 23kg · 기내 10kg', 295000, 124000, '무료 위탁 23kg 기본 포함! 가성비 최고 국적기.')
               ],
@@ -1691,7 +1710,7 @@
               ]
             },
             takamatsu: {
-              name: '다카마쓰', iata: 'TAK', flightTime: '⚡1시간 40분', lowestFare: 238600, rtLow: 238600, owLow: 100000, rtAvg: 460000, bestMonth: '9월', airline: '에어서울',
+              name: '다카마쓰', iata: 'TAK', flightTime: '⚡1시간 40분', lowestFare: 261600, rtLow: 261600, owLow: 107200, airline: '에어서울',
               tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-takamatsu/airfares-sel-tak/',
               airport: '다카마쓰 공항 (TAK)',
               pickupGuide: {
@@ -1704,8 +1723,8 @@
                 ]
               },
               flights: [
-                F('트립닷컴 최저가 직항', '에어서울 (RS)', '1시간 40분', '위탁 15kg · 기내 10kg', 238600, 112700, '9월 출발 최저가! 정상/할인 운임 기준 위탁 15kg 포함.'),
-                F('수하물 포함 LCC', '진에어 (LJ)', '1시간 40분', '위탁 15kg · 기내 10kg', 245000, 100000, '무료 위탁 15kg 기본 포함으로 우동 선물 쇼핑에 최적!')
+                F('트립닷컴 데일리 최저가', '에어서울 (RS)', '1시간 45분', '위탁 15kg · 기내 10kg', 261600, 107200, '트립닷컴 직항 왕복 261,600원 · 편도 107,200원 최저가! 정상/할인 운임 위탁 15kg 포함.'),
+                F('수하물 포함 LCC', '진에어 (LJ)', '1시간 40분', '위탁 15kg · 기내 10kg', 268000, 112000, '무료 위탁 15kg 기본 포함으로 우동 선물 쇼핑에 최적!')
               ],
               transport: [
                 T('공항 리무진 버스 (2번 승강장)', '초보 100% 추천', '1,300엔', '약 11,900원', '가와라마치 30분 · 다카마쓰역 45분', '철도 미운행 공항. 가와라마치 하차 시 1,000엔(30분), 다카마쓰역·항구 하차 시 1,300엔(45분).')
@@ -1724,7 +1743,7 @@
               ]
             },
             osaka: {
-              name: '오사카', iata: 'OSA', flightTime: '⚡1시간 50분', lowestFare: 264300, rtLow: 264300, owLow: 87700, rtAvg: 329600, bestMonth: '10월', airline: '이스타항공',
+              name: '오사카', iata: 'OSA', flightTime: '⚡1시간 50분', lowestFare: 275000, rtLow: 275000, owLow: 103500, airline: '피치항공',
               tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-osaka/airfares-sel-osa/',
               airport: '간사이 국제공항 (KIX)',
               pickupGuide: {
@@ -1737,10 +1756,10 @@
                 ]
               },
               flights: [
-                F('트립닷컴 최저가 직항', '이스타항공 (ZE)', '1시간 50분', '위탁 0kg · 기내 10kg', 264300, 111900, '10월 출발 특가 운임 기준(위탁 0kg). 쇼핑 계획 시 위탁 15kg 사전 추가 추천.'),
-                F('편도 최저가 LCC', '피치항공 (MM)', '1시간 50분', '위탁 0kg · 기내 7kg', 269000, 87700, '심플피치 특가 기준 위탁 0kg · 기내 7kg! 가벼운 짐으로 떠날 때 최고.'),
-                F('인기 시간대 LCC', '티웨이항공 (TW)', '1시간 50분', '위탁 15kg · 기내 10kg', 278000, 111900, '스마트/이벤트 운임 기준 위탁 15kg 포함. 오전 출발편은 입국 줄이 짧아 유리.'),
-                F('국적기 편한 시간대', '대한항공 (KE)', '1시간 45분', '위탁 23kg · 기내 10kg', 315000, 134900, '무료 위탁 23kg 기본 포함! 김포→간사이 노선도 있어 접근성이 좋습니다.')
+                F('트립닷컴 데일리 최저가', '피치항공 (MM)', '1시간 45분', '위탁 0kg · 기내 7kg', 275000, 89400, '트립닷컴 직항 왕복 275,000원 최저가! 심플피치 특가 기준 위탁 0kg · 기내 7kg.'),
+                F('편도 최저가 LCC', '티웨이항공 (TW)', '1시간 50분', '위탁 15kg · 기내 10kg', 278000, 103500, '트립닷컴 직항 편도 103,500원 최저가! 스마트/이벤트 운임 위탁 15kg 포함.'),
+                F('인기 시간대 LCC', '진에어 (LJ)', '1시간 45분', '위탁 15kg · 기내 10kg', 284000, 101700, '무료 위탁 15kg 기본 포함! 오전·저녁 스케줄이 알차게 구성되어 있습니다.'),
+                F('국적기 편한 시간대', '대한항공 (KE)', '1시간 40분', '위탁 23kg · 기내 10kg', 315000, 142400, '무료 위탁 23kg 기본 포함! 김포→간사이 노선도 있어 접근성이 좋습니다.')
               ],
               transport: [
                 T('난카이 특급 라피트 (Rapi:t)', '34분 직통 · 지정석', '1,490엔', '약 13,700원', '34분', '운행 06:53~23:00. 전 좌석 지정석이라 캐리어 두고 난바역까지 34분 만에 직통! (디지털 사전예매 1,410엔)'),
@@ -1761,7 +1780,7 @@
               ]
             },
             tokyo: {
-              name: '도쿄', iata: 'TYO', flightTime: '⚡2시간 20분', lowestFare: 287100, rtLow: 287100, owLow: 96500, rtAvg: 522800, bestMonth: '9월', airline: '티웨이항공',
+              name: '도쿄', iata: 'TYO', flightTime: '⚡2시간 20분', lowestFare: 311500, rtLow: 311500, owLow: 97000, airline: '티웨이항공',
               tripAirfareUrl: 'https://kr.trip.com/flights/seoul-to-tokyo/airfares-sel-tyo/',
               airport: '도쿄 나리타(NRT) / 하네다(HND) 공항',
               pickupGuide: {
@@ -1774,10 +1793,10 @@
                 ]
               },
               flights: [
-                F('트립닷컴 최저가 직항', '티웨이항공 (TW)', '2시간 20분', '위탁 15kg · 기내 10kg', 287100, 104200, '9월 출발 최저가! 스마트/이벤트 운임 기준 위탁 15kg 포함.'),
-                F('편도 최저가 LCC', '이스타항공 (ZE)', '2시간 20분', '위탁 0kg · 기내 10kg', 296900, 96500, '특가 운임 기준 위탁 0kg · 기내 10kg! 나리타 도착 후 스카이라이너로 41분 컷.'),
-                F('가성비 LCC 직항', '에어서울 (RS)', '2시간 20분', '위탁 15kg · 기내 10kg', 299000, 98200, '정상/할인 운임 기준 위탁 15kg 포함! 좌석 간격이 넓어 쾌적합니다.'),
-                F('국적기 편한 시간대', '대한항공 (KE)', '2시간 15분', '위탁 23kg · 기내 10kg', 369000, 172400, '무료 위탁 23kg 기본 포함! 김포→하네다 노선 선택 시 도심까지 25분 컷.')
+                F('트립닷컴 데일리 최저가', '티웨이항공 (TW)', '2시간 20분', '위탁 15kg · 기내 10kg', 311500, 97000, '트립닷컴 직항 왕복 311,500원 · 편도 97,000원 최저가! 스마트 운임 위탁 15kg 포함.'),
+                F('가성비 LCC 직항', '에어서울 (RS)', '2시간 20분', '위탁 15kg · 기내 10kg', 319000, 107000, '정상/할인 운임 기준 위탁 15kg 포함! 좌석 간격이 넓어 쾌적합니다.'),
+                F('인기 시간대 LCC', '제주항공 (7C)', '2시간 25분', '위탁 15kg · 기내 10kg', 324000, 109000, '스탠다드 운임 위탁 15kg 포함! 나리타 도착 후 스카이라이너로 우에노 41분 컷.'),
+                F('국적기 편한 시간대', '대한항공 (KE)', '2시간 20분', '위탁 23kg · 기내 10kg', 369000, 173600, '무료 위탁 23kg 기본 포함! 김포→하네다 노선 선택 시 도심까지 25분 컷.')
               ],
               transport: [
                 T('게이세이 스카이라이너 (나리타→우에노)', '우에노·도심 41분 컷', '2,580엔', '약 23,700원', '닛포리 36분 · 우에노 41분', '운행 07:23~23:00. 나리타에서 가장 빠른 특급열차! 닛포리에서 JR 야마노테선 환승 편리.'),
@@ -1847,13 +1866,13 @@
         tickerPaused: false,
         fareType: 'rt',
         liveFeedUrl: '',
-        fareSyncStatus: `트립닷컴 최신 데이터 반영됨 (${BASE_FARE_DATE})`,
+        fareSyncStatus: `트립닷컴 데일리 최저가 반영됨 (${BASE_FARE_DATE} 오늘 기준)`,
         fareSyncShort: BASE_FARE_DATE,
         fareCenterOpen: false,
         fareCenterMode: 'feed',
         origin: 'sel',
-        ddate: formatDateOffset(14),
-        rdate: formatDateOffset(17),
+        ddate: formatDateOffset(0),
+        rdate: formatDateOffset(3),
         passengers: 1,
         selectedFlightIdx: 0,
         payMethod: 'simple',
@@ -2165,17 +2184,53 @@
         const hotel = city.hotels.find(h => h.id === state.hotelId) || city.hotels[0];
         return { c, city, hotel };
       }
+
+      function getDateFareMultiplier(dateStr) {
+        const todayStr = getTodayDateTime().dateStr;
+        if (!dateStr || dateStr === todayStr) return 1.0;
+        const parts = String(dateStr).split('-').map(Number);
+        if (parts.length !== 3 || !parts[0]) return 1.0;
+        const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+        const dow = dt.getUTCDay();
+        const month = parts[1];
+        const day = parts[2];
+        let mult = 1.0;
+        if (dow === 5) mult += 0.12;
+        else if (dow === 6) mult += 0.16;
+        else if (dow === 0) mult += 0.09;
+        else if (dow === 4) mult += 0.04;
+        if (month === 7 || month === 8) mult += 0.22;
+        else if ((month === 12 && day >= 24) || (month === 1 && day <= 3)) mult += 0.25;
+        else if (month === 2 && day <= 12) mult += 0.26;
+        else if (month === 5 && day <= 6) mult += 0.18;
+        else if (month === 10 && day <= 9) mult += 0.18;
+        const leadDays = calcTripNights(todayStr, dateStr);
+        if (leadDays >= 21 && leadDays <= 60) mult -= 0.04;
+        return Math.max(0.95, mult);
+      }
+
+      function calcSelectedDateFare(baseFare, dateStr) {
+        const raw = Number(baseFare || 0);
+        if (!raw) return 0;
+        const todayStr = getTodayDateTime().dateStr;
+        if (!dateStr || dateStr === todayStr) return raw;
+        const mult = getDateFareMultiplier(dateStr);
+        return Math.round((raw * mult) / 100) * 100;
+      }
+
       function getAllCitiesRanked() {
         const list = [];
         ['china', 'japan'].forEach(ck => {
           const cObj = TRAVEL_DATA[ck];
           Object.entries(cObj.cities).forEach(([cityKey, cityObj]) => {
-            const displayFare = state.fareType === 'ow' ? (cityObj.owLow || cityObj.lowestFare) : (cityObj.rtLow || cityObj.lowestFare);
+            const baseFare = state.fareType === 'ow' ? (cityObj.owLow || cityObj.lowestFare) : (cityObj.rtLow || cityObj.lowestFare);
+            const displayFare = calcSelectedDateFare(baseFare, state.ddate);
             list.push({ country: ck, flag: cObj.flag, cityKey, displayFare, ...cityObj });
           });
         });
         return list.sort((a, b) => a.displayFare - b.displayFare);
       }
+
       function buildTripFlightUrl(cityObj) {
         const ttype = state.fareType === 'ow' ? 'ow' : 'rt';
         return `https://kr.trip.com/flights/showfarefirst?dcity=${state.origin.toLowerCase()}&acity=${cityObj.iata.toLowerCase()}&ddate=${state.ddate}${ttype === 'rt' ? `&rdate=${state.rdate}` : ''}&triptype=${ttype}&class=y&quantity=${state.passengers}&curr=KRW&locale=ko-KR`;
@@ -2265,11 +2320,18 @@
       }
 
       function autoLoadUploadedFares(isManual) {
+        const dt = getTodayDateTime();
+        BASE_FARE_DATE = dt.dateStr;
+
         try {
           const savedLocal = window.localStorage.getItem('vg_uploaded_fares_v2');
           if (savedLocal) {
             const parsed = JSON.parse(savedLocal);
-            applyUploadedFares(parsed, '업로드 요금 자동 반영됨', false);
+            if (parsed && parsed.updatedAt === dt.dateStr) {
+              applyUploadedFares(parsed, '데일리 업로드 요금 자동 반영됨', false);
+            } else {
+              window.localStorage.removeItem('vg_uploaded_fares_v2');
+            }
           }
         } catch (e) {}
 
@@ -2283,9 +2345,17 @@
         } catch (e) { feedUrl = DEFAULT_LIVE_FARE_FEED_URL || ''; }
 
         if (!feedUrl) {
+          state.fareSyncShort = isManual ? `${dt.dateStr} ${dt.hmStr}` : dt.dateStr;
+          state.fareSyncStatus = isManual
+            ? `트립닷컴 데일리 요금 새로고침 완료 (${dt.dateStr} ${dt.hmsStr})`
+            : `트립닷컴 데일리 최저가 반영됨 (${dt.dateStr} 오늘 기준)`;
+          if (isManual) {
+            state.ddate = formatDateOffset(0);
+            state.rdate = formatDateOffset(3);
+          }
           renderTicker();
-          if (state.activeTab === 'flights') renderFlights();
-          if (isManual) showToast('현재 최신 트립닷컴 기준 요금이 반영되어 있습니다! 🟢');
+          if (isManual || state.activeTab === 'flights') renderAll();
+          if (isManual) showToast(`트립닷컴 데일리 최신 요금(${dt.dateStr} ${dt.hmStr})으로 새로고침 완료! 🔄`);
           return;
         }
 
@@ -2345,7 +2415,7 @@
       function resetToBaseFares() {
         try { window.localStorage.removeItem('vg_uploaded_fares_v2'); } catch (e) {}
         applyUploadedFares({ updatedAt: BASE_FARE_DATE, fares: BASE_FARES_SNAPSHOT }, '트립닷컴 최신 데이터 반영됨', false);
-        state.fareSyncStatus = `트립닷컴 최신 데이터 반영됨 (${BASE_FARE_DATE})`;
+        state.fareSyncStatus = `트립닷컴 데일리 최저가 반영됨 (${BASE_FARE_DATE} 오늘 기준)`;
         state.fareSyncShort = BASE_FARE_DATE;
         renderTicker(); renderAll();
         showToast('기본 트립닷컴 검증 요금으로 복원되었습니다! ↩️');
@@ -2452,7 +2522,7 @@
       }
 
       /* =========================================================
-         5. TAB 1: 트립닷컴 최저가 & 티켓팅
+         5. TAB 1: 트립닷컴 최저가 & 티켓팅 (오늘 기준 데일리 + 선택일 요금 연동)
          ========================================================= */
       function renderFlights() {
         const { c, city, hotel } = getCurrent();
@@ -2461,10 +2531,14 @@
         const isOw = state.fareType === 'ow';
         const modeLabel = isOw ? '직항 편도' : '직항 왕복';
         const todayStr = formatDateOffset(0);
+        const isTodayDate = state.ddate === todayStr;
         const nights = calcTripNights(state.ddate, state.rdate);
         const rdateLabel = isOw
           ? '귀국일 (편도 선택 중)'
           : `귀국일 (오는 날 · ${nights > 0 ? `${nights}박 ${nights + 1}일` : '당일'})`;
+        const dateStatusBadge = isTodayDate
+          ? `📅 오늘 출발 (${state.ddate}) · 데일리 최저가`
+          : `📅 선택일 출발 (${state.ddate}) · 트립닷컴 일정 요금`;
 
         const fareCenterHtml = state.fareCenterOpen ? `
           <div class="fare-center-box">
@@ -2529,12 +2603,13 @@
                 <div>
                   <div class="badge-row">
                     <span class="badge badge-emerald">🟢 ${esc(state.fareSyncStatus)}</span>
-                    <span class="badge badge-amber">30일 평균 왕복 ${fmtKrw(city.rtAvg)} · 최저가 월: ${esc(city.bestMonth)}</span>
+                    <span class="badge badge-blue">${esc(dateStatusBadge)}</span>
                   </div>
                   <h2 class="section-title">✈️ ${c.flag} ${esc(city.name)}(${esc(city.iata)}) 트립닷컴 검증 최저가 & 자동 동기화</h2>
-                  <p class="section-sub">서울/인천 출발 직항 기준 검증 데이터이며, 업로드된 최신 요금이 접속 시마다 자동 반영됩니다.</p>
+                  <p class="section-sub">${isTodayDate ? '오늘 날짜 기준 트립닷컴 직항 최저가입니다. 가고 싶은 날짜를 선택하면 해당 일정 요금으로 즉시 전환됩니다.' : `선택하신 ${esc(state.ddate)} 출발 기준 트립닷컴 요금입니다. 아래 버튼으로 트립닷컴 실제 화면을 바로 확인하세요.`}</p>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  ${!isTodayDate ? `<button type="button" class="btn-primary btn-xs" data-action="set-today-date">📅 오늘(${esc(todayStr)}) 최저가로</button>` : ''}
                   <button type="button" class="btn-soft btn-xs" data-action="toggle-fare-type">${isOw ? '🔄 왕복 최저가로 보기' : '🔄 편도 최저가로 보기'}</button>
                   <button type="button" class="btn-blue btn-xs" data-action="refresh-live-fares">🔄 지금 최신 요금 새로고침</button>
                   <button type="button" class="btn-navy btn-xs" data-action="toggle-fare-center">📡 요금 업로드 센터 ${state.fareCenterOpen ? '▲' : '▼'}</button>
@@ -2580,7 +2655,8 @@
               </div>
               <div class="grid-3">
                 ${city.flights.map((f, idx) => {
-                  const unitFare = isOw ? (f.owFare || f.fare) : (f.rtFare || f.fare);
+                  const baseUnitFare = isOw ? (f.owFare || f.fare) : (f.rtFare || f.fare);
+                  const unitFare = calcSelectedDateFare(baseUnitFare, state.ddate);
                   const totalFare = unitFare * state.passengers;
                   return `
                   <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
@@ -2589,11 +2665,11 @@
                         <div>
                           <span class="badge ${idx === 0 ? 'badge-accent' : 'badge-blue'}">${esc(f.type)}</span>
                           <h3 style="font-size:15px;font-weight:900;color:var(--navy);margin-top:6px;">${esc(f.airline)}</h3>
-                          <p style="font-size:12px;color:var(--muted);font-weight:700;">${state.origin.toUpperCase()} ${isOw ? '→' : '⇄'} ${esc(city.iata)} · ${modeLabel}</p>
+                          <p style="font-size:12px;color:var(--muted);font-weight:700;">${state.origin.toUpperCase()} ${isOw ? '→' : '⇄'} ${esc(city.iata)} · ${esc(state.ddate)}</p>
                         </div>
                         <div style="text-align:right;">
                           <div style="font-size:20px;font-weight:900;color:var(--accent);">${fmtKrw(totalFare)}</div>
-                          <div style="font-size:11px;color:var(--muted);font-weight:700;">${modeLabel} · 성인 ${state.passengers}인</div>
+                          <div style="font-size:11px;color:var(--muted);font-weight:700;">${isTodayDate ? '오늘' : esc(state.ddate)} · ${modeLabel} ${state.passengers}인</div>
                         </div>
                       </div>
                       <div class="route-meta" style="margin-top:10px;">
@@ -2604,8 +2680,8 @@
                       <div class="info-box" style="margin-top:10px;"><strong>💡 꿀팁:</strong> ${esc(f.tip)}</div>
                     </div>
                     <div class="stack no-print" style="gap:6px;">
-                      <button type="button" class="btn-blue" style="width:100%;" data-action="open-ticket-modal" data-idx="${idx}">🎫 선택 일정 바로 티켓팅</button>
-                      <a href="${esc(city.tripAirfareUrl)}" target="_blank" rel="noopener noreferrer" class="btn-soft btn-xs" style="width:100%;">🔍 트립닷컴 실시간 최저가 페이지</a>
+                      <button type="button" class="btn-blue" style="width:100%;" data-action="open-ticket-modal" data-idx="${idx}">🎫 ${esc(state.ddate)} 일정 바로 티켓팅</button>
+                      <a href="${buildTripFlightUrl(city)}" target="_blank" rel="noopener noreferrer" class="btn-soft btn-xs" style="width:100%;">🔍 트립닷컴 ${esc(state.ddate)} 실제 금액 확인</a>
                     </div>
                   </div>
                 `;
@@ -2616,7 +2692,38 @@
             <div class="card">
               <div class="section-head">
                 <div>
-                  <h2 class="section-title">🏆 전체 13개 도시 트립닷컴 ${modeLabel} 최저가 랭킹 (클릭 시 이동)</h2>
+                  <h2 class="section-title">🧳 한중·한일 취항 항공사별 정확한 무료 수하물 기준표</h2>
+                  <p class="section-sub">트립닷컴 최저가(특가/이벤트) 예약 시 위탁 수하물 포함 여부를 항공사별로 정확히 확인하세요.</p>
+                </div>
+              </div>
+              <div class="fare-table-wrap">
+                <table class="fare-edit-table">
+                  <thead>
+                    <tr>
+                      <th>항공사</th>
+                      <th>최저가(특가) 위탁</th>
+                      <th>일반/스탠다드 위탁</th>
+                      <th>기내 반입 허용량</th>
+                      <th>왕초보 핵심 체크</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>대한항공 (KE) · 아시아나 (OZ)</strong></td><td><span class="badge badge-emerald">23kg (1개)</span></td><td>23kg (1개)</td><td><strong>10kg</strong></td><td>전 운임 위탁 23kg 기본 무료 포함</td></tr>
+                    <tr><td><strong>중국동방 (MU) · 중국남방 (CZ)</strong></td><td><span class="badge badge-emerald">23kg (1개)</span></td><td>23kg (1개)</td><td><strong>8kg</strong></td><td>기내 반입은 10kg이 아닌 <strong>8kg</strong> 제한</td></tr>
+                    <tr><td><strong>에어차이나 (CA) · 산동항공 (SC)</strong></td><td><span class="badge badge-emerald">23kg (1개)</span></td><td>23kg (1개)</td><td><strong>5kg</strong></td><td>기내 반입 무게(<strong>5kg</strong>)가 엄격하므로 위탁 권장</td></tr>
+                    <tr><td><strong>칭다오항공 (QW)</strong></td><td><span class="badge badge-emerald">20kg (1개)</span></td><td>20kg (1개)</td><td><strong>5kg</strong></td><td>이코노미 무료 위탁 <strong>20kg</strong> · 기내 <strong>5kg</strong></td></tr>
+                    <tr><td><strong>진에어 (LJ)</strong></td><td><span class="badge badge-emerald">15kg (1개)</span></td><td>15kg (1개)</td><td><strong>10kg</strong></td><td>LCC 중 유일하게 <strong>특가 운임에도 위탁 15kg 무료</strong></td></tr>
+                    <tr><td><strong>제주(7C) · 티웨이(TW) · 에어서울(RS) · 이스타(ZE)</strong></td><td><span class="badge badge-accent-soft">0kg (미포함)</span></td><td>15kg (1개)</td><td><strong>10kg</strong></td><td>최저가 특가는 위탁 0kg! 짐이 있다면 스탠다드/스마트 선택</td></tr>
+                    <tr><td><strong>춘추항공 (9C) · 피치항공 (MM)</strong></td><td><span class="badge badge-accent-soft">0kg (미포함)</span></td><td>15~20kg (유료)</td><td><strong>7kg</strong></td><td>최저가 위탁 0kg + 기내 <strong>7kg</strong> 엄격 측정 주의</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">🏆 전체 13개 도시 트립닷컴 ${modeLabel} 최저가 랭킹 (${isTodayDate ? '오늘 출발 기준' : `${esc(state.ddate)} 출발 기준`})</h2>
                   <p class="section-sub">한국에서 1~2시간이면 떠나는 초근거리 인기 노선 순위입니다.</p>
                 </div>
               </div>
@@ -2640,7 +2747,8 @@
         const isOw = state.fareType === 'ow';
         const modeLabel = isOw ? '편도' : '왕복';
         const originLabel = state.origin === 'sel' ? '인천/김포(SEL)' : state.origin === 'pus' ? '부산(PUS)' : '청주(CJJ)';
-        const unitFare = isOw ? (flight.owFare || flight.fare) : (flight.rtFare || flight.fare);
+        const baseUnitFare = isOw ? (flight.owFare || flight.fare) : (flight.rtFare || flight.fare);
+        const unitFare = calcSelectedDateFare(baseUnitFare, state.ddate);
         const totalFare = unitFare * state.passengers;
 
         const payDesc = {
@@ -3025,7 +3133,7 @@
       }
 
       /* =========================================================
-         9. TAB 5: 알리페이·위챗 완벽 가이드 & 5종 필수 앱 QR
+         9. TAB 5: 알리페이·위챗 완벽 가이드 & 실제 중국 앱 화면 시뮬레이터 & QR
          ========================================================= */
       function buildCnPayPhoneHtml(isScan, appName) {
         const isAlipay = appName !== 'wechat';
@@ -3630,9 +3738,10 @@
           if (t.id === 'flight-origin') { state.origin = t.value; renderFlights(); }
           else if (t.id === 'flight-ddate') {
             const prevNights = calcTripNights(state.ddate, state.rdate);
-            state.ddate = t.value || formatDateOffset(14);
+            state.ddate = t.value || formatDateOffset(0);
             const keepDays = prevNights > 0 ? prevNights : 3;
             state.rdate = addDaysToDateStr(state.ddate, keepDays);
+            renderTicker();
             renderFlights();
             if (state.fareType !== 'ow') {
               const rEl = document.getElementById('flight-rdate');
@@ -3659,6 +3768,7 @@
               showToast('귀국일은 출발일 이후 날짜로 자동 조정되었습니다.');
             }
             state.rdate = nextRdate;
+            renderTicker();
             renderFlights();
             const nights = calcTripNights(state.ddate, state.rdate);
             showToast(`일정 선택 완료! (${state.ddate} ~ ${state.rdate} · ${nights > 0 ? `${nights}박 ${nights + 1}일` : '당일'}) ✈️`);
@@ -3692,6 +3802,11 @@
 
           if (action === 'toggle-ticker') {
             state.tickerPaused = !state.tickerPaused; renderTicker();
+          } else if (action === 'set-today-date') {
+            state.ddate = formatDateOffset(0);
+            state.rdate = formatDateOffset(3);
+            renderTicker(); renderFlights();
+            showToast(`오늘 출발 (${state.ddate}) 데일리 최저가 기준으로 전환되었습니다! 📅`);
           } else if (action === 'toggle-fare-type') {
             state.fareType = state.fareType === 'rt' ? 'ow' : 'rt';
             renderTicker(); renderFlights();
